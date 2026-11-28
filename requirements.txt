@@ -1,0 +1,11 @@
+numpy==2.2.6
+pandas==2.3.3
+psycopg==3.3.9
+psycopg-binary==3.3.9
+pyarrow==25.0.1
+python-dateutil==3.0.0
+python-dotenv==1.2.4
+pytz==2026.6
+six==1.17.0
+typing_extensions==4.16.0
+tzdata==2026.6

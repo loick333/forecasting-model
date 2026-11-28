@@ -41,3 +41,10 @@ Alternatives considered: a time-based exploration / confirmation split (rejected
 Impact: signals the prior run already saw (mean reversion, supply, Spotify) can only be confirmed on the time holdout or in the forward test.
 Reversible: yes, until the sample split is drawn in Stage 1. After that, only with a new holdout.
 Loick review: required
+
+### D-023 | 2026-11-29 | Data access (constitution v1.4)
+Decision: data comes from a read-only connection to the company database over NordVPN Meshnet, through Python (`psycopg` 3.3.9 in `.venv`, Python 3.10.6). pgAdmin isn't needed for the research. Every session is forced read-only with a 5-minute statement cap. Only committed SQL files with explicit column lists are used, and only the Stage 1 pull connects. Analysis runs on dated snapshots.
+Why: Loick confirmed the database as the data source. Snapshots keep results reproducible and the holdout meaningful. Explicit column lists keep personal data out even if the role can read it.
+Alternatives considered: analysing on the live database (rejected: results change under you, and it loads the company's PC); `SELECT *` exports (rejected: they could pull encrypted personal columns).
+Reversible: yes.
+Loick review: recommended
