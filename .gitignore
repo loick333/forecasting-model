@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Data: raw and private data never goes to GitHub
+data/raw/
+data/private/
+*.parquet
+*.feather
+
+# Secrets
+.env
+*.key
+credentials*.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
