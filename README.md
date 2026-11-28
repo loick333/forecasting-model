@@ -1,8 +1,10 @@
 # Forecasting model
 
-Private research repository.
+Private research on resale ticket prices and portfolio risk for Recherche Bas-Canada.
 
-- `CONSTITUTION.md`: the rules every research agent follows.
-- `docs/context/`: background documents copied in from the owner's notes.
-- `data/`: datasets (`data/raw/` and `data/private/` are never committed).
-- `research/`: notebooks, scripts and write-ups.
+- `CONSTITUTION.md`: the rules every research agent follows. Start here.
+- `docs/STATUS.md`: where the research stands and what's next.
+- `DECISIONS.md` and `QUESTIONS_FOR_LOICK.md`: the decision log and open questions.
+- `docs/context/`: read-only background (the brief, the methods primer, the platform document, the prior run's outputs).
+- `research/`: one folder per research item.
+- `data/`: local only, never committed.
