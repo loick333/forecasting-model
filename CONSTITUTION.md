@@ -2,7 +2,7 @@
 
 **Applies to:** every agent (Claude Code session, subagent or reviewer) that does research in this repository.
 **Owner:** Loick. Only he amends this file (section 13).
-**Version:** 1.1, 2026-11-28.
+**Version:** 1.2, 2026-11-29.
 
 This repository is Loick's own research on resale ticket prices for Recherche Bas-Canada, a ticket-resale business run by a friend. It has two goals:
 
@@ -208,11 +208,16 @@ config/                    shared config (horizons, hurdles, seeds)
 src/                       shared, tested code (data loading, harness, models, risk)
 tests/                     leakage, point-in-time, embargo, same-rows tests
 research/<NNN>-<slug>/     one folder per item: PLAN.md, REPORT.md, code, outputs/<date>/
-data/                      local only; see 8.2
+data/                      local only, git-ignored: inbox/ (Meshnet drop zone), raw/<date>/ (snapshots), private/; see 8.2
 ```
 
 ### 8.2 Data
-- **Data never goes to GitHub.** Snapshots live in `data/raw/` or `data/private/`, both git-ignored. Don't commit datasets, database dumps, Parquet or CSV extracts of raw tables. Small derived tables in a report (aggregates, coefficients) are fine.
+- **Incoming data lands in `data/inbox/`.** The company's exports arrive there automatically over NordVPN Meshnet. Treat the inbox as a drop zone, not as a dataset:
+  - never run models on files in it;
+  - never execute or import anything that arrives in it (scripts, notebooks, macros);
+  - to ingest a delivery, copy it into a new dated snapshot folder `data/raw/<YYYY-MM-DD>/`, write its manifest (below), and only then use it;
+  - leave the originals in the inbox until Loick says they can be deleted.
+- **Data never goes to GitHub.** Everything under `data/` (inbox, snapshots, private) is git-ignored. Don't commit datasets, database dumps, Parquet or CSV extracts of raw tables. Small derived tables in a report (aggregates, coefficients) are fine.
 - **Every snapshot has a manifest** in `docs/snapshots/<date>.md` (committed, unlike the data). It records the source, export date and time, tables, row counts and file hashes. Every result names the snapshot it used.
 - **Snapshots are immutable.** Never edit one in place. A new export is a new dated folder.
 - **Read-only towards the company.** We get data through exports the company provides. We never write to its systems.
@@ -293,3 +298,4 @@ Only Loick changes this file. If you think a rule is wrong or missing, add a pro
 |---|---|---|
 | 1.0 | 2026-11-28 | First version. |
 | 1.1 | 2026-11-28 | New section 7 (engineering discipline: Karpathy guidelines as a skill, loop-engineering checks, autonomy levels per step). Old sections 7 to 12 renumbered 8 to 13. `PLAN.md` now lists steps with a check and an autonomy level. |
+| 1.2 | 2026-11-29 | Data arrives in `data/inbox/` over NordVPN Meshnet; ingest rules added to 8.2; all of `data/` git-ignored. |

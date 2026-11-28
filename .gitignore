@@ -6,9 +6,8 @@ venv/
 .ipynb_checkpoints/
 *.egg-info/
 
-# Data: raw and private data never goes to GitHub
-data/raw/
-data/private/
+# Data: nothing under data/ ever goes to GitHub (inbox, raw snapshots, private)
+data/
 *.parquet
 *.feather
 

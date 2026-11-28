@@ -5,9 +5,10 @@ Each entry gives the question, why it matters, the default used meanwhile and th
 ## Open
 
 ### Q-001 | 2026-11-28 | Data access
-Question: how does data get from the company's platform to this repository? Options: a periodic read-only snapshot export (as the prior run used, through the `research_ro` role), a read-only connection, or files sent by the owner.
-Why it matters: nothing can run without it. The answer also sets how often snapshots arrive, and therefore when holdout HO-001 has enough data.
-Default meanwhile: none. Research items stay blocked.
+Question: how does data get from the company's platform to this repository?
+Partly answered (2026-11-29): the owner sends files over NordVPN Meshnet, landing automatically in `data/inbox/` (constitution 8.2).
+Still open: which tables, in what format (CSV, Parquet, a database dump), and how often. The cadence sets when holdout HO-001 has enough data.
+Default meanwhile: wait for the first delivery, then ingest it as snapshot `data/raw/<date>/` with a manifest.
 Related: D-018
 
 ### Q-002 | 2026-11-28 | Prior-run questions still open
