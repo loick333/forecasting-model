@@ -1,35 +1,40 @@
 # Research status
 
-**Last updated:** 2026-11-28 (repository set up; no research item run yet).
+**Last updated:** 2026-11-29 (Research programme v1.0 set up; Stage 0 under way, waiting for G0).
 
-## Where things stand
+## Problem statement
+What data signals are statistically relevant to be turned into explainable mathematical models that explain the underlying reasons behind changes in resale ticket prices? (`RESEARCH_PROGRAMME.md`)
 
-The company's own agent ran brief v6 on 2026-11-22. Its outputs are in `docs/context/prior-run-2026-11-22/`. What it found:
+## Pipeline
 
-1. **Nothing reliably beats "the price won't change"** out of sample, at 1 week or 1 month. A2's out-of-sample R² against zero change was -0.011 and -0.014 at 1 week (development and holdout) and -0.056 and +0.007 at 1 month (the +0.007 is not significant).
-2. **The lifecycle curve forecasts worse than zero change**, by 10% to 17% in squared error. The average path is real, but it doesn't forecast an individual event's next move.
-3. **Timing alone doesn't pay after the 6.8% fee.** Buying everything at the market median loses about 6% to 7% per trade. The only positive rule averages +0.5% (top decile by P(touch +25%), 1 month) but its median trade loses 7.8%.
-4. **Effects worth keeping as buy filters** (in sample):
-   - mean reversion (prices that just rose fall back, t of -2.2 to -3.0);
-   - falling supply (t of -1.6 to -3.2);
-   - Spotify listener growth (t of 2.2 to 2.8, but only on Sep to Nov 2026).
-5. **The edge probably has to come from entry**, i.e. buying on AQ below the market. It hasn't been measured yet.
+| Stage | Item | Status | Gate | Blocked by |
+|---|---|---|---|---|
+| 0 Framing and pre-registration | 001-framing | **In progress:** draft register (S01 to S24, H18 to H24 new) | G0: Loick approves the register, expected signs, base measures and materiality threshold | Loick's review |
+| 1 Data pull and quality control | 002-data-pull | Not started | G1 | The first delivery in `data/inbox/` (Q-001) |
+| 2 Signal identification (X) | 003-signal-identification | Not started | G2 | Stage 1 |
+| 3 Hypothesis testing | 004-hypothesis-tests | Not started | G3 | Stage 2 |
+| 4 Feature engineering | 005-features | Not started | G4 | Stage 3 |
+| 5 In-sample modelling | 006-in-sample | Not started | G5 | Stage 4 |
+| 6 Out-of-sample testing | 007-out-of-sample | Not started | G6 (Loick opens HO-001) | Stage 5, enough data after cutoff C |
+| 7 Robustness and forward test | 008-robustness | Not started | G7 | Stage 6 |
 
-Not run in the prior run: A0 (hedonic seat model), A1, A3, C (the panel VAR) and the whole risk phase (VaR/ES and Monte Carlo). The reasons are in its `SUMMARY_FOR_LOICK.md`.
+## Papers
+| Paper | Status |
+|---|---|
+| WP-1 Data and stylized facts | Not started |
+| WP-2 Hypothesis tests | Not started |
+| WP-3 Models in and out of sample | Not started |
+| WP-4 Robustness and forward test | Not started |
+| Synthesis | Not started |
 
-## Blocking question
+## Where things stood before the programme
+The company's agent ran brief v6 on 2026-11-22 (`docs/context/prior-run-2026-11-22/`):
+1. **Nothing reliably beat "no change" out of sample** at 1 week or 1 month, and the lifecycle curve forecast worse than zero change.
+2. **In-sample effects:** mean reversion (t of -2.2 to -3.0), falling supply (t of -1.6 to -3.2) and Spotify listener growth (t of 2.2 to 2.8, Sep to Nov 2026 only). These are now register signals S18, S06 and S02. Because the prior run already saw them, they can only be confirmed in time (programme, section 3).
+3. **Timing alone doesn't pay** after the 6.8% fee. The edge probably comes from entry (AQ).
 
-**Data access (Q-001).** This repository has no data yet. Nothing can run until the company provides a read-only snapshot.
-
-## Next items, ranked
-
-| # | Item | Question | Blocked by |
-|---|---|---|---|
-| 1 | AQ entry discount | Does buying at the AQ price instead of the market median turn the economic backtest positive after costs? | Q-001; section-level AQ prices |
-| 2 | Performer mapping and signal backfill | Does Spotify listener growth (H2) hold out of sample once signals extend before Sep 2026? | Q-001; mapping Ticker performer IDs to platform IDs |
-| 3 | Risk on the owner's book | Portfolio VaR/ES at 1 day and 1 week | Q-001; daily price series for the owner's shows (prior-run Q-03) |
-| 4 | Smaller acts | Do results hold beyond the best-covered (bigger-name) concerts? | Q-001 |
-
-## Completed items
-
-None yet.
+## Backlog (outside the current problem statement)
+| Item | Question | Blocked by |
+|---|---|---|
+| AQ entry discount | Does buying at the AQ price turn the economic backtest positive after costs? | Data; section-level AQ prices |
+| Risk on the owner's book | Portfolio VaR/ES at 1 day and 1 week | Daily series for the owner's shows (prior-run Q-03) |

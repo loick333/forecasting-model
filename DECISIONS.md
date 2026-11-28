@@ -24,6 +24,20 @@ Loick review: recommended
 ### D-021 | 2026-11-28 | Constitution v1.1
 Decision: added section 7 (engineering discipline). The Karpathy guidelines are installed verbatim as a skill (`.claude/skills/karpathy-guidelines/`, pinned to commit 2c60614). The loop-engineering article's principles are adapted into rules: cheap checks first, small verified steps, and an autonomy level per step.
 Why: Loick asked for both, to reduce mistakes.
-Departure: the guidelines' "if unclear, stop and ask" is replaced by "write the assumption down and continue", except for the stop conditions in section 6. This keeps autonomous runs possible while Loick reviews in batches.
+Departure (from the guidelines): their "if unclear, stop and ask" is replaced by "write the assumption down and continue", except for the stop conditions in section 6. This keeps autonomous runs possible while Loick reviews in batches.
 Reversible: yes.
 Loick review: recommended
+
+### D-022 | 2026-11-29 | Research programme v1.0 (constitution v1.3)
+Decision: the Research Unit follows `RESEARCH_PROGRAMME.md`. Loick's six stages (data pull, signal identification, hypothesis testing, feature engineering, in-sample, out-of-sample) are kept in his order. Five changes were made:
+1. A Stage 0 pre-registers hypotheses before the data arrives.
+2. A Stage 7 adds robustness checks and a prospective forward test.
+3. Every signal is tested on two tracks, driver and forecast.
+4. An exploration / confirmation split by artist, so that signals found in Stage 2 are tested on data that didn't produce them.
+5. Multiple-testing standards (Benjamini-Hochberg for pre-specified hypotheses; |t| ≥ 3 plus replication for data-found signals).
+
+Why: the problem statement asks for "statistically relevant" signals and "underlying reasons". Exploring and testing on the same data would make the first unprovable, and forecasting alone would miss the second. The process follows Quant Enthusiasts (2026) on hypothesis-first signal research, adapted to about one year of data.
+Alternatives considered: a time-based exploration / confirmation split (rejected: it halves an already short history and leaves no seasonal cycle on either side).
+Impact: signals the prior run already saw (mean reversion, supply, Spotify) can only be confirmed on the time holdout or in the forward test.
+Reversible: yes, until the sample split is drawn in Stage 1. After that, only with a new holdout.
+Loick review: required
