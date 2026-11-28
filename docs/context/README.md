@@ -1,6 +1,6 @@
 # Context documents (read-only)
 
-Background copied from Loick's notes on 2026-11-28. Don't edit these files (constitution 7.2). If one is wrong, record it in `DECISIONS.md`.
+Background copied from Loick's notes on 2026-11-28. Don't edit these files (constitution 8.2). If one is wrong, record it in `DECISIONS.md`.
 
 | File | What it is | Source |
 |---|---|---|

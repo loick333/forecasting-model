@@ -20,3 +20,10 @@ Decision: the prior run's holdout (the 12 weeks before 2026-11-22) is recorded a
 Why: the prior run already reported results on that window, so it can no longer count as out of sample.
 Reversible: no.
 Loick review: recommended
+
+### D-021 | 2026-11-28 | Constitution v1.1
+Decision: added section 7 (engineering discipline). The Karpathy guidelines are installed verbatim as a skill (`.claude/skills/karpathy-guidelines/`, pinned to commit 2c60614). The loop-engineering article's principles are adapted into rules: cheap checks first, small verified steps, and an autonomy level per step.
+Why: Loick asked for both, to reduce mistakes.
+Departure: the guidelines' "if unclear, stop and ask" is replaced by "write the assumption down and continue", except for the stop conditions in section 6. This keeps autonomous runs possible while Loick reviews in batches.
+Reversible: yes.
+Loick review: recommended

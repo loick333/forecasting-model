@@ -12,7 +12,8 @@ data/private/
 *.parquet
 *.feather
 
-# Secrets
+# Secrets and personal Claude Code settings
+.claude/settings.local.json
 .env
 *.key
 credentials*.json

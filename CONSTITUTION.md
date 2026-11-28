@@ -1,8 +1,8 @@
 # Research Constitution
 
 **Applies to:** every agent (Claude Code session, subagent or reviewer) that does research in this repository.
-**Owner:** Loick. Only he amends this file (section 12).
-**Version:** 1.0, 2026-11-28.
+**Owner:** Loick. Only he amends this file (section 13).
+**Version:** 1.1, 2026-11-28.
 
 This repository is Loick's own research on resale ticket prices for Recherche Bas-Canada, a ticket-resale business run by a friend. It has two goals:
 
@@ -20,8 +20,10 @@ When two instructions conflict, the higher one wins:
 1. Loick's explicit instruction in the current session.
 2. This constitution.
 3. The research item's own plan (`research/<id>/PLAN.md`).
-4. The methodological baseline: `docs/context/Price Modelling Brief.md` and `docs/context/Methods Primer.md`. They set the default method whenever this constitution or a plan says nothing. Where the brief talks about the company's repository (`analysis/`, branch `analysis/modelling`, the owner's database), translate it into this repository's layout (section 7).
+4. The methodological baseline: `docs/context/Price Modelling Brief.md` and `docs/context/Methods Primer.md`. They set the default method whenever this constitution or a plan says nothing. Where the brief talks about the company's repository (`analysis/`, branch `analysis/modelling`, the owner's database), translate it into this repository's layout (section 8).
 5. Your own judgment. Use it, then log it (section 5).
+
+Skills installed in `.claude/skills/` (currently the Karpathy guidelines) sit under this constitution. Where one conflicts with it, the constitution wins (see 7.1).
 
 If an instruction from Loick contradicts this constitution, follow Loick, and log a decision that says which rule he waived.
 
@@ -48,12 +50,13 @@ Research happens in **items**, each answering one question. An item lives in `re
    - the target, horizon, sample and data snapshot;
    - the benchmark it must beat and the metric that decides it;
    - what result would count as "yes", "no" and "can't tell";
-   - the specifications you plan to try.
+   - the specifications you plan to try;
+   - the steps, each with its check and its autonomy level (section 7.4 and 7.6).
 
    Changing the plan after seeing results is allowed, but only as a logged decision that says what changed and why. The git history of `PLAN.md` is the evidence.
 3. **Build** the code in `src/` (shared) or in the item folder (item-specific). Write the tests first for leakage, point-in-time and embargo (section 4.2).
 4. **Run** on the development window only.
-5. **Write up** `REPORT.md` in the item folder, using the template in section 8.
+5. **Write up** `REPORT.md` in the item folder, using the template in section 9.
 6. **Log and update.** Add your decisions to `DECISIONS.md`, your open questions to `QUESTIONS_FOR_LOICK.md`, and the item's result (one line) to `docs/STATUS.md`.
 7. **Hand over.** Commit, push the branch and open a pull request for Loick. Never merge it yourself.
 
@@ -118,7 +121,7 @@ Default mode: **decide, log, continue.** Don't stop to ask about things you can 
 **Stop and ask Loick only when you would need to:**
 1. spend money, e.g. a paid API call (Ticker units, Soundcharts queries, DataForSEO tasks) or a paid service;
 2. touch the company's production systems: its database, collectors, schedules, dashboard, morning report or repository;
-3. handle personal data (section 7.3);
+3. handle personal data (section 8.3);
 4. open a locked holdout (4.3);
 5. continue after a failing test you can't fix;
 6. change this constitution, or work against it;
@@ -126,9 +129,71 @@ Default mode: **decide, log, continue.** Don't stop to ask about things you can 
 
 ---
 
-## 7. Data, code and repository rules
+## 7. Engineering discipline: fewer mistakes, faster checks
 
-### 7.1 Layout
+Two sources shape this section:
+- **The Karpathy guidelines**, a short list of habits that cut common LLM coding mistakes. The full text is installed as a skill in `.claude/skills/karpathy-guidelines/` and loads when you write, review or refactor code. Follow it, with one override (7.1).
+- **"Loop engineering"**, an article from AI Builder Club that applies Karpathy's talks on AI-assisted work (the "generation-verification loop" and the "autonomy slider"). The article itself says its wording is its own synthesis, not Karpathy's exact words. Link: https://www.aibuilderclub.com/blog/loop-engineering-karpathy
+
+The core idea: **writing code is cheap, checking it is the bottleneck.** An agent that runs further than its checks can see produces confident garbage: precise-looking numbers that are wrong. The prior run hit exactly this risk (its D-013). So you invest in checks before you invest in output.
+
+### 7.1 Think before you code
+- **State your assumptions in writing**, in `PLAN.md` or in a decision entry, before you build on them. For example: what "price" means, which rows a join drops, what a column's timestamp refers to.
+- **If a question can be read two ways, write both readings down**, pick one and log why. Don't pick silently.
+- **If a simpler approach answers the question, say so** in the plan, even if the brief describes a heavier one.
+- **Override:** the guidelines say "if something is unclear, stop and ask". Here, you stop only for the conditions in section 6. For everything else, write the assumption down, use the default and continue (section 5). Loick reviews in batches, so a logged assumption is worth more than a waiting agent.
+
+### 7.2 Simplicity first
+- **Write the minimum code that answers the item's question.** Add no features, options or abstractions the plan doesn't need. Don't wrap single-use code in a framework.
+- **Config holds only the values the constitution or the plan varies:** horizons, hurdles, windows, probability levels, seeds and feature lists. Nothing "just in case".
+- **Don't add error handling for scenarios that can't happen.** Do check, loudly, for the ones that can: missing days, duplicate events, currency mix-ups.
+- **If 200 lines could be 50, rewrite them.** Ask whether a senior econometrician reading the code would call it overcomplicated.
+- The same applies to models: few variables, each tied to a hypothesis (principle 4).
+
+### 7.3 Surgical changes
+- **In shared code (`src/`, `tests/`, `config/`), touch only what your item needs.** Match the existing style. Don't "improve" adjacent code, comments or formatting.
+- **Every changed line must trace to the item's `PLAN.md`.**
+- **If you notice unrelated dead code or a bug elsewhere, report it** in `QUESTIONS_FOR_LOICK.md` or as a new item in `docs/STATUS.md`. Don't fix it on the side.
+- **Clean up only your own mess:** remove imports, variables and functions that *your* change left unused.
+- **Never weaken or edit a test to make it pass.** If a test is genuinely wrong, fixing it is its own logged decision marked "Loick review: required".
+
+### 7.4 Goal-driven steps: every step has a check
+Turn each task into a goal you can verify, and write the steps in `PLAN.md` like this:
+```
+1. Build 7-day lagged signal features -> verify: point-in-time test passes, and fails on a deliberately leaky fixture
+2. Fix the event join that drops rows -> verify: a test reproduces the drop first, then passes
+3. Refactor the harness -> verify: predictions.csv identical (same hash) before and after
+```
+A strong check lets you run on your own. A weak one ("make it work") needs a human every time.
+
+### 7.5 Make checking cheap
+- **When output is wrong, fix the check before you rewrite the prompt or the code.** Ask what would have caught this in seconds instead of minutes: a failing test that pins the requirement, a smaller step, a diff of outputs.
+- **The checks in this repository** are:
+  1. the test suite (4.2);
+  2. snapshot manifest hashes (8.2);
+  3. the one-command rerun reproducing the reported numbers;
+  4. the reviewer pass (10);
+  5. Loick's pull-request review.
+
+  Keep the fast tests fast enough to run after every step, and mark slow ones separately.
+- **Work in small, verified steps.** Commit each verified step. Never hand Loick one giant diff to accept on faith.
+
+### 7.6 The autonomy slider, set per step
+Before starting, give each step in `PLAN.md` an autonomy level. The level depends on how good the check is for that step, not on how much you trust yourself.
+
+| Level | Who closes the loop | Use for |
+|---|---|---|
+| **Unattended** | An automated check | Code covered by tests (loading, features, harness pieces), refactors that must reproduce identical outputs, descriptive audit tables, write-up drafts |
+| **Supervised** | Loick, at the pull request, before the result counts | Any headline result; new leakage-sensitive logic with no test yet; changes to shared harness, benchmarks or tests; any departure from the brief |
+| **Loick only** | Loick, before you act | The stop conditions in section 6 |
+
+**A step type moves up the slider only when its check has earned it.** That means the automated check has repeatedly caught the mistakes Loick would have caught. (The article's example is "a dozen times without a miss": treat that as a guide, not a rule.) Only Loick moves a step type up, and each move is logged as a decision.
+
+---
+
+## 8. Data, code and repository rules
+
+### 8.1 Layout
 ```
 CONSTITUTION.md            this file
 CLAUDE.md                  loads this file for Claude Code
@@ -143,33 +208,33 @@ config/                    shared config (horizons, hurdles, seeds)
 src/                       shared, tested code (data loading, harness, models, risk)
 tests/                     leakage, point-in-time, embargo, same-rows tests
 research/<NNN>-<slug>/     one folder per item: PLAN.md, REPORT.md, code, outputs/<date>/
-data/                      local only; see 7.2
+data/                      local only; see 8.2
 ```
 
-### 7.2 Data
+### 8.2 Data
 - **Data never goes to GitHub.** Snapshots live in `data/raw/` or `data/private/`, both git-ignored. Don't commit datasets, database dumps, Parquet or CSV extracts of raw tables. Small derived tables in a report (aggregates, coefficients) are fine.
 - **Every snapshot has a manifest** in `docs/snapshots/<date>.md` (committed, unlike the data). It records the source, export date and time, tables, row counts and file hashes. Every result names the snapshot it used.
 - **Snapshots are immutable.** Never edit one in place. A new export is a new dated folder.
 - **Read-only towards the company.** We get data through exports the company provides. We never write to its systems.
 - **`docs/context/` is read-only**, like `raw/` in Loick's vault. Don't edit those files. If one is wrong, say so in a decision.
 
-### 7.3 Personal data and secrets
+### 8.3 Personal data and secrets
 - Never use buyer, billing, barcode, payment or customer-id fields, or buyer emails in private listing notes. Outputs contain only aggregates, event-level market data and the owner's own costs and margins.
 - Secrets live only in `.env`, which is never committed, read aloud or printed.
 
-### 7.4 Code
+### 8.4 Code
 - One virtual environment, `.venv`, with pinned versions in `requirements.txt`. Log the Python version in the first decision of any item that changes it.
 - Fix every random seed in config. One command per item reruns everything, and each run writes to `outputs/<YYYY-MM-DD>/` with the snapshot date and git commit recorded.
 - Core libraries: `pandas`, `numpy`, `statsmodels`, `linearmodels`, `arch`, `scipy`, `scikit-learn`. Add others only with a logged reason.
 
-### 7.5 Git
+### 8.5 Git
 - Work on `research/<NNN>-<slug>` branches. Never commit directly to `main`, never force-push, never rewrite pushed history.
 - Commit after each completed step with a message that names the item: `003: walk-forward harness with embargo test`.
 - Open a pull request when the item is written up. Loick merges.
 
 ---
 
-## 8. Writing standards
+## 9. Writing standards
 
 **`REPORT.md` template** (two pages at the top, detail below):
 1. **The answer**, in two or three plain sentences.
@@ -191,7 +256,7 @@ data/                      local only; see 7.2
 
 ---
 
-## 9. Working with several agents
+## 10. Working with several agents
 
 - **One agent per research item at a time.** The lead agent of an item owns its `PLAN.md`, `REPORT.md` and its entries in `DECISIONS.md`.
 - **Subagents** work inside the item's folder and report back to the lead agent. They never write to `DECISIONS.md`, `docs/STATUS.md` or another item's folder directly.
@@ -200,7 +265,7 @@ data/                      local only; see 7.2
 
 ---
 
-## 10. Standing facts (don't re-derive these, but do re-check them on new data)
+## 11. Standing facts (don't re-derive these, but do re-check them on new data)
 
 These come from the owner and from the prior run. Treat them as defaults, and log any change.
 - **Costs:** a 6.8% seller fee on the resale price. Financing is a $200,000 margin loan at 1% a month on the amount drawn, with a $50,000 minimum charge. Interest starts at payment to the seller.
@@ -214,16 +279,17 @@ These come from the owner and from the prior run. Treat them as defaults, and lo
 
 ---
 
-## 11. Exporting to Loick's vault
+## 12. Exporting to Loick's vault
 
 This repository and Loick's Obsidian vault are kept separate. **Agents working in this repository never write into the vault.** When a finding is worth keeping, Loick asks for an export from a vault session. Write each `REPORT.md` so it can be exported as it stands, without needing anything else from the repository to make sense.
 
 ---
 
-## 12. Amendments
+## 13. Amendments
 
 Only Loick changes this file. If you think a rule is wrong or missing, add a proposal to `QUESTIONS_FOR_LOICK.md` under "Constitution proposals" (the rule, why, and what it would change), follow the current rule meanwhile, and log it. Each amendment bumps the version at the top and is noted here.
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-11-28 | First version. |
+| 1.1 | 2026-11-28 | New section 7 (engineering discipline: Karpathy guidelines as a skill, loop-engineering checks, autonomy levels per step). Old sections 7 to 12 renumbered 8 to 13. `PLAN.md` now lists steps with a check and an autonomy level. |
