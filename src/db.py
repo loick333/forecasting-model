@@ -1,5 +1,7 @@
-"""Read-only connection to the company database over Meshnet (constitution 8.2).
+"""Read-only connection to the company database (constitution 8.2).
 
+Goes through the Cloudflare Access tunnel, which must be open first:
+    cloudflared access tcp --hostname db.bas-canada.ca --url localhost:15432
 Credentials come from .env (never committed). Every session is forced read-only
 and every statement is capped at 5 minutes, so a pull can't write or hog the
 company's PC.

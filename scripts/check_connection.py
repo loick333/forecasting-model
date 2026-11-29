@@ -17,7 +17,7 @@ TABLES_SQL = """
 select table_schema, table_name
 from information_schema.tables
 where table_schema not in ('pg_catalog', 'information_schema')
-  and has_table_privilege(quote_ident(table_schema) || '.' || quote_ident(table_name), 'SELECT')
+  and has_any_column_privilege(quote_ident(table_schema) || '.' || quote_ident(table_name), 'SELECT')
 order by 1, 2
 """
 

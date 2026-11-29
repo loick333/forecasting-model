@@ -2,7 +2,7 @@
 
 **Applies to:** every agent (Claude Code session, subagent or reviewer) that does research in this repository.
 **Owner:** Loick. Only he amends this file (section 13).
-**Version:** 1.4, 2026-11-29.
+**Version:** 1.5, 2026-11-29.
 
 This repository is Loick's own research on resale ticket prices for Recherche Bas-Canada, a ticket-resale business run by a friend. It has two goals:
 
@@ -218,18 +218,22 @@ research/
   TRIALS.md                every test and specification run (append-only)
   SAMPLE_SPLIT.md          exploration / confirmation split (written once)
   <NNN>-<slug>/            one folder per item: PLAN.md, REPORT.md, code, outputs/<date>/
-data/                      local only, git-ignored: inbox/ (Meshnet drop zone), raw/<date>/ (snapshots), private/; see 8.2
+data/                      local only, git-ignored: inbox/ (file drop zone), raw/<date>/ (snapshots), private/; see 8.2
 ```
 
 ### 8.2 Data
-- **The primary source is a read-only connection to the company database over NordVPN Meshnet** (`src/db.py`, settings in `.env`). Pulling from it is allowed only under these rules:
+- **The primary source is a read-only connection to the company database through a Cloudflare Access tunnel** (`src/db.py`, settings in `.env`: host `localhost`, port `15432`). Before connecting, open the tunnel and keep its window open for the whole pull:
+  ```
+  cloudflared access tcp --hostname db.bas-canada.ca --url localhost:15432
+  ```
+  The first connection opens a browser login (Loick's email and a one-time code). Only Loick logs in. Agents never handle the Cloudflare login. Pulling is allowed only under these rules:
   1. **Only Stage 1 pull code connects.** Analysis, models and papers never query the live database. They run on snapshots.
   2. **Every pull uses `src/db.py`.** It forces the session to read-only and caps every statement at 5 minutes. Use one connection at a time.
   3. **Queries are committed SQL files in `sql/`**, `SELECT` only, with **explicit column lists** (never `SELECT *`), so personal-data columns are never pulled (8.3). Chunk large tables by date.
   4. **Pull outside the company's busy windows:** not around the 03:00 nightly backup, and not between 06:45 and 07:30 Toronto time (the morning report). Keep each pull to minutes, not hours.
   5. **Every pull becomes a dated snapshot** in `data/raw/<YYYY-MM-DD>/`. Its manifest (below) also records the server time of the pull and the hash of each SQL file used.
   6. **Run `python -m scripts.check_connection` before the first pull of a session.** If the session isn't read-only, or a readable column looks like personal data, stop and tell Loick.
-- **Files can still arrive in `data/inbox/`** (NordVPN Meshnet file sharing), as a second channel. Treat the inbox as a drop zone, not as a dataset:
+- **Files can still arrive in `data/inbox/`** (sent by the owner), as a second channel. Treat the inbox as a drop zone, not as a dataset:
   - never run models on files in it;
   - never execute or import anything that arrives in it (scripts, notebooks, macros);
   - to ingest a delivery, copy it into a new dated snapshot folder `data/raw/<YYYY-MM-DD>/`, write its manifest (below), and only then use it;
@@ -318,3 +322,4 @@ Only Loick changes this file. If you think a rule is wrong or missing, add a pro
 | 1.2 | 2026-11-29 | Data arrives in `data/inbox/` over NordVPN Meshnet; ingest rules added to 8.2; all of `data/` git-ignored. |
 | 1.3 | 2026-11-29 | The research programme (`RESEARCH_PROGRAMME.md`) joins the order of authority; principle 3 distinguishes the driver and forecast tracks; working papers, referee reports, the signal register and the trials ledger are added. |
 | 1.4 | 2026-11-29 | The primary data source is a read-only database connection over Meshnet, with pull rules in 8.2; stop condition 2 narrowed to match; the inbox stays as a second channel. |
+| 1.5 | 2026-11-29 | The connection runs through a Cloudflare Access tunnel instead of Meshnet (Meshnet couldn't connect). The pull rules are unchanged. |

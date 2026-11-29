@@ -48,3 +48,15 @@ Why: Loick confirmed the database as the data source. Snapshots keep results rep
 Alternatives considered: analysing on the live database (rejected: results change under you, and it loads the company's PC); `SELECT *` exports (rejected: they could pull encrypted personal columns).
 Reversible: yes.
 Loick review: recommended
+
+### D-024 | 2026-11-29 | Data access via Cloudflare (constitution v1.5)
+Decision: the database connection runs through a Cloudflare Access TCP tunnel (`db.bas-canada.ca` to `localhost:15432`) instead of NordVPN Meshnet. The pull rules in 8.2 are unchanged.
+Evidence: `scripts/check_connection.py` on 2026-11-29 showed:
+- connected as `research_loick_ro` to PostgreSQL 18.6, read-only session;
+- 66 readable tables, granted column by column, including `aq_*` and `section_*` tables that aren't in the platform document of 2026-11-20;
+- 6 flagged columns, all false positives (payment status and amounts of the company's own purchases, and a `has_buyer` yes/no flag). No buyer, billing, email or barcode column is readable.
+
+The checker was fixed to count tables with column-level grants (`has_any_column_privilege`).
+Impact: the `section_*` and `aq_*` tables may provide the section-level prices the prior run lacked (its D-004), which would make Model A0 and the AQ entry test possible. To be checked in Stage 1.
+Reversible: yes.
+Loick review: recommended

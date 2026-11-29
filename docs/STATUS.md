@@ -10,7 +10,7 @@ What data signals are statistically relevant to be turned into explainable mathe
 | Stage | Item | Status | Gate | Blocked by |
 |---|---|---|---|---|
 | 0 Framing and pre-registration | 001-framing | **In progress:** draft register (S01 to S24, H18 to H24 new) | G0: Loick approves the register, expected signs, base measures and materiality threshold | Loick's review |
-| 1 Data pull and quality control | 002-data-pull | Not started | G1 | The database connection over Meshnet: host not reachable yet (Q-001); password to be put in `.env` |
+| 1 Data pull and quality control | 002-data-pull | Not started | G1 | G0 sign-off. The connection works (Cloudflare tunnel, D-024) |
 | 2 Signal identification (X) | 003-signal-identification | Not started | G2 | Stage 1 |
 | 3 Hypothesis testing | 004-hypothesis-tests | Not started | G3 | Stage 2 |
 | 4 Feature engineering | 005-features | Not started | G4 | Stage 3 |
