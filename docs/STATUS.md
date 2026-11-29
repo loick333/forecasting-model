@@ -21,7 +21,7 @@ What data signals are statistically relevant to be turned into explainable mathe
 ## Papers
 | Paper | Status |
 |---|---|
-| WP-1 Data and stylized facts | **v0.1 draft** (data part, with memo to the PI); referee report `papers/WP-1-data/referee-v0.1.md` |
+| WP-1 Data and stylized facts | **v0.2 draft** (data part, with memo to the PI), revised after referee report v0.1 (major revision; response in `response-v0.1.md`) |
 | WP-2 Hypothesis tests | Not started |
 | WP-3 Models in and out of sample | Not started |
 | WP-4 Robustness and forward test | Not started |

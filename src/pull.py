@@ -71,7 +71,7 @@ def write_manifest(date: str, server_time, results: list[dict], total_s: float) 
         "|---|---|---|---|---|---|---|",
     ]
     for r in results:
-        lines.append(f"| {r['table']} | {r['rows']:,} | {r['columns']} | {r['mb']:.1f} | `{r['sha256'][:16]}` | `{r['sql_sha256'][:16]}` | {r['seconds']:.0f} |")
+        lines.append(f"| {r['table']} | {r['rows']:,} | {r['columns']} | {r['mb']:.1f} | `{r['sha256']}` | `{r['sql_sha256']}` | {r['seconds']:.0f} |")
     path = Path("docs/snapshots") / f"{date}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")

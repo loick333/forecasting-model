@@ -1,12 +1,13 @@
 {
   "snapshot": "2026-11-29",
+  "snapshot_server_time_utc": "2026-11-29 18:02:40.619368+00:00",
   "events": {
     "rows": 39229,
     "event_date_range": [
       "2026-01-01",
       "2027-11-29"
     ],
-    "share_with_performer": 0.819,
+    "share_with_performer": 0.8194,
     "status": {
       "onsale": 37073,
       "offsale": 1007,
@@ -14,79 +15,280 @@
       "cancelled": 506,
       "postponed": 1
     },
-    "currency": {
-      "none": 29620,
-      "USD": 8868,
-      "CAD": 741
-    },
-    "country": {
-      "US": 35937,
-      "CA": 3292
-    },
-    "past_but_status_onsale": 6777,
-    "duplicate_performer_venue_date": 542,
+    "started_but_status_onsale": 6781,
     "share_with_timezone": 1.0,
-    "share_with_face_range": 0.245
+    "share_with_face_range_all": 0.2449,
+    "share_with_face_range_priced": 0.0207,
+    "currency_null_share": 0.7551,
+    "duplicates": {
+      "groups": 514,
+      "rows": 1066,
+      "groups_with_addon_name": 440,
+      "groups_containing_a_priced_event": 120,
+      "groups_with_more_than_one_priced_event": 8,
+      "priced_duplicate_names": [
+        "2-DAY PASS: Blue October: Foiled 20th Anniversary World Tour",
+        "A Perfect Circle with special guest The Cult",
+        "A Perfect Circle with special guest The Cult",
+        "ALLEYCVT",
+        "Alanis Morissette",
+        "Alex Warren: Live in Las Vegas for New Year's Eve",
+        "Alex Warren: Live in Las Vegas for New Year's Eve",
+        "Backstreet Boys: Into The Millennium",
+        "Backstreet Boys: Into The Millennium",
+        "Backstreet Boys: Into The Millennium",
+        "Backstreet Boys: Into The Millennium",
+        "Backstreet Boys: Into The Millennium",
+        "Backstreet Boys: Into The Millennium",
+        "Billy Strings",
+        "Billy Strings",
+        "Billy Strings",
+        "Blue October - Foiled 20th Anniversary World Tour",
+        "Blue October: Foiled 20th Anniversary World Tour",
+        "Blue October: Foiled 20th Anniversary World Tour",
+        "Christmas Together with Amy Grant, Michael W. Smith, and CeC"
+      ]
+    }
   },
   "venues": {
     "rows": 3630,
-    "share_with_capacity": 0.11,
+    "share_with_capacity": 0.1096,
     "capacity_source": {
       "none": 3232,
       "wikidata": 378,
       "manual": 20
     }
   },
-  "ticker_series_daily": {
-    "rows": 281648,
-    "by_source": {
-      "vs": 83328,
-      "sh": 53945,
-      "sg": 52530,
-      "tmr": 37208,
-      "gt": 34649,
-      "aq": 19988
+  "panel": {
+    "rows": 98803,
+    "events": 2028,
+    "performers": 256,
+    "rows_by_origin": {
+      "series": 83328,
+      "snapshot": 15475
     },
-    "share_event_id_null": 0.0,
-    "duplicate_keys": 0
-  },
-  "vs_series": {
-    "events": 1499,
+    "events_only_in_snapshots": 529,
+    "rows_by_mode": {
+      "backfill": 81218,
+      "live": 17585
+    },
+    "live_from": "2026-11-18",
     "day_range": [
       "2025-10-27",
       "2026-11-29"
     ],
-    "rows_by_mode": {
-      "backfill": 80437,
-      "live": 2891
+    "share_rows_from_sep_2026": 0.9048,
+    "events_by_country": {
+      "US": 1861,
+      "CA": 167
     },
-    "first_live_day": "2026-11-16",
-    "zero_change_share_by_mode": {
-      "backfill": 0.352,
-      "live": 0.31
-    },
-    "share_days_missing_inside_series": 0.04,
+    "events_started_by_snapshot": 334,
     "series_span_days": {
-      "p10": 19.0,
-      "p25": 37.0,
-      "p50": 61.0,
-      "p75": 61.0,
-      "p90": 66.0
+      "p10": 5.0,
+      "p25": 12.0,
+      "p50": 59.0,
+      "p75": 73.0,
+      "p90": 73.0
     },
     "days_to_show_at_first_price": {
-      "p10": 61.0,
-      "p25": 73.5,
-      "p50": 93.0,
-      "p75": 161.0,
-      "p90": 213.2
+      "p10": 35.0,
+      "p25": 63.75,
+      "p50": 87.0,
+      "p75": 147.0,
+      "p90": 204.0
     },
-    "events_first_price_over_90d_out": 784,
-    "events_finished_by_snapshot": 291,
-    "currency": {
-      "USD": 78309,
-      "CAD": 5019
-    },
+    "events_first_price_over_90d_out": 956,
+    "share_days_missing_inside_series": 0.0346,
+    "duplicate_event_days": 0,
     "share_all_in_below_before_fee": 0.0,
+    "overlap_series_vs_snapshot": {
+      "event_days": 3081,
+      "share_exactly_equal": 0.5469,
+      "abs_log_diff": {
+        "p50": 0.0,
+        "p90": 0.04,
+        "p99": 0.19
+      }
+    },
+    "zero_change_share": {
+      "by_mode": {
+        "backfill": 0.3569,
+        "live": 0.4559
+      },
+      "by_mode_d006_definition_nov17": {
+        "backfill": 0.3568,
+        "live": 0.4481
+      },
+      "by_mode_within_days_to_show": {
+        "(-1, 3]": {
+          "backfill": [
+            0.128,
+            250
+          ],
+          "live": [
+            0.1192,
+            1250
+          ]
+        },
+        "(3, 7]": {
+          "backfill": [
+            0.1789,
+            777
+          ],
+          "live": [
+            0.249,
+            1229
+          ]
+        },
+        "(7, 14]": {
+          "backfill": [
+            0.2777,
+            2146
+          ],
+          "live": [
+            0.4287,
+            2286
+          ]
+        },
+        "(14, 30]": {
+          "backfill": [
+            0.3269,
+            9360
+          ],
+          "live": [
+            0.4801,
+            3641
+          ]
+        },
+        "(30, 60]": {
+          "backfill": [
+            0.3613,
+            23382
+          ],
+          "live": [
+            0.4889,
+            1624
+          ]
+        },
+        "(60, 90]": {
+          "backfill": [
+            0.3928,
+            14813
+          ],
+          "live": [
+            0.5535,
+            1776
+          ]
+        },
+        "(90, 180]": {
+          "backfill": [
+            0.3556,
+            20760
+          ],
+          "live": [
+            0.5267,
+            4048
+          ]
+        },
+        "(180, 10000]": {
+          "backfill": [
+            0.3614,
+            8196
+          ],
+          "live": [
+            0.57,
+            1200
+          ]
+        }
+      },
+      "by_mode_and_origin": {
+        "backfill/series": [
+          0.3563,
+          79596
+        ],
+        "backfill/snapshot": [
+          0.8864,
+          88
+        ],
+        "live/series": [
+          0.1425,
+          2197
+        ],
+        "live/snapshot": [
+          0.5023,
+          14858
+        ]
+      },
+      "live_same_origin_within_days_to_show": {
+        "(-1, 3]": {
+          "series": [
+            0.0978,
+            1166
+          ],
+          "snapshot": [
+            0.4444,
+            63
+          ]
+        },
+        "(3, 7]": {
+          "series": [
+            0.1483,
+            661
+          ],
+          "snapshot": [
+            0.3635,
+            553
+          ]
+        },
+        "(7, 14]": {
+          "series": [
+            0.2743,
+            350
+          ],
+          "snapshot": [
+            0.4591,
+            1884
+          ]
+        },
+        "(14, 30]": {
+          "snapshot": [
+            0.4846,
+            3275
+          ]
+        },
+        "(30, 60]": {
+          "snapshot": [
+            0.4949,
+            1483
+          ]
+        },
+        "(60, 90]": {
+          "snapshot": [
+            0.5584,
+            1669
+          ]
+        },
+        "(90, 180]": {
+          "snapshot": [
+            0.5368,
+            3763
+          ]
+        },
+        "(180, 10000]": {
+          "snapshot": [
+            0.573,
+            1096
+          ]
+        }
+      },
+      "changes_crossing_an_origin_switch": 1179,
+      "changes_total": 96739
+    },
+    "share_whole_dollar_median": {
+      "series": 0.5473,
+      "snapshot": 0.8017
+    },
+    "priced_events_without_event_date": 0,
     "rows_per_month": {
       "2025-10": 16,
       "2025-11": 130,
@@ -101,69 +303,79 @@
       "2026-08": 3186,
       "2026-09": 13622,
       "2026-10": 34630,
-      "2026-11": 25672
+      "2026-11": 41147
+    }
+  },
+  "pre_show_archive": {
+    "rows_dated_before_sep_2026": 9404,
+    "events": 126,
+    "fetched_range": [
+      "2026-11-23",
+      "2026-11-29"
+    ],
+    "show_local_date_range": [
+      "2026-11-23",
+      "2026-11-30"
+    ],
+    "shows_with_long_history_by_week": {
+      "shows Nov 17-22": [
+        0,
+        198
+      ],
+      "shows Nov 23-29": [
+        137,
+        163
+      ]
     }
   },
   "horizon_feasibility": {
     "7d/all": {
-      "events": 1387,
-      "origin_pairs": 10755,
+      "events": 1733,
+      "origin_pairs": 12954,
+      "realized_target_span_weeks": 54,
       "origin_weeks": 51,
-      "origin_range": [
-        "2025-11-17",
-        "2026-11-23"
-      ],
-      "weeks_with_100plus_pairs": 14
+      "weeks_with_100plus_pairs": 15,
+      "share_pairs_in_dense_weeks": 0.9217
     },
     "7d/CA": {
-      "events": 88,
-      "origin_pairs": 649,
+      "events": 119,
+      "origin_pairs": 816,
+      "realized_target_span_weeks": 54,
       "origin_weeks": 50,
-      "origin_range": [
-        "2025-11-17",
-        "2026-11-23"
-      ],
-      "weeks_with_100plus_pairs": 0
+      "weeks_with_100plus_pairs": 0,
+      "share_pairs_in_dense_weeks": 0.0
     },
     "7d/US": {
-      "events": 1299,
-      "origin_pairs": 10106,
+      "events": 1614,
+      "origin_pairs": 12138,
+      "realized_target_span_weeks": 54,
       "origin_weeks": 51,
-      "origin_range": [
-        "2025-11-17",
-        "2026-11-23"
-      ],
-      "weeks_with_100plus_pairs": 14
+      "weeks_with_100plus_pairs": 15,
+      "share_pairs_in_dense_weeks": 0.9226
     },
     "30d/all": {
-      "events": 1147,
-      "origin_pairs": 6721,
+      "events": 1258,
+      "origin_pairs": 7571,
+      "realized_target_span_weeks": 56,
       "origin_weeks": 46,
-      "origin_range": [
-        "2025-10-27",
-        "2026-10-26"
-      ],
-      "weeks_with_100plus_pairs": 11
+      "weeks_with_100plus_pairs": 11,
+      "share_pairs_in_dense_weeks": 0.8657
     },
     "30d/CA": {
-      "events": 71,
-      "origin_pairs": 397,
+      "events": 77,
+      "origin_pairs": 454,
+      "realized_target_span_weeks": 56,
       "origin_weeks": 46,
-      "origin_range": [
-        "2025-10-27",
-        "2026-10-26"
-      ],
-      "weeks_with_100plus_pairs": 0
+      "weeks_with_100plus_pairs": 0,
+      "share_pairs_in_dense_weeks": 0.0
     },
     "30d/US": {
-      "events": 1076,
-      "origin_pairs": 6324,
+      "events": 1181,
+      "origin_pairs": 7117,
+      "realized_target_span_weeks": 56,
       "origin_weeks": 46,
-      "origin_range": [
-        "2025-10-27",
-        "2026-10-26"
-      ],
-      "weeks_with_100plus_pairs": 11
+      "weeks_with_100plus_pairs": 11,
+      "share_pairs_in_dense_weeks": 0.8676
     }
   },
   "ticker_snapshots": {
@@ -173,24 +385,41 @@
       "2026-11-29"
     ],
     "events": 2028,
-    "aq_get_in_from": "2026-11-17",
-    "share_with_aq_get_in": 0.902
+    "events_with_vs_median_per_day": {
+      "2026-11-17": 1464,
+      "2026-11-18": 1413,
+      "2026-11-19": 1399,
+      "2026-11-20": 1404,
+      "2026-11-21": 1400,
+      "2026-11-22": 1428,
+      "2026-11-23": 1393,
+      "2026-11-24": 1417,
+      "2026-11-25": 1449,
+      "2026-11-26": 1438,
+      "2026-11-27": 1436,
+      "2026-11-28": 1459,
+      "2026-11-29": 1456
+    },
+    "share_with_aq_get_in": 0.9025,
+    "aq_get_in_median_dollars": 82.21
   },
   "ticker_sales": {
     "rows": 45386,
-    "sold_range": [
-      "2026-10-09",
-      "2026-11-29"
-    ],
     "events": 910,
-    "marketplace": {
-      "vs": 26821,
-      "sh": 18565
+    "by_marketplace": {
+      "sh": {
+        "rows": 18565,
+        "first": "2026-11-06"
+      },
+      "vs": {
+        "rows": 26821,
+        "first": "2026-10-09"
+      }
     },
     "duplicate_sale_id": 0,
-    "share_with_section": 0.978,
-    "share_with_row": 0.939,
-    "share_with_listed_at": 0.518,
+    "share_with_section": 0.9782,
+    "share_with_row": 0.9392,
+    "share_with_listed_at": 0.5177,
     "days_to_show_at_sale": {
       "p10": 2.0,
       "p25": 8.0,
@@ -199,25 +428,29 @@
       "p90": 40.0
     },
     "hours_listed_to_sold": {
-      "p10": 1.3,
-      "p25": 7.2,
-      "p50": 36.1,
-      "p75": 134.0,
-      "p90": 334.9
+      "p10": 1.32,
+      "p25": 7.19,
+      "p50": 36.07,
+      "p75": 133.99,
+      "p90": 334.91
     }
   },
   "section_snapshots": {
     "rows": 279870,
-    "slot_range": [
-      "2026-11-27",
+    "slot_range_toronto": [
+      "2026-11-26",
       "2026-11-29"
     ],
     "events": 1601,
-    "sources": {
+    "distinct_slots": 12,
+    "rows_by_source": {
       "ticker:vs": 172193,
       "aq_b2b": 107677
     },
-    "distinct_slots": 12,
+    "price_median_by_source_dollars": {
+      "aq_b2b": 180.25,
+      "ticker:vs": 155.5
+    },
     "sections_per_event_read": {
       "p10": 3.0,
       "p25": 7.0,
@@ -225,13 +458,7 @@
       "p75": 43.0,
       "p90": 67.0
     },
-    "share_with_row": 0.0,
-    "rows_per_day": {
-      "2026-11-26": 52631,
-      "2026-11-27": 78074,
-      "2026-11-28": 78088,
-      "2026-11-29": 71077
-    }
+    "share_row_nonnull": 0.0
   },
   "section_sales_daily": {
     "rows": 25014,
@@ -245,19 +472,16 @@
     "rows": 0
   },
   "aq": {
-    "listing_daily_rows": 421996,
+    "aq_listings_rows": 153063,
+    "aq_listing_daily_rows": 421996,
+    "aq_listing_daily_distinct_listings": 126536,
     "listing_daily_range": [
       "2026-11-26",
       "2026-11-29"
     ],
     "events": 1532,
-    "listings": 126536,
-    "listings_first_seen_range": [
-      "2026-11-26",
-      "2026-11-29"
-    ],
-    "share_notes_nonempty": 0.963,
-    "share_my_listing": 0.0,
+    "share_notes_nonempty": 0.9629,
+    "share_my_listing": 0.0003,
     "share_with_section": 1.0,
     "share_with_row": 1.0,
     "changes_rows": 257068,
@@ -271,159 +495,179 @@
       "new": 45366,
       "back": 184
     },
-    "price_unit_check_ratio_min_listing_to_ticker_aq_get_in": {
-      "p10": 86.1,
-      "p25": 100.0,
-      "p50": 100.0,
-      "p75": 100.0,
-      "p90": 100.0
-    },
-    "price_unit_check_pairs": 4933
+    "changed_rows_price_moved": 162914,
+    "changed_rows_quantity_moved": 68,
+    "units": {
+      "aq_listing_daily_min_over_ticker_aq_get_in": {
+        "p10": 86.09,
+        "p50": 100.0,
+        "p90": 100.0
+      },
+      "pairs": 4933,
+      "aq_listings_price_median_raw": 20000.0,
+      "aq_listing_changes_price_median_raw": 16659.0,
+      "ticker_snapshots_aq_get_in_median": 82.21,
+      "section_snapshots_aq_b2b_price_median": 180.25
+    }
   },
   "signals": {
     "rows": 1508900,
-    "entity_types": {
-      "performer": 1444059,
-      "event": 64841
-    },
-    "priced_performers": 205,
+    "priced_performers": 256,
     "by_metric": {
       "google_trends/trends_anchor": {
-        "rows": 50190,
         "performers": 188,
         "first": "2026-08-20",
         "last": "2026-11-15",
-        "priced_performers_covered": 127,
+        "priced_performers_covered": 141,
         "priced_performers_with_1y_history": 0
       },
       "google_trends/trends_artist": {
-        "rows": 24754,
         "performers": 188,
         "first": "2026-08-20",
         "last": "2026-11-15",
-        "priced_performers_covered": 127,
+        "priced_performers_covered": 141,
         "priced_performers_with_1y_history": 0
       },
       "google_trends/trends_artist_index": {
-        "rows": 23933,
         "performers": 188,
         "first": "2026-08-20",
         "last": "2026-11-15",
-        "priced_performers_covered": 127,
+        "priced_performers_covered": 141,
         "priced_performers_with_1y_history": 0
       },
       "soundcharts/instagram_followers": {
-        "rows": 56609,
         "performers": 241,
         "first": "2019-03-19",
         "last": "2026-11-29",
-        "priced_performers_covered": 154,
-        "priced_performers_with_1y_history": 63
+        "priced_performers_covered": 190,
+        "priced_performers_with_1y_history": 66
       },
       "soundcharts/instagram_posts": {
-        "rows": 54416,
         "performers": 238,
         "first": "2021-09-10",
         "last": "2026-11-29",
-        "priced_performers_covered": 152,
-        "priced_performers_with_1y_history": 63
+        "priced_performers_covered": 188,
+        "priced_performers_with_1y_history": 66
       },
       "soundcharts/spotify_city_listeners": {
-        "rows": 40395,
         "performers": 254,
         "first": "2026-10-12",
         "last": "2026-11-24",
-        "priced_performers_covered": 160,
+        "priced_performers_covered": 200,
         "priced_performers_with_1y_history": 0
       },
       "soundcharts/spotify_followers": {
-        "rows": 72173,
         "performers": 257,
         "first": "2016-04-26",
         "last": "2026-11-29",
-        "priced_performers_covered": 160,
-        "priced_performers_with_1y_history": 65
+        "priced_performers_covered": 201,
+        "priced_performers_with_1y_history": 69
       },
       "soundcharts/spotify_monthly_listeners": {
-        "rows": 68785,
         "performers": 257,
         "first": "2019-05-17",
         "last": "2026-11-29",
-        "priced_performers_covered": 160,
-        "priced_performers_with_1y_history": 66
+        "priced_performers_covered": 201,
+        "priced_performers_with_1y_history": 70
       },
       "soundcharts/tiktok_followers": {
-        "rows": 55220,
         "performers": 219,
         "first": "2021-08-06",
         "last": "2026-11-29",
-        "priced_performers_covered": 146,
-        "priced_performers_with_1y_history": 61
+        "priced_performers_covered": 174,
+        "priced_performers_with_1y_history": 64
       },
       "soundcharts/tiktok_likes": {
-        "rows": 54677,
         "performers": 219,
         "first": "2021-09-24",
         "last": "2026-11-29",
-        "priced_performers_covered": 146,
-        "priced_performers_with_1y_history": 61
+        "priced_performers_covered": 174,
+        "priced_performers_with_1y_history": 64
       },
       "soundcharts/tiktok_posts": {
-        "rows": 52895,
         "performers": 215,
         "first": "2024-06-27",
         "last": "2026-11-29",
-        "priced_performers_covered": 145,
-        "priced_performers_with_1y_history": 61
+        "priced_performers_covered": 172,
+        "priced_performers_with_1y_history": 64
       },
       "soundcharts/youtube_posts": {
-        "rows": 60195,
         "performers": 241,
         "first": "2021-09-23",
         "last": "2026-11-29",
-        "priced_performers_covered": 153,
-        "priced_performers_with_1y_history": 65
+        "priced_performers_covered": 190,
+        "priced_performers_with_1y_history": 68
       },
       "soundcharts/youtube_subscribers": {
-        "rows": 61674,
         "performers": 243,
         "first": "2019-06-01",
         "last": "2026-11-29",
-        "priced_performers_covered": 154,
-        "priced_performers_with_1y_history": 65
+        "priced_performers_covered": 192,
+        "priced_performers_with_1y_history": 68
       },
       "soundcharts/youtube_views": {
-        "rows": 59910,
         "performers": 243,
         "first": "2021-09-23",
         "last": "2026-11-29",
-        "priced_performers_covered": 154,
-        "priced_performers_with_1y_history": 65
+        "priced_performers_covered": 192,
+        "priced_performers_with_1y_history": 68
       },
       "wikipedia/wikipedia_pageviews": {
-        "rows": 708233,
         "performers": 4158,
         "first": "2015-07-01",
         "last": "2026-11-28",
-        "priced_performers_covered": 148,
+        "priced_performers_covered": 182,
         "priced_performers_with_1y_history": 119
+      }
+    },
+    "spotify_city_listeners_cities": 556,
+    "event_level": {
+      "ticketmaster/price_max": {
+        "rows": 10729,
+        "events": 9619,
+        "first": "2026-11-12",
+        "priced_events": 43
+      },
+      "ticketmaster/price_min": {
+        "rows": 10654,
+        "events": 9619,
+        "first": "2026-11-12",
+        "priced_events": 43
+      },
+      "ticketmaster/status": {
+        "rows": 43458,
+        "events": 39219,
+        "first": "2026-11-12",
+        "priced_events": 2025
       }
     }
   },
-  "monitoring": {
-    "performer_tiers_rows": 244,
-    "tiers": {
-      "watchlist": 149,
-      "unmatched": 90,
-      "pool": 5
-    },
-    "favorites": 2,
-    "monitor_overrides": 10,
-    "priced_performers_in_performer_tiers": 114
-  },
   "venue_calendar": {
     "spotted_rows": 1,
-    "cal_events": 1469,
-    "cal_venues": 10
+    "cal_events": 1469
+  },
+  "tiers_priced": {
+    "events_by_tier": {
+      "unknown": 1114,
+      "medium": 620,
+      "small": 213,
+      "large": 81
+    },
+    "share_unknown": 0.5493,
+    "venues_with_priced_events": 819,
+    "venues_with_priced_events_without_capacity": 583,
+    "unknown_events_at_top50_capacityless_venues": 330
+  },
+  "split": {
+    "performers": {
+      "draw1/K": 101,
+      "draw1/X": 104,
+      "draw2/K": 23,
+      "draw2/X": 28
+    },
+    "events_by_sample": {
+      "X": 1145,
+      "K": 883
+    }
   }
 }

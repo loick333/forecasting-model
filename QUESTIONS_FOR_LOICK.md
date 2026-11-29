@@ -19,13 +19,13 @@ Related: D-019
 
 ### Q-003 | 2026-11-29 | The 212-concert connector history
 Question: can the owner send the history the November 22 run pulled for 212 finished concerts (Oct 2025 to Nov 2026, in his lab's `data/ticker_history/`)? It isn't in the database.
-Why it matters: it extends the dense price history from about 3 months to about a year, which is what made both horizons "estimable" in the prior run (WP-1, section 4.2).
+Why it matters: it could make most weeks of the past year dense enough to test forecasts (WP-1 v0.2 memo, item 3: a rough estimate, not verified). It's what made both horizons "estimable" in the prior run.
 Default meanwhile: work with the database only, and report both horizons as "thin".
 Related: D-026
 
 ### Q-004 | 2026-11-29 | Venue capacity
-Question: can the platform fill capacity for the 447 venues with priced events that have none (e.g. from Ticker's venue capacity field)?
-Why it matters: 51% of priced events are in the "unknown" tier, so the owner's top hunch (H6, small venues) can only be tested on half the sample.
+Question: can the platform fill capacity for the 583 venues with priced events that have none (e.g. from Ticker's venue capacity field)?
+Why it matters: 55% of priced events are in the "unknown" tier, so the owner's top hunch (H6, small venues) can only be tested on 45% of the sample.
 Default meanwhile: "unknown" stays its own tier.
 Related: D-026
 

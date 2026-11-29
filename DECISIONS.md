@@ -87,3 +87,26 @@ Why: each rule follows the constitution or the brief, or keeps personal data out
 Evidence: `research/002-data-pull/outputs/2026-11-29/qc_facts.json`; `papers/WP-1-data/paper.md` section 4.7.
 Reversible: 1, 3 and 4 to 8, yes. 2 is applied to every pull.
 Loick review: recommended (item 8: required, since it contradicts the prior run)
+
+### D-027 | 2026-11-29 | 002-data-pull / corrections after referee report v0.1 (supersedes D-026 items 5, 6 and 8)
+Decision:
+1. **The Vivid price panel splices two tables** (`src/panel.py`). From 2026-11-18, `ticker_series_daily` covers only a few hundred events a day (18 to 335), while `ticker_snapshots` covers 1,393 to 1,464. For each (event, day), the series row is kept if one exists, else the last snapshot read of the day (Toronto date). `origin` records which. The panel has 2,028 events (529 priced only in snapshots), against 1,499 in WP-1 v0.1.
+2. **The two origins measure the median differently.** At equal days to show, live snapshot medians are unchanged from the previous day far more often than live series medians (3 to 7 days out: 36% vs 15%; 7 to 14 days: 46% vs 27%). 80% of snapshot medians are whole dollars, against 55% in the series. Rule: **never compute a price change across an origin switch** (1,179 of 96,739 daily changes), and report results by origin.
+3. **Collection mode:** "live" = dated 2026-11-18 or later; "backfill" = earlier. Prior-run D-006's 6% live figure is consistent with live *series* rows (14% here). The supposed contradiction came from mixing origins. This supersedes D-026 item 8.
+4. **Split draw 2** (seed 20261130): the 51 performers priced only in snapshots, drawn before any Stage 2 code existed. The 205 draw-1 assignments were verified unchanged. The split is now 256 performers: X 132 (1,145 events), K 124 (883 events).
+5. **Horizon feasibility has two readings, and both are reported.**
+   - *Literal* (brief 3.3): at least 150 events, with realized targets spanning at least a seasonal cycle. 1 week: 1,733 events over 54 weeks. 1 month: 1,258 events over 56 weeks. So "estimable" for All and US.
+   - *Effective:* 92% of 1-week pairs (87% of 1-month pairs) fall in the 15 (11) weeks that have at least 100 pairs, all in autumn 2026. So the seasonal span rests on a thin tail of a few events a week.
+   - Headline verdict: **"estimable on the literal rule, effectively thin"**. Results must say which reading they rely on.
+6. **AQ units:** divide by 100 only for `aq_listings.price`, `aq_listing_daily.price` and `retail_price`, and `aq_listing_changes.price` and `prev_price` (cents). `ticker_snapshots.aq_*` and `section_snapshots` rows with source `aq_b2b` are already in dollars. This supersedes D-026 item 5.
+7. **Duplicates and packages:** 514 groups share artist, venue and start time. 120 contain a priced event, and in 8 of them more than one event is priced, each with its own Ticker event id. Rule: keep every priced event. Flag a name matching the add-on list (package, hotel, VIP, parking, upgrade, suite, reservation, pass, add-on) and exclude it from the main sample in Stage 2, with a robustness check that includes it. This supersedes D-026 item 6, whose list caught none of the priced duplicates.
+8. **Register corrections:**
+   - S05 (Google Trends) moves from parked to partial, with a missingness flag (brief 3.4).
+   - S12 covers 2.1% of priced events, not 24.5%.
+   - S25 to S27 were proposed after the data arrived (structure seen, no relationships), so they are treated as **data-found**: tested on K only, at |t| ≥ 3.
+9. **Manifest:** full SHA-256 values are now recorded. `scripts/verify_snapshot.py` re-verifies every file (25 of 25 OK) and writes `docs/DATA_DICTIONARY.md`.
+
+Why: the referee report v0.1 (`papers/WP-1-data/referee-v0.1.md`) found these problems, and each was verified independently before being fixed.
+Evidence: `research/002-data-pull/outputs/2026-11-29/qc_facts.json`.
+Reversible: 1, 2, 3 and 5 to 9, yes. 4 can't be undone without a new holdout.
+Loick review: required (items 1, 2 and 5 change what the price target is and how strong the evidence can be)
