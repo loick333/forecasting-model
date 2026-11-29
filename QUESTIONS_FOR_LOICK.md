@@ -35,7 +35,7 @@ Related: D-026
 Question: will the section-level asks (`section_snapshots`) and AQ listing collection (`aq_listing_*`), both started on 2026-11-26, keep running?
 Why it matters: seat-quality pricing (S15, Model A0), GA (S14), the AQ discount (S21) and price cuts (S27) are only as good as the weeks these tables cover.
 Default meanwhile: assume yes.
-Status (2026-11-29): held by Loick, not sent yet.
+Status (2026-11-29): sent with Loick's approval, as part of the seat-quality note (`docs/handoff/2026-11-29-seat-quality.md`, request 1).
 Related: D-026
 
 ### Q-006 | 2026-11-29 | Gate G0
@@ -62,6 +62,17 @@ Why it matters: (1) the dense history covers one autumn; (2) Canadian results ar
 Default meanwhile: report Canada separately, with its sample size, and draw no Canada-specific conclusions.
 Status (2026-11-29): sent with Loick's approval (requests 3 and 4). Awaiting the owner.
 Related: D-028, D-029
+
+### Q-009 | 2026-11-29 | Seat-quality data (the owner's "real estate" hypothesis, H12 and H13)
+Question: the owner's seat-quality hypothesis needs seat-level prices across a show's life. Requested in `docs/handoff/2026-11-29-seat-quality.md`:
+1. keep the section-level and AQ collectors running;
+2. row-level prices from Ticker (cost first);
+3. completed sales beyond 30 days before the show (cost first);
+4. optional, with the owner's yes: read-only access to the seat and price columns of his own trades;
+5. section tiers for the venues he trades most.
+Why it matters: today seat quality can only be tested on completed sales near the show (S15 partial). Asks by section exist only from Nov 26, with no row.
+Default meanwhile: Stage 2 starts the seat analysis on completed sales (`ticker_sales`: section and row on 94%), labelled "near-show trades only".
+Related: S14, S15, D-028
 
 ## Constitution proposals
 
