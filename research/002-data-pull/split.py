@@ -42,7 +42,7 @@ def assign(units: pd.DataFrame, key: str, rng: np.random.Generator) -> pd.DataFr
     return pd.concat(parts, ignore_index=True)
 
 
-def main(date: str) -> None:
+def main(date: str, check: bool = False) -> None:
     raw = Path("data/raw") / date
     events = pd.read_parquet(raw / "events.parquet", columns=["id", "performer_id", "venue_id"])
     venues = pd.read_parquet(raw / "venues.parquet", columns=["id", "country", "capacity"])
@@ -61,6 +61,18 @@ def main(date: str) -> None:
     if "draw" not in old.columns:
         old["draw"] = 1
     new_units = modal[~modal["performer_id"].isin(old["unit_id"])]
+    if check:
+        # Verify without writing: redraw every draw in memory and compare with the file.
+        ok = True
+        for d, seed in SEEDS.items():
+            prev = old[old["draw"] < d]["unit_id"]
+            units = old[old["draw"] == d][["unit_id", "stratum"]].rename(columns={"unit_id": "performer_id"})
+            redraw = assign(units, "performer_id", np.random.default_rng(seed)).set_index("performer_id")["sample"]
+            same = old[old["draw"] == d].set_index("unit_id")["sample"].sort_index().equals(redraw.sort_index())
+            ok &= same and not units["performer_id"].isin(prev).any()
+            print(f"draw {d} (seed {seed}): {len(units)} performers, reproduced: {same}")
+        print(f"unassigned priced performers: {len(new_units)}")
+        raise SystemExit(0 if ok and new_units.empty else 1)
     if not new_units.empty:
         draw = int(old["draw"].max()) + 1 if len(old) else 1
         rng = np.random.default_rng(SEEDS[draw])
@@ -90,4 +102,4 @@ def main(date: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], check="--check" in sys.argv)

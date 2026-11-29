@@ -110,3 +110,34 @@ Why: the referee report v0.1 (`papers/WP-1-data/referee-v0.1.md`) found these pr
 Evidence: `research/002-data-pull/outputs/2026-11-29/qc_facts.json`.
 Reversible: 1, 2, 3 and 5 to 9, yes. 4 can't be undone without a new holdout.
 Loick review: required (items 1, 2 and 5 change what the price target is and how strong the evidence can be)
+
+### D-028 | 2026-11-29 | 002-data-pull / corrections after referee report v0.2 (refines D-027)
+Decision:
+1. **Horizon feasibility counts exclude pairs whose origin and target come from different sources**, as D-027 item 2 requires.
+   - Counts: 1 week, 1,703 events and 11,936 pairs (1,018 excluded); 1 month, 1,147 events and 6,721 pairs (850 excluded).
+   - Dense-week share: 91.5% (1 week) and 84.9% (1 month).
+   - Sensitivity, weeks with at least 50 / 100 / 150 pairs: 26 / 15 / 10 (1 week) and 22 / 11 / 6 (1 month). The verdict "estimable on the literal rule, effectively thin" holds at every threshold.
+   - **Under the embargo, only 11 dense weeks can test a 1-week forecast, and 3 can test a 1-month forecast** (a dense origin week with at least 4 earlier dense weeks whose targets had realized). So the 1-month forecast track can't be meaningfully tested out of sample in the development window. Its results stay exploratory until the history lengthens (Q-003).
+2. **Add-on rule:**
+   - The list is package, hotel, VIP, parking, upgrade, suite, reservation, "day pass", "N-day ticket", "N-day pass" and add-on. Plain "pass" is dropped: it flagged "DJ Cassidy's Pass The Mic Live!".
+   - 8 priced events are flagged: a 2-day pass, 6 suite reservations and a 3-day ticket. This covers the add-on side of every priced duplicate group that has one.
+   - Duplicate counts include groups with no show date: 524 groups, 1,066 rows.
+3. **Panel:** the last snapshot read of a day is taken as a whole row (`drop_duplicates`), not column by column, and Vivid's as-of time is kept. 16% of retained snapshot rows carry an as-of time on the previous day.
+4. **Columns stored in cents** (this supersedes D-027 item 6's list):
+   - `aq_listings`: `price`, `retail_price`, `face_value`;
+   - `aq_listing_daily`: `price`, `retail_price`;
+   - `aq_listing_changes`: `price`, `retail_price`, `prev_price`.
+5. **Bucket labels:** D-027 item 2's "3 to 7 days" and "7 to 14 days" mean 4 to 7 and 8 to 14 days.
+6. **The live same-source stickiness comparison is restricted to consecutive days.** No share moved by more than 0.4 points.
+7. **The pre-show archive rewrites rows.** 19,871 of the 19,872 stored rows of the 126 archived events carry a fetch time of Nov 23 or later. Stored values are not first-collected values, so fetch time can't tell collection mode for archived events. Mode stays date-based (D-027 item 3).
+8. **Departures from the programme, logged:**
+   - (a) Stage 1 ran before G0. Loick said "let's start the process" (2026-11-29), and Stage 1 tests nothing. This is also why S25 to S27 count as data-found.
+   - (b) The pull streamed each table through a server-side cursor in 50,000-row chunks, not date chunks (constitution 8.2 rule 3). The whole pull took 1.6 minutes in one transaction.
+9. **Owner-related columns inside pulled tables:** `section_universe.indy_event_id` and `from_inventory`, and `aq_listings.my_listing`. They are flags and ids, not personal data.
+10. **Personal data:** `qc.py` now scans every text column of every table for email-like strings: 0 found. 2 notes were redacted on the server.
+11. **Reproducibility:**
+    - The manifest now holds full SHA-256 values for the data and the SQL. The data hashes were filled in after the pull, verified against the original 16-character prefixes.
+    - `split.py --check` verifies both draws without writing: both reproduce, and no priced performer is unassigned.
+Evidence: `research/002-data-pull/outputs/2026-11-29/qc_facts.json`; `papers/WP-1-data/referee-v0.2.md`.
+Reversible: yes.
+Loick review: required (item 1: the 1-month forecast track can't be tested in development)

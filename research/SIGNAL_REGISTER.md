@@ -51,7 +51,7 @@ Proposed from the table structures seen in Stage 1. No price relationship had be
 
 | ID | Signal | Family | Hypothesis | Mechanism | Exp. sign | Proposed base measure | Source | Data | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| S25 | Spotify listeners in the show's city | Audience (local) | new (H25) | Demand is local: fans near the venue matter more than global listeners | + | Share of the artist's listeners in the show's metro, and its 4-week change | data-found (structure) | signals (`spotify_city_listeners`, 556 cities, from 2026-10-12) | proposed; **partial**: 200 of 256 |
+| S25 | Spotify listeners in the show's city | Audience (local) | new (H25) | Demand is local: fans near the venue matter more than global listeners | + | Share of the artist's listeners in the show's metro, and its 4-week change | data-found (structure) | signals (`spotify_city_listeners`, 556 cities, 16 dates from 2026-10-12 to 2026-11-24; possibly paused, Q-007) | proposed; **partial**: 200 of 256 |
 | S26 | Time to sell | Market (liquidity) | new (H26) | Listings that sell fast signal demand above the ask; slow sales signal the opposite | - (slower sales, lower prices) | Median hours from listing to sale over the last 7 days | data-found (structure) | ticker_sales (`listed_at` on 52%) | proposed; **partial** |
 | S27 | Price-cut intensity | Market (seller pressure) | new (H27) | Sellers cutting their asks reveals pressure before the median moves | - | Share of listings with a price cut in the last 7 days; average cut size | data-found (structure) | aq_listing_changes (from 2026-11-26; 162,914 price changes); ticker_sales `price_changes` | proposed; **partial** |
 

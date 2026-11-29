@@ -41,6 +41,14 @@ Why it matters: Stage 2 can't start until the hypotheses are fixed.
 Default meanwhile: Stage 2 waits.
 Related: D-022
 
+### Q-007 | 2026-11-29 | Two collection questions for the owner
+Question:
+1. Since Nov 18, `ticker_series_daily` holds only 18 to 335 events a day, against about 1,400 before, and `ticker_snapshots` carries the rest. Is that intended?
+2. City-level Spotify listeners (`spotify_city_listeners`) were last read on Nov 24. Is that collection paused?
+Why it matters: (1) decides whether the two-source splice (D-027) is permanent. (2) decides whether S25 can be tested.
+Default meanwhile: splice both sources and report by source; S25 stays "partial".
+Related: D-027, D-028
+
 ## Constitution proposals
 
 None yet.

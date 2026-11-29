@@ -1,43 +1,45 @@
 # WP-1: What the Bas-Canada data can and cannot tell us
 
-**Bas-Canada Research Unit, Working Paper 1** · Version 0.2 (draft, Stage 1 part only; revised after referee report v0.1) · 2026-11-29
-**Principal investigator:** Loick · **Prepared by:** lead researcher (Claude Code) · **Referee reports:** `referee-v0.1.md` (major revision), and the response in `response-v0.1.md`
-**Data:** snapshot 2026-11-29 (manifest `docs/snapshots/2026-11-29.md`) · **Code:** branch `research/002-data-pull` · **Rerun:** `.venv\Scripts\python research\002-data-pull\qc.py 2026-11-29`. Every number in this paper is in `research/002-data-pull/outputs/2026-11-29/qc_facts.json`.
+**Bas-Canada Research Unit, Working Paper 1** · Version 0.3 (draft, Stage 1 part only) · 2026-11-29
+**Principal investigator:** Loick · **Prepared by:** lead researcher (Claude Code)
+**Referee reports:** `referee-v0.1.md` (major revision; response `response-v0.1.md`) and `referee-v0.2.md` (minor revision; response `response-v0.2.md`)
+**Data:** snapshot 2026-11-29 (manifest `docs/snapshots/2026-11-29.md`) · **Code:** branch `research/002-data-pull`
+**Rerun:** `.venv\Scripts\python research\002-data-pull\qc.py 2026-11-29`. Every number in this paper is in `research/002-data-pull/outputs/2026-11-29/qc_facts.json`, except the file-verification counts, which come from `scripts/verify_snapshot.py`.
 
-> **Scope.** This version covers Stage 1 only: what data exists, how good it is, and which signals it can measure. It contains **no** findings about what moves prices. The stylized facts (lifecycle curve, volatility, ask-to-trade gap) come in v0.3, after Stage 2, computed on the exploration set only.
+> **Scope.** This version covers Stage 1 only: what data exists, how good it is, and which signals it can measure. It contains **no** findings about what moves prices. The stylized facts (lifecycle curve, volatility, ask-to-trade gap) come in the next version, after Stage 2, computed on the exploration set only.
 
 ---
 
 ## Memo to the PI
 
-**To:** Loick · **From:** lead researcher · **Re:** Stage 1 done, with a correction to the draft you may have seen: the price target is built from two tables, and the history is still short
+**To:** Loick · **From:** lead researcher · **Re:** Stage 1 done. The data is clean, but the price target comes from two tables and the history is short, which rules out testing 1-month forecasts for now
 
-**Bottom line.** The pull is clean, consistent and free of personal data. Three things shape everything that follows:
-1. **The daily Vivid price lives in two tables.** Since Nov 18, the end-of-day series covers only a few hundred shows a day, and the rest are in intraday snapshots. The two measure the median differently, so they have to be spliced carefully and never mixed within a single price change.
+**Bottom line.** The pull is clean, consistent and free of personal data, and an independent referee checked it twice. Four things shape everything after this:
+1. **The daily Vivid price lives in two tables that measure it differently.** They have to be spliced carefully and never mixed within one price change.
 2. **The market has only been observed densely for about three months** (September to November 2026).
-3. **The new section-level and wholesale tables** open questions that were closed a week ago, but they're four days old.
-
-The referee caught the first point in my v0.1 draft. Fixing it raised the sample from 1,499 to **2,028 shows and from 205 to 256 artists**.
+3. **That's too short to test a 1-month forecast honestly.** The 1-week horizon can be tested; the 1-month one can't, yet.
+4. **The new section-level and wholesale tables** open questions that were closed a week ago, but they are four days old.
 
 **What I found, in order of importance**
 
 1. **Two price tables, two measurements.**
-   - **Coverage:** from Nov 18, `ticker_series_daily` holds 18 to 335 shows a day, while `ticker_snapshots` holds 1,393 to 1,464. 529 shows are priced only in snapshots.
-   - **They disagree:** where both exist for the same show-day (3,081 cases), they agree exactly 55% of the time. 90% of differences are under 4%, but 1% exceed 19%.
-   - **The snapshots are much stickier.** At the same distance from the show (3 to 7 days out), the snapshot median is unchanged from the day before 36% of the time, against 15% for the series. 80% of snapshot medians are round dollars, against 55% in the series.
-   - **Rule (D-027):** keep the series when it exists, else the snapshot; tag every row with its source; never compute a price change across a switch between the two; report results by source. This also resolves the apparent contradiction with the November 22 run. Its 6% "live" stickiness matches live *series* rows (14% here, close to the show).
+   - **Coverage:** from Nov 18, the end-of-day series covers 18 to 335 shows a day, while the intraday snapshots cover 1,393 to 1,459. 529 shows are priced only in snapshots.
+   - **Agreement:** where both exist for the same show-day (3,081 cases), they agree exactly 55% of the time. 90% of differences are under 4%, but 1% exceed about 21%.
+   - **The snapshots are much stickier.** At the same distance from the show (4 to 7 days out), the snapshot median is unchanged from the day before 36% of the time, against 15% for the series. 80% of snapshot medians are round dollars, against 55% in the series.
+   - **Rule:** keep the series when it exists, else the snapshot; tag every row with its source; never compute a price change across a switch between the two; report results by source. This also explains the November 22 run's 6% "live" stickiness: it matches live *series* rows (14% here, close to the show).
 2. **Deep in shows, shallow in time.**
    - **Scale:** 2,028 shows from 256 artists have a daily price.
-   - **Concentration:** 90% of show-days fall in September to November 2026. 92% of scoreable 1-week forecasts sit in just **15 weeks**, and 87% of 1-month forecasts in 11 weeks.
-   - **Verdict:** by the brief's literal rule (at least 150 shows, targets spanning a seasonal cycle), both horizons are "estimable", because a thin tail of shows stretches back to October 2025. In substance they are **thin**: the evidence is one autumn's market. I report both readings, and every result will say which one it rests on.
+   - **Concentration:** 90% of show-days fall in September to November 2026. Of the scoreable 1-week forecasts, 91.5% sit in just **15 weeks**, and 85% of 1-month forecasts in 11 weeks.
+   - **Verdict:** by the brief's literal rule (at least 150 shows, targets spanning a seasonal cycle), both horizons are "estimable", because a thin tail of shows stretches back to October 2025. In substance they are **thin**, and that holds whether "dense" means 50, 100 or 150 forecasts a week.
    - **Canada:** very thin (167 shows; 119 with a scoreable 1-week target).
-3. **The 212-concert history from November 22 is not in the database, and it's the best fix available.**
-   - **Where it is:** that run's own folder, not the platform's tables. No show that played before Nov 17 has a stored series.
-   - **What it would add:** each of those concerts carries up to about 233 days of history, spread over 56 weeks. At a rough estimate, that's about 120 concerts alive in a typical week. If so, most weeks of the past year would get to around 100 scoreable forecasts, which is what "effectively estimable" needs. I haven't verified this: it's back-of-envelope arithmetic on the prior run's counts.
-4. **The long history now grows by itself.**
-   - Shortly before a show, the platform archives its full price history.
-   - This started with shows on Nov 23: 137 of the 163 shows that played Nov 23 to 29 carry a long history, against none of the 198 that played Nov 17 to 22.
-5. **The new tables are real but only days old.**
+3. **The 1-month forecast can't be tested out of sample yet.** A fair test only trains on outcomes already known at the time of the forecast (the embargo). Under that rule, only **11 dense weeks can test a 1-week forecast, and only 3 can test a 1-month forecast.** So the 1-month forecast track is exploratory until the history lengthens. The 1-month *driver* questions ("what moved with prices over a month") are unaffected.
+4. **The 212-concert history from November 22 is not in the database, and it's the best fix available.**
+   - **Where it is:** that run's own folder, not the platform's tables. No show dated before Nov 17 has a stored series.
+   - **What it would add:** those concerts average about 147 days of history each over 56 weeks, so roughly 80 are alive in a typical week. Added to today's sparse tail, that's around 100 scoreable 1-week forecasts in a typical week of the past year. That's back-of-envelope arithmetic on the prior run's counts: plausible, not certain.
+5. **The long history now grows by itself.**
+   - Shortly before a show, the platform archives its full price history. This started with shows dated Nov 23: 137 of the 163 shows dated Nov 23 to 29 carry a long history, against none of the 198 shows dated Nov 17 to 22.
+   - **Caveat:** the archive rewrites rows, so stored values are what was retrieved late in the show's life, not what was first seen.
+6. **The new tables are real but only days old.**
 
    | Data | Since | Scale | Unlocks |
    |---|---|---|---|
@@ -47,24 +49,24 @@ The referee caught the first point in my v0.1 draft. Fixing it raised the sample
    | StubHub sales | Nov 6 | | |
    | Ticketmaster status history | Nov 12 | | Status-change hypothesis (H8) |
 
-   **Units:** AQ listing tables are in **cents**. The AQ prices in `ticker_snapshots` and `section_snapshots` are already in **dollars**.
-6. **Venue size is still the weakest link for the owner's top hunch.** 55% of priced shows have no known venue capacity: 583 of the 819 venues involved have none on file. "Small venues do better" (H6) can only be tested on 45% of the sample until capacity is filled in.
-7. **Audience signals cover most artists, with short history for most.**
+   **Units:** AQ listing tables are in **cents**. The AQ prices in the snapshot and section tables are already in **dollars**.
+7. **Venue size is the weakest link for the owner's top hunch.** 55% of priced shows have no known venue capacity: 583 of the 819 venues involved have none on file. "Small venues do better" (H6) can only be tested on 45% of the sample until capacity is filled in.
+8. **Audience signals cover most artists, but the history is short for most.**
    - **Soundcharts:** Spotify for 201 of 256 artists, but only 70 have a full year of history.
    - **Wikipedia:** 182 artists, 119 with a year.
-   - **Google Trends:** stopped on Nov 15. It's kept with a missingness flag, as the brief says, rather than dropped.
+   - **Google Trends:** stopped on Nov 15. It's kept with a missingness flag rather than dropped.
 
 **Decisions I need from you**
 
 | # | Decision | My recommendation |
 |---|---|---|
-| 1 | **Sign off gate G0:** the signal register (expected signs, base measures) and the materiality threshold (a one-standard-deviation move shifts the expected weekly price change by at least 0.5 points). S25 to S27 are now held to the stricter data-found standard, since I proposed them after seeing the tables | Approve |
-| 2 | **Review D-027:** the two-table price target, and the "estimable on the literal rule, effectively thin" reading | Accept both. They're the honest description of what we have |
+| 1 | **Sign off gate G0:** the signal register (expected signs, base measures) and the materiality threshold (a one-standard-deviation move shifts the expected weekly price change by at least 0.5 points). S25 to S27 are held to the stricter data-found standard | Approve |
+| 2 | **Review D-027 and D-028:** the two-source price target; "estimable on the literal rule, effectively thin"; and the 1-month forecast track as exploratory only | Accept all three |
 | 3 | **Ask your friend for the 212-concert history folder** (`data/ticker_history/` in his lab) | Yes, first priority |
-| 4 | **Ask him to fill venue capacity** for the 583 venues without it | Yes. It unlocks H6 for the whole sample |
-| 5 | **Ask him to keep the section-level and AQ collectors running** | Yes |
+| 4 | **Ask him to fill venue capacity** for the 583 venues without it | Yes |
+| 5 | **Ask him to keep the section-level and AQ collectors running**, and whether the drop in the end-of-day series after Nov 17 is intended (Q-007) | Yes |
 
-**What happens next.** Once G0 is signed, Stage 2 runs on the exploration half (132 artists, 1,145 shows), and its stylized facts go into v0.3. With the current history, the **driver track** ("what moves with prices") will be better powered than the **forecast track** ("what predicts them"). If the 212-concert history arrives first, I'll fold it in before Stage 2.
+**What happens next.** Once G0 is signed, Stage 2 runs on the exploration half (132 artists, 1,145 shows), and its stylized facts go into the next version. The **driver track** ("what moves with prices") will be better powered than the **forecast track** ("what predicts them"), and the 1-month forecast track will be reported as exploratory.
 
 ---
 
@@ -73,22 +75,27 @@ The referee caught the first point in my v0.1 draft. Fixing it raised the sample
 - **The question.** Before testing what moves resale ticket prices, what does the data contain, and is it good enough?
 - **The answer.** We have daily prices for about 2,000 shows from 256 artists, plus audience numbers for most of those artists. The data is clean and contains no personal information. Two cautions:
   - the daily price is recorded in two places that round differently, so we keep track of which one each price came from;
-  - for most shows we only have the last three months, which is enough to describe how prices behave but thin for proving that something *predicts* a move.
+  - for most shows we only have the last three months. That's enough to describe how prices behave and to check what moves *with* them, but not to prove that something *predicts* the price a month ahead.
 - **What it means for buying and selling.** Nothing yet: this stage tests nothing. It tells us which hunches we can test now (lifecycle, supply, audience momentum, weekend shows) and which need more data first (venue size for half the shows; seat quality and AQ prices, which are only days old).
-- **How sure we are.** Very sure about the data facts: every number comes from one consistent copy of the database, recomputed with one command, and an independent check found the problems this version fixes.
+- **How sure we are.** Very sure about the data facts. Every number comes from one consistent copy of the database and is recomputed with one command, and an independent reviewer checked them twice.
 - **What's next.** A year of history from the November 22 run, plus venue capacities, would make the next stages much stronger. Then comes the first look at what moves prices, on half the artists, with the other half kept aside to check it.
 
 ---
 
 ## Abstract
 
-We describe the data available to study resale price changes for concert tickets in Recherche Bas-Canada's market universe. It is a consistent snapshot of 25 tables (3.17 million rows) taken on 2026-11-29. The daily Vivid Seats price panel splices an end-of-day series with intraday snapshots, covering 2,028 events by 256 headliners and 98,803 event-days. The two sources measure the median differently: snapshots are unchanged day to day far more often at equal days to show, and are mostly round-dollar values. So price changes are never computed across sources, and results are reported by source. The panel is wide in events but short in time: 90% of event-days fall in September to November 2026, and 92% of scoreable one-week forecasts fall in 15 weeks. Both horizons are estimable under the programme's literal feasibility rule, but effectively thin. Section-level asks, listing-level wholesale data and section-level sales make seat-level analysis and a wholesale-entry test possible, from late November 2026 for asks and listings. We document coverage, defects and handling rules. We also assess 27 candidate signals and record the exploration/confirmation split by artist.
+We describe the data available to study changes in resale prices of concert tickets in the market universe that Recherche Bas-Canada tracks. It is a consistent snapshot of 25 tables (3.17 million rows) taken on 2026-11-29. The daily Vivid Seats price panel splices an end-of-day series with intraday snapshots: 2,028 events by 256 headliners, 98,803 event-days. The two sources measure the median differently. Snapshots are unchanged from one day to the next far more often at equal days to show, and are mostly round-dollar values. So price changes are never computed across sources, and results are reported by source. The panel is wide in events but short in time: 90% of event-days fall in September to November 2026, and 91.5% of scoreable one-week forecasts fall in 15 weeks. Both horizons are estimable under the programme's literal feasibility rule but effectively thin. Under the embargo, only 3 dense weeks can test a one-month forecast, so that horizon's forecast track is exploratory for now. Section-level asks, listing-level wholesale data and section-level sales make seat-level analysis and a wholesale-entry test possible, from late November 2026 for asks and listings. We document coverage, defects and handling rules. We also assess 27 candidate signals and record the exploration/confirmation split by artist.
 
 ## 1. Introduction
 
 The programme asks which data signals are statistically relevant to explain changes in resale ticket prices with explainable models (`RESEARCH_PROGRAMME.md`). Any answer is bounded by the data. This paper fixes those bounds before any relationship is examined: what is measured, over which period, for which events and artists, and with what known defects. It also reports the exploration/confirmation split that separates finding signals from confirming them.
 
-Two results constrain everything after this. **The price target is a spliced series** whose two sources differ in measurement, so that difference must be carried through every analysis. **The panel is large in the cross-section and short in time**, so the evidence will speak more clearly about contemporaneous drivers than about forecastability until the history lengthens.
+Three results constrain everything after this:
+- **The price target is a spliced series** whose two sources differ in measurement.
+- **The panel is large in the cross-section and short in time.**
+- **The one-month horizon can't yet support a fair out-of-sample forecast test.**
+
+So the evidence will speak more clearly about contemporaneous drivers than about forecastability until the history lengthens.
 
 ## 2. Related literature
 
@@ -99,10 +106,15 @@ Resale ticket markets are a standard setting for perishable goods. Courty (2003)
 **Extraction.**
 - A read-only connection to the company's PostgreSQL database through a Cloudflare Access tunnel (constitution 8.2).
 - One read-only repeatable-read transaction, so every table reflects one moment: 2026-11-29 18:02 UTC (13:02 Toronto).
-- 25 tables, 3,170,433 rows, pulled in 1.6 minutes.
-- Every row count was checked against the server. The full SHA-256 of every file is in the manifest, and `scripts/verify_snapshot.py` re-verifies them (25 of 25 match).
-- Email addresses and phone numbers in free-text notes were removed on the server before transfer (2 notes affected).
-- The owner's own trading tables were not pulled, because the question is about market prices.
+- 25 tables, 3,170,433 rows, pulled in 1.6 minutes. Each table was streamed through a server-side cursor in 50,000-row chunks, not chunked by date, which is a departure logged in D-028.
+- **Verification:**
+  - every row count was checked against the server;
+  - the manifest holds the full SHA-256 of every data and SQL file. The data hashes were filled in after the pull, verified against the 16-character prefixes recorded at pull time;
+  - `scripts/verify_snapshot.py` re-verifies them all (25 of 25 match).
+- **Personal data:**
+  - email addresses and phone numbers in free-text note columns were removed on the server before transfer (2 notes affected);
+  - a scan of every text column of every table finds no email-like strings;
+  - the owner's own trading tables were not pulled. Three owner-related flags and ids do sit inside pulled tables: `section_universe.indy_event_id` and `from_inventory`, and `aq_listings.my_listing`. None is personal data.
 - Column types and fill rates are in `docs/DATA_DICTIONARY.md`.
 
 | Area | Tables | Scale | Period |
@@ -121,23 +133,25 @@ Resale ticket markets are a standard setting for perishable goods. Courty (2003)
 ## 4. Coverage and quality
 
 ### 4.1 The price panel and its two sources
-- **Construction** (`src/panel.py`, D-027): for each (event, day), the end-of-day series row is used if it exists, else the last snapshot read of that day.
+- **Construction** (`src/panel.py`, D-027 and D-028): for each (event, day), the end-of-day series row is used if it exists, else the last snapshot read of that day (by Toronto fetch date), taken as a whole row.
+- **Snapshot dating:** 16% of retained snapshot rows carry a Vivid as-of time on the previous day, so a snapshot row's day can lag the market by a day.
 - **Scale:**
   - 98,803 event-days for 2,028 events: 83,328 from the series and 15,475 from snapshots;
-  - 529 events are priced only in snapshots.
+  - 529 events are priced only in snapshots;
+  - from Nov 18, the series covers 18 to 335 events a day, and snapshots cover 1,393 to 1,459.
 - **Agreement where both exist** (3,081 event-days):
   - they are exactly equal 55% of the time;
-  - the absolute log difference is 0 at the median, 0.04 at the 90th percentile and 0.19 at the 99th.
+  - the absolute log difference is 0 at the median, 0.04 at the 90th percentile and 0.19 (about 21%) at the 99th.
 - **Measurement difference.** 80% of snapshot medians are whole dollars, against 55% in the series. Comparing live rows with the same source on consecutive days, the share of zero daily changes is:
 
   | Days to show | Series | Snapshot |
   |---|---|---|
-  | 0 to 3 | 10% (1,166) | 44% (63) |
-  | 4 to 7 | 15% (661) | 36% (553) |
-  | 8 to 14 | 27% (350) | 46% (1,884) |
-  | 15 to 30 | (none) | 48% (3,275) |
-  | 31 to 60 | (none) | 49% (1,483) |
-  | over 60 | (none) | 55% to 57% (6,528) |
+  | 0 to 3 | 10% (1,164) | 44% (61) |
+  | 4 to 7 | 15% (656) | 36% (537) |
+  | 8 to 14 | 27% (340) | 46% (1,870) |
+  | 15 to 30 | (none) | 48% (3,259) |
+  | 31 to 60 | (none) | 49% (1,474) |
+  | over 60 | (none) | 54% to 57% (6,504) |
 
   Counts of daily changes are in brackets. In the backfill, series rows have a zero-change share of 36%. The snapshot series is stickier at every comparable horizon, consistent with rounding or a different listing set.
 - **Rules:**
@@ -148,25 +162,33 @@ Resale ticket markets are a standard setting for perishable goods. Courty (2003)
 
 ### 4.2 Depth of the history
 - **Calendar:** 90% of event-days fall in September to November 2026.
-- **Series length per event:** median 59 days (10th percentile 5, 90th percentile 73). The low tail is snapshot-only events, which have at most 13 days.
+- **Series length per event:** median 59 days (10th percentile 5, 90th percentile 73, maximum 399). For most events the ceiling is the 60-day backfill. The low tail is snapshot-only events, which have at most 13 days.
 - **First price:** a median 87 days before the show (quartiles 64 and 147). 956 events (47%) have a first price more than 90 days out.
 - **Shows played:** 334 events had started by the snapshot time.
-- **Pre-show archive:** 9,404 rows dated before September 2026 come from 126 shows that played Nov 23 to 30, fetched Nov 23 to 29. The archive starts with shows from Nov 23: 137 of the 163 shows of Nov 23 to 29 have a history longer than the 60-day backfill, against 0 of the 198 shows of Nov 17 to 22.
-- **The 212-concert connector history** of the prior run is not in the database: no show that played before Nov 17 has a stored series (Q-003).
+- **Pre-show archive:**
+  - 9,404 rows dated before September 2026 come from 126 shows dated Nov 23 to 30, fetched Nov 23 to 29;
+  - the archive starts with shows dated Nov 23: 137 of the 163 shows dated Nov 23 to 29 have a history longer than the 60-day backfill, against 0 of the 198 shows dated Nov 17 to 22;
+  - the archive rewrites rows: 19,871 of the 19,872 stored rows of the 126 archived shows were fetched on or after Nov 23, so those values were retrieved late, not first seen.
+- **The 212-concert connector history** of the prior run is not in the database: no show dated before Nov 17 has a stored series (Q-003).
 
 ### 4.3 Horizon feasibility (brief 3.3), two readings
-Weekly origins are each Monday an event has a price. An origin is scoreable if a price exists within one day of origin + *h*.
+- **Origins** are each Monday an event has a price.
+- **Scoreable** means a price exists within one day of origin + *h* from the **same source** (D-027). That excludes 1,018 one-week and 850 one-month pairs that would cross a source switch.
+- **Embargo-testable** dense weeks are dense origin weeks that have at least 4 earlier dense weeks whose targets were realized by that origin.
 
-| Horizon | Country | Events | Origin pairs | Weeks spanned by realized targets | Weeks with ≥ 100 pairs | Share of pairs in those weeks | Literal rule | Effective |
-|---|---|---|---|---|---|---|---|---|
-| 1 week | All | 1,733 | 12,954 | 54 | 15 | 92% | estimable | thin |
-| 1 week | US | 1,614 | 12,138 | 54 | 15 | 92% | estimable | thin |
-| 1 week | CA | 119 | 816 | 54 | 0 | 0% | thin (< 150 events) | very thin |
-| 1 month | All | 1,258 | 7,571 | 56 | 11 | 87% | estimable | thin |
-| 1 month | US | 1,181 | 7,117 | 56 | 11 | 87% | estimable | thin |
-| 1 month | CA | 77 | 454 | 56 | 0 | 0% | thin | very thin |
+| Horizon | Country | Events | Origin pairs | Weeks spanned by realized targets | Weeks with ≥ 100 pairs | Share of pairs in those weeks | Embargo-testable dense weeks | Literal rule | Effective |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 week | All | 1,703 | 11,936 | 54 | 15 | 91.5% | 11 | estimable | thin |
+| 1 week | US | 1,584 | 11,191 | 54 | 15 | 91.6% | 11 | estimable | thin |
+| 1 week | CA | 119 | 745 | 54 | 0 | 0% | 0 | thin (< 150 events) | very thin |
+| 1 month | All | 1,147 | 6,721 | 56 | 11 | 84.9% | **3** | estimable | thin; **forecast track not testable** |
+| 1 month | US | 1,076 | 6,324 | 56 | 11 | 85.1% | 3 | estimable | thin; not testable |
+| 1 month | CA | 71 | 397 | 56 | 0 | 0% | 0 | thin | very thin |
 
-The literal rule asks for at least 150 events with realized targets spanning a seasonal cycle. The US passes it, because a few long-lived events stretch back to October 2025. But almost all the evidence sits in the 11 to 15 dense weeks of autumn 2026, so for inference the seasonal span is nominal. **The threshold of 100 pairs a week is a programme choice** (logged in D-027 for review): roughly the number needed for a weekly cross-section to estimate a handful of coefficients with useful precision. It isn't a rule from the brief.
+**Reading the table.**
+- The literal rule asks for at least 150 events with realized targets spanning a seasonal cycle. The US passes it, because a few long-lived events stretch back to October 2025. But almost all the evidence sits in the 11 to 15 dense weeks of autumn 2026, so for inference the seasonal span is nominal.
+- **The threshold of 100 pairs a week is a programme choice** (D-027): roughly what a weekly cross-section needs to estimate a handful of coefficients with useful precision. The verdict doesn't depend on it. The number of weeks with at least 50 / 100 / 150 pairs is 26 / 15 / 10 at 1 week and 22 / 11 / 6 at 1 month.
+- **With 3 embargo-testable weeks, the 1-month forecast track can't be judged out of sample in the development window** (D-028). Its results will be labelled exploratory. The 1-month driver track doesn't need an out-of-sample forecast and is unaffected.
 
 ### 4.4 Section-level and wholesale data
 - **Section-level asks** (`section_snapshots`):
@@ -180,7 +202,7 @@ The literal rule asks for at least 150 events with realized targets spanning a s
   - section and row on every listing; seller notes on 96%; 0.03% are the owner's own listings;
   - `aq_listing_changes` logs 257,068 changes in four days: 162,937 "changed" (162,914 of them price changes, 68 quantity changes), 48,581 removed, 45,366 new and 184 back.
 - **Units:**
-  - in cents: on 4,933 event-days, the cheapest `aq_listing_daily` price divided by Ticker's AQ get-in has a median of 100.0, and `aq_listings` prices have a raw median of 20,000;
+  - in cents: `aq_listings` (`price`, `retail_price`, `face_value`), `aq_listing_daily` (`price`, `retail_price`) and `aq_listing_changes` (`price`, `retail_price`, `prev_price`). On 4,933 event-days, the cheapest `aq_listing_daily` price divided by Ticker's AQ get-in has a median of 100.0;
   - in dollars: `ticker_snapshots.aq_get_in` (median $82.21) and `section_snapshots` AQ B2B rows.
 - `section_map` (cross-source section mapping) is empty.
 
@@ -200,10 +222,10 @@ Coverage of the 256 priced headliners:
 | Instagram followers | 190 | 66 | 2019 to Nov 2026 |
 | TikTok followers / likes | 174 | 64 | 2021 to Nov 2026 |
 | Wikipedia page views | 182 | 119 | 2015 to Nov 2026 |
-| Spotify listeners by city (556 cities) | 200 | 0 | Oct 12 to Nov 24, 2026 |
+| Spotify listeners by city (556 cities, 16 distinct dates) | 200 | 0 | Oct 12 to Nov 24, 2026 |
 | Google Trends | 141 | 0 | Aug 20 to Nov 15, 2026 (paused) |
 
-Event-level series start on 2026-11-12: Ticketmaster status (on 2,025 priced events) and face-value range (on 43 priced events). Signals carry the date a value refers to, not when it was collected, so the headline rule stays a **7-day lag** (prior-run D-007).
+Event-level series start on 2026-11-12: Ticketmaster status (on 2,025 priced events) and face-value range (on 43 priced events). Signals carry the date a value refers to, not when it was collected, so the headline rule stays a **7-day lag** (prior-run D-007). The city-level Spotify series was last read on Nov 24. Whether it's still being collected is an open question (Q-007).
 
 ### 4.7 Venues and tiers
 - **Capacity on file:** only 11% of venues have one (378 from Wikidata, 20 entered by hand).
@@ -219,13 +241,14 @@ Event-level series start on 2026-11-12: Ticketmaster status (on 2,025 priced eve
 - **Missing capacity:** 583 of the 819 venues with priced events lack it.
 - **Long tail:** the 50 capacity-less venues with the most priced events hold only 330 of the 1,114 unknown-tier events, so a few manual fills won't do. "Unknown" stays its own tier and is never imputed.
 
-### 4.8 Data traps and handling rules (D-026, revised by D-027)
+### 4.8 Data traps and handling rules (D-026, revised by D-027 and D-028)
 | Issue | Evidence | Rule |
 |---|---|---|
-| Two price sources, measured differently | Section 4.1 | Splice with an origin tag; never difference across origins; report by origin |
+| Two price sources, measured differently | Section 4.1 | Splice with a source tag; never difference across sources; report by source |
 | Stale event status | 6,781 started events still "onsale" | Past or future comes from `event_date` in venue local time, never from `status` |
-| Duplicate events | 514 groups (1,066 rows) share artist, venue and start time. 440 groups contain an add-on name. 120 contain a priced event, and 8 have more than one priced event, each with its own Ticker id | Keep every priced event. Exclude add-on names (package, hotel, VIP, parking, upgrade, suite, reservation, pass, add-on) from the main sample, with a robustness check that includes them |
-| Units | Section 4.4 | Divide by 100 only for the `aq_listings`, `aq_listing_daily` and `aq_listing_changes` prices |
+| Duplicate events | 524 groups (1,066 rows) share artist, venue and start time. 439 groups contain an add-on name. 120 contain a priced event, and 8 have more than one priced event | Keep every priced event. Exclude add-on products (package, hotel, VIP, parking, upgrade, suite, reservation, "day pass", "N-day ticket", "N-day pass", add-on) from the main sample, with a robustness check that includes them. This flags 8 priced events: a 2-day pass, 6 suite reservations and a 3-day ticket |
+| Units | Section 4.4 | Divide by 100 only for the AQ listing-table price columns listed there |
+| Archive rewrites | Section 4.2 | Stored values aren't first-seen values. Collection mode is date-based |
 | Face value mostly missing | Ticketmaster range on 24.5% of all events but 2.1% of priced events | S12 is thin; never imputed |
 | `events.currency` is the face-value currency | Null on 76% | Use the venue's country and the currency of the price series |
 | Asks vs trades | | Exits are judged on trades where possible (`ticker_sales`) |
@@ -233,11 +256,23 @@ Event-level series start on 2026-11-12: Ticketmaster status (on 2,025 priced eve
 ## 5. Sample design
 The split was drawn before any price relationship was computed (`research/SAMPLE_SPLIT.md`). The unit is the headliner, stratified by modal venue tier × country. It was drawn in two append-only steps:
 - **Draw 1** (seed 20261129, commit `02bddfc`) assigned the 205 performers priced in the end-of-day series.
-- **Draw 2** (seed 20261130, D-027) assigned the 51 performers priced only in snapshots, after the referee found them. Draw-1 assignments were verified unchanged.
+- **Draw 2** (seed 20261130, commit `02a25d7`) assigned the 51 performers priced only in snapshots.
 
-**Totals:** exploration (X) 132 artists and 1,145 events; confirmation (K) 124 artists and 883 events. Event counts differ because artists differ in how many shows they have: the split balances artists within strata, not events.
+**Totals:** exploration (X) 132 artists and 1,145 events; confirmation (K) 124 artists and 883 events. The split balances artists within strata, not events.
+
+**Verification:** `split.py --check` redraws both from their seeds without writing: both reproduce, and no priced performer is unassigned.
 
 **Cutoff C = 2026-11-29.** All forecast origins after it form the locked holdout HO-001.
+
+**What was computed before the split.** Before draw 1 was committed, only three things touched the data: the structure preview of D-025, a count of email-like and phone-like strings in AQ notes, and a check of the `sellers` column's type. `qc.py` was written and first run after that commit.
+
+**What `qc.py` computes.**
+- Log changes of the median, only for the zero-change share.
+- A unit check between two AQ prices.
+- Counts of scoreable origins, with no changes computed.
+- Descriptive distributions of time to sell and days to sale, with no outcome.
+
+No relationship between a signal and a price is computed.
 
 ## 6. What the data can support now
 Of the 24 registered signals, 7 are available, 13 partial and 4 unavailable or parked (`research/SIGNAL_REGISTER.md`). Three further signals, proposed after the data arrived (S25 to S27: local Spotify listeners, time to sell, price-cut intensity), are submitted at G0 under the stricter data-found standard.
@@ -270,24 +305,27 @@ Of the 24 registered signals, 7 are available, 13 partial and 4 unavailable or p
 - collaborations (S17);
 - seller concentration (S22).
 
+On every track, the 1-month forecast results are exploratory (section 4.3).
+
 ## 7. Limitations
 - **About three months of dense history.** The seasonal span is nominal, and every result shares the market conditions of autumn 2026.
-- **The target is spliced from two sources** that measure the median differently. The rule in 4.1 contains this but can't remove it, and results may differ by source.
+- **No honest out-of-sample test of a 1-month forecast** in the development window.
+- **The target is spliced from two sources** that measure the median differently. Snapshot days can lag Vivid's as-of time by a day (16% of rows).
+- **Archived histories are retrieved late**, not first seen.
 - **The target is an ask, not a trade.**
 - **Coverage is selected.** The sample is the events Ticker tracks for the platform's universe, which leans toward better-covered (bigger) shows.
 - **Signal revisions can't be ruled out**, because signals have no collection timestamp.
 - **The section-level and AQ tables are four days old.**
 
 ## 8. Next steps
-1. **G0 sign-off and review of D-027** (memo, decisions 1 and 2).
-2. **Requests to the owner** (decisions 3 to 5; Q-003 to Q-005).
-3. **Stage 2 on X:**
+1. **G0 sign-off and review of D-027 and D-028** (memo, decisions 1 and 2).
+2. **Requests to the owner** (decisions 3 to 5; Q-003 to Q-005 and Q-007).
+3. **Next snapshot:** add the readable `ticker_backfill_log` and `ticker_archive_log` tables, which record each row's collection route.
+4. **Stage 2 on X:**
    - stylized facts by source (lifecycle, volatility by days to show, ask-to-trade gap);
    - univariate relationships per available signal;
    - decay profiles;
    - signal redundancy (PCA as a diagnostic only).
-
-   These go into WP-1 v0.3, with candidates for WP-2.
 
 ## References
 - Courty, P. (2003). Some economics of ticket resale. *Journal of Economic Perspectives*, 17(2), 85-97.
@@ -301,13 +339,14 @@ Of the 24 registered signals, 7 are available, 13 partial and 4 unavailable or p
 - D-023 and D-024: data access;
 - D-025: the pre-split preview;
 - D-026: Stage 1 handling rules;
-- D-027: corrections after the referee report: the two-source panel, split draw 2, the feasibility readings, units, duplicates, register.
+- D-027: the two-source panel, split draw 2, the feasibility readings;
+- D-028: same-source feasibility, embargo-testable weeks, add-on rule, units, logged departures.
 
 **B. Trials:** none. No tests or models were run in Stage 1.
 
 **C. Reproducibility:**
 - **Pull:** `.venv\Scripts\python -m src.pull 2026-11-29`. Snapshots are immutable, so a rerun needs a new date.
-- **Verify the snapshot and regenerate the data dictionary:** `.venv\Scripts\python -m scripts.verify_snapshot 2026-11-29`.
-- **Split:** `research\002-data-pull\split.py 2026-11-29` (append-only; a rerun adds nothing).
-- **Checks:** `research\002-data-pull\qc.py 2026-11-29`, output in `research/002-data-pull/outputs/2026-11-29/qc_facts.json`.
+- **Verify the snapshot and regenerate the data dictionary:** `.venv\Scripts\python -m scripts.verify_snapshot 2026-11-29`. It rewrites the manifest's hash column and the data dictionary each run; both are idempotent.
+- **Verify the split without writing:** `.venv\Scripts\python research\002-data-pull\split.py 2026-11-29 --check`.
+- **Checks:** `.venv\Scripts\python research\002-data-pull\qc.py 2026-11-29`.
 - **Code:** Python 3.10.6, versions pinned in `requirements.txt`.

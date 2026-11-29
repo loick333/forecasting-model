@@ -1,6 +1,6 @@
 # REPORT: 002-data-pull (Stage 1)
 
-**The full write-up is `papers/WP-1-data/paper.md` (v0.2, revised after referee report v0.1), starting with the memo to the PI.** This report only records the gate.
+**The full write-up is `papers/WP-1-data/paper.md` (v0.3, revised after referee reports v0.1 and v0.2), starting with the memo to the PI.** This report only records the gate.
 
 ## The answer
 The snapshot of 2026-11-29 is complete, consistent and free of personal data. The daily Vivid price splices two sources that measure the median differently (D-027). The panel is wide (2,028 priced events, 256 artists) but short: about three months of dense history. Both horizons are estimable on the literal rule but effectively thin. The X/K split is drawn (draws 1 and 2) and committed.
@@ -17,6 +17,7 @@ The snapshot of 2026-11-29 is complete, consistent and free of personal data. Th
 ## Decisions requiring review
 - D-026 (handling rules, cutoff C, tables not pulled).
 - D-027 (the two-source panel, feasibility readings, corrections). Review required.
+- D-028 (same-source feasibility; the 1-month forecast track is exploratory only). Review required.
 
 ## Limits and doubts
 - The two price sources measure the median differently. Results must be reported by source.

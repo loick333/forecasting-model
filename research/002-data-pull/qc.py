@@ -16,7 +16,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from src.panel import LIVE_FROM, vivid_daily  # noqa: E402
 
 OUT = Path("research/002-data-pull/outputs")
-ADDON = r"package|hotel|vip|parking|upgrade|suite|reservation|\bpass\b|day pass|add-on|addon"
+# Add-on products listed as separate events (D-028): multi-day passes and tickets, packages, suites.
+# Plain "pass" is NOT matched: it hits real shows such as "DJ Cassidy's Pass The Mic Live!".
+ADDON = r"package|hotel|\bvip\b|parking|upgrade|suite|reservation|day pass|\d[- ]day ticket|\d[- ]day pass|add-on|addon"
+EMAIL_RE = r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
 DTS_BUCKETS = [-1, 3, 7, 14, 30, 60, 90, 180, 10_000]
 
 
@@ -65,8 +68,11 @@ def main(date: str) -> None:
     ev["priced"] = ev["id"].isin(priced)
     pev = ev[ev["priced"]]
     pdups = dups[dups["id"].isin(priced)]
-    groups_with_priced = dups[dups["id"].isin(priced)].groupby(dup_key).ngroups
-    priced_per_group = dups.assign(pr=dups["id"].isin(priced)).groupby(dup_key)["pr"].sum()
+    groups_with_priced = dups[dups["id"].isin(priced)].groupby(dup_key, dropna=False).ngroups
+    priced_per_group = dups.assign(pr=dups["id"].isin(priced)).groupby(dup_key, dropna=False)["pr"].sum()
+    multi_priced_groups = priced_per_group[priced_per_group > 1].index
+    in_multi = dups.set_index(dup_key).index.isin(multi_priced_groups)
+    multi_rows = dups[in_multi & dups["id"].isin(priced)]
     F["events"] = {
         "rows": len(ev), "event_date_range": rng(ev["event_date"]),
         "share_with_performer": share(ev["performer_id"].notna()),
@@ -77,11 +83,13 @@ def main(date: str) -> None:
         "share_with_face_range_priced": share(pev["price_min"].notna()),
         "currency_null_share": share(ev["currency"].isna()),
         "duplicates": {
-            "groups": int(dups.groupby(dup_key).ngroups), "rows": len(dups),
-            "groups_with_addon_name": int(dups.groupby(dup_key)["addon_name"].any().sum()),
+            "groups": int(dups.groupby(dup_key, dropna=False).ngroups), "rows": len(dups),
+            "groups_with_addon_name": int(dups.groupby(dup_key, dropna=False)["addon_name"].any().sum()),
             "groups_containing_a_priced_event": int(groups_with_priced),
             "groups_with_more_than_one_priced_event": int((priced_per_group > 1).sum()),
-            "priced_duplicate_names": sorted(pdups["name"].str[:60].tolist())[:20],
+            "priced_events_flagged_addon": int(pev["addon_name"].sum()),
+            "priced_events_flagged_addon_names": sorted(pev.loc[pev["addon_name"], "name"].str[:60].tolist()),
+            "multi_priced_group_names": sorted(multi_rows["name"].str[:60].tolist()),
         },
     }
     F["venues"] = {"rows": len(ve), "share_with_capacity": share(ve["capacity"].notna()),
@@ -110,7 +118,10 @@ def main(date: str) -> None:
     P["prev_origin"] = P.groupby("event_id")["origin"].shift()
     stick = P.dropna(subset=["dlog_median"]).assign(bucket=lambda d: pd.cut(d["dts"], DTS_BUCKETS))
     same = stick[stick["origin"] == stick["prev_origin"]]
-    live_same = same[same["mode"] == "live"]
+    live_same = same[(same["mode"] == "live") & (same["gap_days"] == 1)]  # consecutive days only
+    snap_rows = P[P["origin"] == "snapshot"]
+    asof_prev = (snap_rows["asof"].dt.tz_convert("America/Toronto").dt.tz_localize(None).dt.normalize() < snap_rows["day"])
+    series_per_day_live = P[(P["origin"] == "series") & (P["day"] >= LIVE_FROM)].groupby("day").size()
     F["panel"] = {
         "rows": len(P), "events": int(P["event_id"].nunique()),
         "performers": int(P["performer_id"].nunique()),
@@ -120,7 +131,9 @@ def main(date: str) -> None:
         "day_range": rng(P["day"]), "share_rows_from_sep_2026": share(sept),
         "events_by_country": per_ev["country"].value_counts().to_dict(),
         "events_started_by_snapshot": int(ev.loc[ev["priced"], "started"].sum()),
-        "series_span_days": q(per_ev["span_days"]),
+        "series_span_days": q(per_ev["span_days"]), "series_span_days_max": int(per_ev["span_days"].max()),
+        "series_events_per_day_from_live_from": [int(series_per_day_live.min()), int(series_per_day_live.max())],
+        "snapshot_rows_with_asof_on_previous_day": share(asof_prev[snap_rows["asof"].notna()]),
         "days_to_show_at_first_price": q(per_ev["dts_first"]),
         "events_first_price_over_90d_out": int((per_ev["dts_first"] > 90).sum()),
         "share_days_missing_inside_series": share(P["gap_days"].dropna() > 1),
@@ -159,23 +172,38 @@ def main(date: str) -> None:
         "fetched_range": rng(early["fetched_at"]),
         "show_local_date_range": rng(ev.set_index("id").loc[early["event_id"].unique(), "local_date"]),
         "shows_with_long_history_by_week": {w: [int(g["long"].sum()), len(g)] for w, g in played.groupby("week")},
+        "archived_events_rows_refetched_from_nov23": [int((s_full[s_full["event_id"].isin(early["event_id"].unique())]["fetch_day"] >= "2026-11-23").sum()),
+                                                      int(s_full["event_id"].isin(early["event_id"].unique()).sum())],
     }
 
     # --- Horizon feasibility (brief 3.3), two readings ------------------------
-    have = set(zip(P["event_id"], P["day"]))
-    orig = P.loc[P["day"].dt.dayofweek == 0, ["event_id", "day", "country"]]
+    # A pair counts only if origin and target come from the same source (D-027: never
+    # compute a change across a source switch). Counts only; no price changes computed.
+    origin_of = dict(zip(zip(P["event_id"], P["day"]), P["origin"]))
+    orig = P.loc[P["day"].dt.dayofweek == 0, ["event_id", "day", "country", "origin"]]
     feas = {}
     for h in (7, 30):
-        ok = np.array([any((e, d + pd.Timedelta(days=h + k)) in have for k in (-1, 0, 1))
-                       for e, d in zip(orig["event_id"], orig["day"])], dtype=bool)
-        o = orig[ok]
+        status = []
+        for e, d, o0 in zip(orig["event_id"], orig["day"], orig["origin"]):
+            tgts = [origin_of[(e, d + pd.Timedelta(days=h + k))] for k in (0, -1, 1) if (e, d + pd.Timedelta(days=h + k)) in origin_of]
+            status.append("none" if not tgts else ("same" if o0 in tgts else "cross"))
+        status = np.array(status)
+        o = orig[status == "same"]
+        feas[f"{h}d/pairs_excluded_crossing_source"] = int((status == "cross").sum())
         for c, g in [("all", o)] + list(o.groupby("country")):
             per_week = g.groupby("day").size()
+            dense = per_week[per_week >= 100].index
+            # Embargo-testable dense weeks: a dense origin week with at least 4 earlier dense
+            # weeks whose targets were realized by that origin (t + h <= T).
+            testable = sum(1 for w in dense if sum(1 for d in dense if d + pd.Timedelta(days=h) <= w) >= 4)
             feas[f"{h}d/{c}"] = {
                 "events": int(g["event_id"].nunique()), "origin_pairs": len(g),
                 "realized_target_span_weeks": int(((g["day"].max() - g["day"].min()).days + h) // 7) if len(g) else 0,
-                "origin_weeks": int(per_week.size), "weeks_with_100plus_pairs": int((per_week >= 100).sum()),
-                "share_pairs_in_dense_weeks": share(g["day"].isin(per_week[per_week >= 100].index)),
+                "origin_weeks": int(per_week.size),
+                "weeks_with_50_100_150plus_pairs": [int((per_week >= t).sum()) for t in (50, 100, 150)],
+                "weeks_with_100plus_pairs": int(len(dense)),
+                "share_pairs_in_dense_weeks": share(g["day"].isin(dense)),
+                "dense_weeks_testable_under_embargo": int(testable),
             }
     F["horizon_feasibility"] = feas
 
@@ -183,6 +211,7 @@ def main(date: str) -> None:
     sn = r("ticker_snapshots")
     F["ticker_snapshots"] = {"rows": len(sn), "fetched_range": rng(sn["fetched_at"]), "events": int(sn["event_id"].nunique()),
                              "events_with_vs_median_per_day": snaps.groupby("day")["event_id"].nunique().rename(lambda d: str(d)[:10]).to_dict(),
+                             "events_with_vs_median_per_day_from_live_from": [int(v) for v in snaps[snaps["day"] >= LIVE_FROM].groupby("day")["event_id"].nunique().agg(["min", "max"])],
                              "share_with_aq_get_in": share(sn["aq_get_in"].notna()),
                              "aq_get_in_median_dollars": float(sn["aq_get_in"].median())}
 
@@ -226,6 +255,9 @@ def main(date: str) -> None:
         "aq_listings_rows": len(al), "aq_listing_daily_rows": len(ad), "aq_listing_daily_distinct_listings": int(ad["listing_id"].nunique()),
         "listing_daily_range": rng(ad["snapshot_date"]), "events": int(ad["event_id"].nunique()),
         "share_notes_nonempty": share(al["notes"].fillna("").str.strip() != ""),
+        "notes_redacted_on_server": int(al["notes"].fillna("").str.contains(r"\[email removed\]|\[phone removed\]", regex=True).sum()),
+        "cent_magnitude_columns_median_raw": {c: float(v) for c, v in r("aq_listings", ["price", "retail_price", "face_value"]).median().items()},
+        "aq_listing_changes_retail_price_median_raw": float(ac["retail_price"].median()),
         "share_my_listing": share(al["my_listing"].fillna(False).astype(bool)),
         "share_with_section": share(al["section"].notna()), "share_with_row": share(al["row"].notna()),
         "changes_rows": len(ac), "changes_range": rng(ac["observed_at"]), "change_kinds": ac["kind"].value_counts().to_dict(),
@@ -255,10 +287,23 @@ def main(date: str) -> None:
     sg_e = sg[sg["entity_type"] == "event"]
     F["signals"] = {"rows": len(sg), "priced_performers": len(priced_perf), "by_metric": rows,
                     "spotify_city_listeners_cities": int(sg_p.loc[sg_p["metric"] == "spotify_city_listeners", "dimension"].nunique()),
+                    "spotify_city_listeners_distinct_dates": int(sg_p.loc[sg_p["metric"] == "spotify_city_listeners", "ts"].dt.date.nunique()),
                     "event_level": {f"{s}/{mt}": {"rows": len(g), "events": int(g["entity_id"].nunique()), "first": rng(g["ts"])[0],
                                                    "priced_events": int(g["entity_id"].isin(priced).sum() and g.loc[g["entity_id"].isin(priced), "entity_id"].nunique())}
                                     for (s, mt), g in sg_e.groupby(["source", "metric"])}}
     F["venue_calendar"] = {"spotted_rows": len(r("venue_cal_spotted")), "cal_events": len(r("venue_cal_events"))}
+
+    # --- Personal data: email-like strings in ANY text column of ANY table (constitution 8.3)
+    hits = {}
+    for f in sorted(raw.glob("*.parquet")):
+        df = pd.read_parquet(f)
+        for c in df.columns:
+            if df[c].dtype == object:
+                s = df[c].dropna().astype(str)
+                n = int(s.str.contains(EMAIL_RE, regex=True).sum())
+                if n:
+                    hits[f"{f.stem}.{c}"] = n
+    F["personal_data_scan"] = {"email_like_strings_by_column": hits, "total": int(sum(hits.values()))}
 
     # --- Venue tiers on priced events ----------------------------------------------------
     nocap = per_ev[per_ev["tier"] == "unknown"]
