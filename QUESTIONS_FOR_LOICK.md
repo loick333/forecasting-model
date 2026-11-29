@@ -49,6 +49,14 @@ Why it matters: (1) decides whether the two-source splice (D-027) is permanent. 
 Default meanwhile: splice both sources and report by source; S25 stays "partial".
 Related: D-027, D-028
 
+### Q-008 | 2026-11-29 | Data requests from Loick for the owner
+Question: two further datasets Loick asked for:
+1. **Longer price histories**, to forecast further ahead and to see seasonality. The fastest win is the 212-concert folder (Q-003). Beyond that: keep the pre-show archive running for every tracked show, and ask whether Ticker sells deeper history.
+2. **More Canadian shows.** Only 8.2% of priced shows are in Canada (167 of 2,028). Trading Canadian tickets needs a more balanced sample: more Canadian events tracked by Ticker, and more Canadian artists monitored.
+Why it matters: (1) the dense history covers one autumn; (2) Canadian results are "very thin" at every horizon.
+Default meanwhile: report Canada separately, with its sample size, and draw no Canada-specific conclusions.
+Related: D-028, D-029
+
 ## Constitution proposals
 
 None yet.

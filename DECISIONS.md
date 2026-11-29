@@ -141,3 +141,18 @@ Decision:
 Evidence: `research/002-data-pull/outputs/2026-11-29/qc_facts.json`; `papers/WP-1-data/referee-v0.2.md`.
 Reversible: yes.
 Loick review: required (item 1: the 1-month forecast track can't be tested in development)
+
+### D-029 | 2026-11-29 | Horizons (Loick; constitution v1.6)
+Decision: the forecasting horizons become **1 day and 1 week (both headline), with 2 weeks as a secondary check**. The 1-month horizon is dropped. This supersedes the horizon rule in constitution section 11 and brief section 3.3, and makes D-028 item 1 moot for 1 month.
+Why: Loick's call, after seeing the fair-test evidence by horizon on snapshot 2026-11-29 (Monday origins for 1 week and longer, daily origins for 1 day; same-source pairs only). Dense origin weeks and embargo-testable weeks:
+- 1 day: 34 and 29;
+- 1 week: 15 and 10;
+- 2 weeks: 13 and 7;
+- 1 month: 11 and 2.
+
+These week counts use calendar weeks, so they differ by one from D-028's Monday-week counts (11 and 3).
+Caveats:
+- At 1 day, many prices don't move (14% to 50% of daily changes are zero, depending on source), and the break-even hurdle (about 7.3%) is rarely reachable in a day. So the 1-day horizon serves mainly the driver track, and week-ahead is closer to a trading decision.
+- The 2-week results will rest on the fewest test weeks and are reported as secondary.
+Reversible: yes.
+Loick review: n/a (Loick's decision)
