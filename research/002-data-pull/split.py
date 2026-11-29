@@ -1,13 +1,16 @@
-"""Draw the exploration (X) / confirmation (K) split (RESEARCH_PROGRAMME.md section 3).
+"""Exploration (X) / confirmation (K) split (RESEARCH_PROGRAMME.md section 3).
 
-Run once, from the repo root:  .venv\\Scripts\\python research\\002-data-pull\\split.py 2026-11-29
+Run from the repo root:  .venv\\Scripts\\python research\\002-data-pull\\split.py 2026-11-29
 
-Unit: the performer (headliner, events.performer_id), among performers with at
-least one priced event (a Vivid series in ticker_series_daily). Strata: the
-performer's modal venue tier x country over its priced events. Within each
-stratum, performers are shuffled with a fixed seed and alternately assigned X, K.
-Priced events with no performer are split the same way, by event.
-Uses only ids, venue capacity and country: no prices are read.
+Unit: the headliner (events.performer_id), among performers with at least one
+priced event in the Vivid panel (src/panel.py). Strata: modal venue tier x country
+over the performer's priced events. Within a stratum, units are shuffled with a
+fixed seed and alternately assigned X, K. Uses ids, capacity and country only.
+
+Draws are append-only:
+  draw 1 (seed 20261129): the 205 performers priced in ticker_series_daily, committed 02bddfc;
+  draw 2 (seed 20261130): performers priced only in ticker_snapshots, missed by draw 1 (D-027).
+Existing rows are never changed; only performers not yet assigned get a new draw.
 """
 import sys
 from pathlib import Path
@@ -15,8 +18,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-SEED = 20261129
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from src.panel import vivid_daily  # noqa: E402
+
+SEEDS = {1: 20261129, 2: 20261130}
 OUT = Path("research/002-data-pull")
+CSV = OUT / "sample_split.csv"
 
 
 def tier(cap) -> str:
@@ -29,10 +36,9 @@ def assign(units: pd.DataFrame, key: str, rng: np.random.Generator) -> pd.DataFr
     if units.empty:
         return units.assign(sample=pd.Series(dtype="object"))
     parts = []
-    for stratum, g in units.groupby("stratum", sort=True):
+    for _, g in units.groupby("stratum", sort=True):
         g = g.sort_values(key).iloc[rng.permutation(len(g))]
-        g = g.assign(sample=np.where(np.arange(len(g)) % 2 == 0, "X", "K"))
-        parts.append(g)
+        parts.append(g.assign(sample=np.where(np.arange(len(g)) % 2 == 0, "X", "K")))
     return pd.concat(parts, ignore_index=True)
 
 
@@ -40,54 +46,47 @@ def main(date: str) -> None:
     raw = Path("data/raw") / date
     events = pd.read_parquet(raw / "events.parquet", columns=["id", "performer_id", "venue_id"])
     venues = pd.read_parquet(raw / "venues.parquet", columns=["id", "country", "capacity"])
-    priced_ids = pd.read_parquet(raw / "ticker_series_daily.parquet", columns=["event_id", "source"])
-    priced_ids = priced_ids.loc[priced_ids["source"] == "vs", "event_id"].dropna().unique()
+    priced_ids = vivid_daily(raw)["event_id"].dropna().unique()
 
-    ev = events[events["id"].isin(priced_ids)].merge(
-        venues.rename(columns={"id": "venue_id"}), on="venue_id", how="left")
-    ev["tier"] = ev["capacity"].map(tier)
-    ev["country"] = ev["country"].fillna("unknown")
-    ev["stratum"] = ev["tier"] + " / " + ev["country"]
-
-    rng = np.random.default_rng(SEED)
-
-    with_perf = ev.dropna(subset=["performer_id"]).copy()
-    with_perf["performer_id"] = with_perf["performer_id"].astype("int64")
-    modal = (with_perf.groupby(["performer_id", "stratum"]).size().rename("n").reset_index()
+    ev = events[events["id"].isin(priced_ids)].merge(venues.rename(columns={"id": "venue_id"}), on="venue_id", how="left")
+    ev["stratum"] = ev["capacity"].map(tier) + " / " + ev["country"].fillna("unknown")
+    if ev["performer_id"].isna().any():
+        raise SystemExit("priced events without a performer: add an event-level draw before continuing")
+    ev["performer_id"] = ev["performer_id"].astype("int64")
+    modal = (ev.groupby(["performer_id", "stratum"]).size().rename("n").reset_index()
              .sort_values(["performer_id", "n", "stratum"], ascending=[True, False, True])
-             .drop_duplicates("performer_id"))
-    perf_split = assign(modal[["performer_id", "stratum"]], "performer_id", rng)
+             .drop_duplicates("performer_id")[["performer_id", "stratum"]])
 
-    no_perf = ev[ev["performer_id"].isna()][["id", "stratum"]].rename(columns={"id": "event_id"})
-    ev_split = assign(no_perf, "event_id", rng)
+    old = pd.read_csv(CSV) if CSV.exists() else pd.DataFrame(columns=["unit", "unit_id", "stratum", "sample", "draw"])
+    if "draw" not in old.columns:
+        old["draw"] = 1
+    new_units = modal[~modal["performer_id"].isin(old["unit_id"])]
+    if not new_units.empty:
+        draw = int(old["draw"].max()) + 1 if len(old) else 1
+        rng = np.random.default_rng(SEEDS[draw])
+        add = assign(new_units, "performer_id", rng).rename(columns={"performer_id": "unit_id"})
+        add = add.assign(unit="performer", draw=draw)[["unit", "unit_id", "stratum", "sample", "draw"]]
+        old = pd.concat([old, add], ignore_index=True)
+        old.to_csv(CSV, index=False)
+        print(f"draw {draw} (seed {SEEDS[draw]}): {len(add)} new performers")
+    split = old
 
-    perf_split.assign(unit="performer").rename(columns={"performer_id": "unit_id"})[
-        ["unit", "unit_id", "stratum", "sample"]].pipe(
-        lambda d: pd.concat([d, ev_split.assign(unit="event_without_performer").rename(
-            columns={"event_id": "unit_id"})[["unit", "unit_id", "stratum", "sample"]]]))\
-        .to_csv(OUT / "sample_split.csv", index=False)
-
-    # Event-level view, to report balance.
-    ev_s = with_perf.merge(perf_split[["performer_id", "sample"]], on="performer_id")
-    ev_s = pd.concat([ev_s, ev[ev["performer_id"].isna()].merge(
-        ev_split[["event_id", "sample"]], left_on="id", right_on="event_id")])
-    tab = pd.crosstab(ev_s["stratum"], ev_s["sample"], margins=True)
-    ptab = pd.crosstab(perf_split["stratum"], perf_split["sample"], margins=True)
-
+    ev_s = ev.merge(split[["unit_id", "sample", "draw"]], left_on="performer_id", right_on="unit_id")
+    ptab = pd.crosstab([split["draw"], split["stratum"]], split["sample"], margins=True)
+    etab = pd.crosstab(ev_s["stratum"], ev_s["sample"], margins=True)
     md = [
-        "# Sample split (written once; never redraw)", "",
-        f"- **Drawn:** {date}, by `research/002-data-pull/split.py`, seed `{SEED}`.",
-        f"- **Snapshot:** `docs/snapshots/{date}.md`. **Cutoff C:** {date}. Everything after it in time is holdout HO-001.",
-        "- **Unit:** the headliner (`events.performer_id`) among performers with at least one priced event (Vivid series). Priced events with no performer are split by event.",
-        "- **Strata:** the performer's modal venue tier x country over its priced events. Tiers: small < 5,000; medium 5,000 to 20,000; large > 20,000; unknown = no capacity.",
+        "# Sample split (append-only; existing assignments never change)", "",
+        "- **Script:** `research/002-data-pull/split.py`. **Snapshot:** `docs/snapshots/2026-11-29.md`. **Cutoff C:** 2026-11-29. Everything after it in time is holdout HO-001.",
+        "- **Draw 1** (2026-11-29, seed `20261129`, commit `02bddfc`): the 205 performers priced in `ticker_series_daily`.",
+        "- **Draw 2** (2026-11-29, seed `20261130`, D-027): performers priced only in `ticker_snapshots`, missed by draw 1. Drawn before any Stage 2 code existed.",
+        "- **Unit:** the headliner among performers with a priced event in the Vivid panel (`src/panel.py`). **Strata:** modal venue tier x country. Tiers: small < 5,000; medium 5,000 to 20,000; large > 20,000; unknown = no capacity.",
         "- **Use:** X for Stage 2 exploration. K to confirm data-found signals. X + K for pre-specified hypotheses. Full list: `research/002-data-pull/sample_split.csv`.",
-        "- **New performers** that appear after C belong to the holdout period only. If a split is ever needed for them, it is drawn with a new seed and logged.",
-        "", "## Performers per stratum", "", ptab.to_markdown(), "",
-        "## Priced events per stratum (by the sample of their unit)", "", tab.to_markdown(), "",
-        f"Events without a performer: {len(no_perf):,} (split by event).", "",
+        "- **Performers first priced after C** belong to the holdout period. Any later draw uses a new seed and is logged.",
+        "", "## Performers per draw and stratum", "", ptab.to_markdown(), "",
+        "## Priced events per stratum", "", etab.to_markdown(), "",
     ]
     Path("research/SAMPLE_SPLIT.md").write_text("\n".join(md), encoding="utf-8")
-    print("\n".join(md))
+    print("\n".join(md[-8:]))
 
 
 if __name__ == "__main__":
