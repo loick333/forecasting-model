@@ -60,3 +60,14 @@ The checker was fixed to count tables with column-level grants (`has_any_column_
 Impact: the `section_*` and `aq_*` tables may provide the section-level prices the prior run lacked (its D-004), which would make Model A0 and the AQ entry test possible. To be checked in Stage 1.
 Reversible: yes.
 Loick review: recommended
+
+### D-025 | 2026-11-29 | Data preview before the sample split (exception, at Loick's request)
+Decision: before G0 and before the sample split, Loick asked to see what the data looks like. `scripts/preview_tables.py` showed column names, types, estimated row counts and 3 unordered sample rows for: events, ticker_series_daily, ticker_sales, signals, section_snapshots, section_sales_daily, aq_listing_daily. Nothing was saved. Nothing was aggregated or charted: no averages, trends or relationships.
+Why: understanding the layout is needed to write the Stage 1 queries. Three arbitrary rows carry no usable information about which signals move prices.
+Rule waived: programme section 3, "the split is committed before anyone looks at the data", in this limited form only.
+Seen, for the record (structure only):
+- `section_snapshots` holds section-level asks (min, median, max, average; before-fee and all-in) per event per time slot;
+- `ticker_sales` has `listed_at` and `price_changes`;
+- `aq_listing_daily.price` looks like it's stored in cents (to be verified in Stage 1).
+Reversible: n/a.
+Loick review: recommended
