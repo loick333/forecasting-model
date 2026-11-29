@@ -156,3 +156,9 @@ Caveats:
 - The 2-week results will rest on the fewest test weeks and are reported as secondary.
 Reversible: yes.
 Loick review: n/a (Loick's decision)
+
+### D-030 | 2026-11-29 | Price target confirmed (Loick)
+Decision: Loick accepts D-027 items 1 to 3. The daily Vivid price splices the end-of-day series with the intraday snapshots (series first). Every row is tagged with its source; no price change is computed across a source switch; results are reported by source.
+Why: it keeps all 2,028 priced shows without mixing two measurements in one change.
+Reversible: yes. Revisit if the owner or Ticker explains how each product computes its median (Q-007).
+Loick review: n/a (Loick's decision)

@@ -21,18 +21,21 @@ Related: D-019
 Question: can the owner send the history the November 22 run pulled for 212 finished concerts (Oct 2025 to Nov 2026, in his lab's `data/ticker_history/`)? It isn't in the database.
 Why it matters: it could make most weeks of the past year dense enough to test forecasts (WP-1 v0.2 memo, item 3: a rough estimate, not verified). It's what made both horizons "estimable" in the prior run.
 Default meanwhile: work with the database only, and report both horizons as "thin".
+Status (2026-11-29): Loick approved sending it (`docs/handoff/2026-11-29-data-requests.md`, request 1). Awaiting the owner.
 Related: D-026
 
 ### Q-004 | 2026-11-29 | Venue capacity
 Question: can the platform fill capacity for the 583 venues with priced events that have none (e.g. from Ticker's venue capacity field)?
 Why it matters: 55% of priced events are in the "unknown" tier, so the owner's top hunch (H6, small venues) can only be tested on 45% of the sample.
 Default meanwhile: "unknown" stays its own tier.
+Status (2026-11-29): sent with Loick's approval (request 2). Awaiting the owner.
 Related: D-026
 
 ### Q-005 | 2026-11-29 | Keep the new collectors running
 Question: will the section-level asks (`section_snapshots`) and AQ listing collection (`aq_listing_*`), both started on 2026-11-26, keep running?
 Why it matters: seat-quality pricing (S15, Model A0), GA (S14), the AQ discount (S21) and price cuts (S27) are only as good as the weeks these tables cover.
 Default meanwhile: assume yes.
+Status (2026-11-29): held by Loick, not sent yet.
 Related: D-026
 
 ### Q-006 | 2026-11-29 | Gate G0
@@ -47,6 +50,7 @@ Question:
 2. City-level Spotify listeners (`spotify_city_listeners`) were last read on Nov 24. Is that collection paused?
 Why it matters: (1) decides whether the two-source splice (D-027) is permanent. (2) decides whether S25 can be tested.
 Default meanwhile: splice both sources and report by source; S25 stays "partial".
+Status (2026-11-29): held by Loick, not sent yet.
 Related: D-027, D-028
 
 ### Q-008 | 2026-11-29 | Data requests from Loick for the owner
@@ -55,6 +59,7 @@ Question: two further datasets Loick asked for:
 2. **More Canadian shows.** Only 8.2% of priced shows are in Canada (167 of 2,028). Trading Canadian tickets needs a more balanced sample: more Canadian events tracked by Ticker, and more Canadian artists monitored.
 Why it matters: (1) the dense history covers one autumn; (2) Canadian results are "very thin" at every horizon.
 Default meanwhile: report Canada separately, with its sample size, and draw no Canada-specific conclusions.
+Status (2026-11-29): sent with Loick's approval (requests 3 and 4). Awaiting the owner.
 Related: D-028, D-029
 
 ## Constitution proposals
