@@ -71,3 +71,73 @@ Seen, for the record (structure only):
 - `aq_listing_daily.price` looks like it's stored in cents (to be verified in Stage 1).
 Reversible: n/a.
 Loick review: recommended
+
+### D-026 | 2026-11-29 | 002-data-pull / Stage 1 handling rules
+Decision:
+1. **Snapshot 2026-11-29** of 25 tables, taken in one read-only repeatable-read transaction. The owner's trading tables (Indy, Automatiq sync), operations tables and Trends task tables were not pulled: the question is about market prices, and the owner's book belongs to the backlog (risk).
+2. **Free-text note columns** have email addresses and North American phone numbers removed on the server before transfer (2 AQ notes had an email address; 0 had a phone number).
+3. **Cutoff C = 2026-11-29.** HO-001 holds every forecast origin after it.
+4. **Past or future** is decided from `event_date` in venue local time, never from `status` (6,777 past events still say "onsale").
+5. **AQ prices are divided by 100** (stored in cents; median ratio 100 to Ticker's AQ get-in on 4,933 event-days).
+6. **Packages:** event names containing package, hotel, VIP, parking or upgrade are flagged, and the plain event is kept, from Stage 2 on (514 duplicate groups).
+7. **Venue tier "unknown"** stays its own category (51% of priced events). Never imputed.
+8. **Results are reported by collection mode**, backfill vs live. The zero-change share is 35% backfilled and 31% live, which contradicts prior-run D-006 (33% vs 6%). That contradiction stays open until more live data exists.
+
+Why: each rule follows the constitution or the brief, or keeps personal data out.
+Evidence: `research/002-data-pull/outputs/2026-11-29/qc_facts.json`; `papers/WP-1-data/paper.md` section 4.7.
+Reversible: 1, 3 and 4 to 8, yes. 2 is applied to every pull.
+Loick review: recommended (item 8: required, since it contradicts the prior run)
+
+### D-027 | 2026-11-29 | 002-data-pull / corrections after referee report v0.1 (supersedes D-026 items 5, 6 and 8)
+Decision:
+1. **The Vivid price panel splices two tables** (`src/panel.py`). From 2026-11-18, `ticker_series_daily` covers only a few hundred events a day (18 to 335), while `ticker_snapshots` covers 1,393 to 1,464. For each (event, day), the series row is kept if one exists, else the last snapshot read of the day (Toronto date). `origin` records which. The panel has 2,028 events (529 priced only in snapshots), against 1,499 in WP-1 v0.1.
+2. **The two origins measure the median differently.** At equal days to show, live snapshot medians are unchanged from the previous day far more often than live series medians (3 to 7 days out: 36% vs 15%; 7 to 14 days: 46% vs 27%). 80% of snapshot medians are whole dollars, against 55% in the series. Rule: **never compute a price change across an origin switch** (1,179 of 96,739 daily changes), and report results by origin.
+3. **Collection mode:** "live" = dated 2026-11-18 or later; "backfill" = earlier. Prior-run D-006's 6% live figure is consistent with live *series* rows (14% here). The supposed contradiction came from mixing origins. This supersedes D-026 item 8.
+4. **Split draw 2** (seed 20261130): the 51 performers priced only in snapshots, drawn before any Stage 2 code existed. The 205 draw-1 assignments were verified unchanged. The split is now 256 performers: X 132 (1,145 events), K 124 (883 events).
+5. **Horizon feasibility has two readings, and both are reported.**
+   - *Literal* (brief 3.3): at least 150 events, with realized targets spanning at least a seasonal cycle. 1 week: 1,733 events over 54 weeks. 1 month: 1,258 events over 56 weeks. So "estimable" for All and US.
+   - *Effective:* 92% of 1-week pairs (87% of 1-month pairs) fall in the 15 (11) weeks that have at least 100 pairs, all in autumn 2026. So the seasonal span rests on a thin tail of a few events a week.
+   - Headline verdict: **"estimable on the literal rule, effectively thin"**. Results must say which reading they rely on.
+6. **AQ units:** divide by 100 only for `aq_listings.price`, `aq_listing_daily.price` and `retail_price`, and `aq_listing_changes.price` and `prev_price` (cents). `ticker_snapshots.aq_*` and `section_snapshots` rows with source `aq_b2b` are already in dollars. This supersedes D-026 item 5.
+7. **Duplicates and packages:** 514 groups share artist, venue and start time. 120 contain a priced event, and in 8 of them more than one event is priced, each with its own Ticker event id. Rule: keep every priced event. Flag a name matching the add-on list (package, hotel, VIP, parking, upgrade, suite, reservation, pass, add-on) and exclude it from the main sample in Stage 2, with a robustness check that includes it. This supersedes D-026 item 6, whose list caught none of the priced duplicates.
+8. **Register corrections:**
+   - S05 (Google Trends) moves from parked to partial, with a missingness flag (brief 3.4).
+   - S12 covers 2.1% of priced events, not 24.5%.
+   - S25 to S27 were proposed after the data arrived (structure seen, no relationships), so they are treated as **data-found**: tested on K only, at |t| ≥ 3.
+9. **Manifest:** full SHA-256 values are now recorded. `scripts/verify_snapshot.py` re-verifies every file (25 of 25 OK) and writes `docs/DATA_DICTIONARY.md`.
+
+Why: the referee report v0.1 (`papers/WP-1-data/referee-v0.1.md`) found these problems, and each was verified independently before being fixed.
+Evidence: `research/002-data-pull/outputs/2026-11-29/qc_facts.json`.
+Reversible: 1, 2, 3 and 5 to 9, yes. 4 can't be undone without a new holdout.
+Loick review: required (items 1, 2 and 5 change what the price target is and how strong the evidence can be)
+
+### D-028 | 2026-11-29 | 002-data-pull / corrections after referee report v0.2 (refines D-027)
+Decision:
+1. **Horizon feasibility counts exclude pairs whose origin and target come from different sources**, as D-027 item 2 requires.
+   - Counts: 1 week, 1,703 events and 11,936 pairs (1,018 excluded); 1 month, 1,147 events and 6,721 pairs (850 excluded).
+   - Dense-week share: 91.5% (1 week) and 84.9% (1 month).
+   - Sensitivity, weeks with at least 50 / 100 / 150 pairs: 26 / 15 / 10 (1 week) and 22 / 11 / 6 (1 month). The verdict "estimable on the literal rule, effectively thin" holds at every threshold.
+   - **Under the embargo, only 11 dense weeks can test a 1-week forecast, and 3 can test a 1-month forecast** (a dense origin week with at least 4 earlier dense weeks whose targets had realized). So the 1-month forecast track can't be meaningfully tested out of sample in the development window. Its results stay exploratory until the history lengthens (Q-003).
+2. **Add-on rule:**
+   - The list is package, hotel, VIP, parking, upgrade, suite, reservation, "day pass", "N-day ticket", "N-day pass" and add-on. Plain "pass" is dropped: it flagged "DJ Cassidy's Pass The Mic Live!".
+   - 8 priced events are flagged: a 2-day pass, 6 suite reservations and a 3-day ticket. This covers the add-on side of every priced duplicate group that has one.
+   - Duplicate counts include groups with no show date: 524 groups, 1,066 rows.
+3. **Panel:** the last snapshot read of a day is taken as a whole row (`drop_duplicates`), not column by column, and Vivid's as-of time is kept. 16% of retained snapshot rows carry an as-of time on the previous day.
+4. **Columns stored in cents** (this supersedes D-027 item 6's list):
+   - `aq_listings`: `price`, `retail_price`, `face_value`;
+   - `aq_listing_daily`: `price`, `retail_price`;
+   - `aq_listing_changes`: `price`, `retail_price`, `prev_price`.
+5. **Bucket labels:** D-027 item 2's "3 to 7 days" and "7 to 14 days" mean 4 to 7 and 8 to 14 days.
+6. **The live same-source stickiness comparison is restricted to consecutive days.** No share moved by more than 0.4 points.
+7. **The pre-show archive rewrites rows.** 19,871 of the 19,872 stored rows of the 126 archived events carry a fetch time of Nov 23 or later. Stored values are not first-collected values, so fetch time can't tell collection mode for archived events. Mode stays date-based (D-027 item 3).
+8. **Departures from the programme, logged:**
+   - (a) Stage 1 ran before G0. Loick said "let's start the process" (2026-11-29), and Stage 1 tests nothing. This is also why S25 to S27 count as data-found.
+   - (b) The pull streamed each table through a server-side cursor in 50,000-row chunks, not date chunks (constitution 8.2 rule 3). The whole pull took 1.6 minutes in one transaction.
+9. **Owner-related columns inside pulled tables:** `section_universe.indy_event_id` and `from_inventory`, and `aq_listings.my_listing`. They are flags and ids, not personal data.
+10. **Personal data:** `qc.py` now scans every text column of every table for email-like strings: 0 found. 2 notes were redacted on the server.
+11. **Reproducibility:**
+    - The manifest now holds full SHA-256 values for the data and the SQL. The data hashes were filled in after the pull, verified against the original 16-character prefixes.
+    - `split.py --check` verifies both draws without writing: both reproduce, and no priced performer is unassigned.
+Evidence: `research/002-data-pull/outputs/2026-11-29/qc_facts.json`; `papers/WP-1-data/referee-v0.2.md`.
+Reversible: yes.
+Loick review: required (item 1: the 1-month forecast track can't be tested in development)

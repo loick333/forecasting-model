@@ -1,0 +1,26 @@
+-- venue_cal_venues: generated from column-level grants; do not edit by hand
+select
+  "group_id",
+  "name",
+  "city",
+  "region",
+  "country",
+  "timezone",
+  "capacity",
+  "venue_ids",
+  "tm_ids",
+  "ticker_ids",
+  regexp_replace(regexp_replace("merge_note", '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '[email removed]', 'g'), '\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}', '[phone removed]', 'g') as "merge_note",
+  "tenants"::text as "tenants",
+  "in_scope",
+  "tm_checked_at",
+  "ticker_ids_at",
+  "updated_at",
+  "site_url",
+  "site_status",
+  "site_checked_at",
+  regexp_replace(regexp_replace("tm_read_note", '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', '[email removed]', 'g'), '\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}', '[phone removed]', 'g') as "tm_read_note",
+  "tm_error",
+  "tm_error_at",
+  "tm_complete_at"
+from public."venue_cal_venues";

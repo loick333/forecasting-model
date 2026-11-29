@@ -1,0 +1,25 @@
+-- venue_cal_events: generated from column-level grants; do not edit by hand
+select
+  "group_id",
+  "source",
+  "source_event_id",
+  "source_venue_id",
+  "local_date",
+  "local_time",
+  "name",
+  "category",
+  "status",
+  "kind",
+  "reason",
+  "books",
+  "last_checked",
+  "first_seen",
+  "marketplaces",
+  "market_checked_at",
+  "sellers",
+  "tickets",
+  "listings",
+  "onsale_at",
+  "presale_at",
+  "url"
+from public."venue_cal_events";

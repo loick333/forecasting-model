@@ -1,0 +1,25 @@
+-- ticker_sales: generated from column-level grants; do not edit by hand
+select
+  "sale_id",
+  "ticker_event_id",
+  "event_id",
+  "marketplace",
+  "sold_at",
+  "listing_matched",
+  "section",
+  "section_key",
+  "row",
+  "quantity",
+  "price",
+  "price_all_in",
+  "seat_low",
+  "seat_high",
+  "get_in_all_in",
+  "listed_at",
+  "price_changes",
+  "currency",
+  "fx_rate",
+  "fx_rate_date",
+  "fetched_at",
+  "raw_id"
+from public."ticker_sales";
