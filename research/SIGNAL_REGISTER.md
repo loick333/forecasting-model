@@ -10,7 +10,7 @@ The programme's master list of candidate signals (`RESEARCH_PROGRAMME.md`, Stage
 - `prior-run`: found or tested in the run of 2026-11-22. Those results are contaminated for K and can only be confirmed in time (programme, section 3);
 - `data-found`: found in Stage 2 on X, or proposed after the data arrived. Tested on K at |t| ≥ 3.
 
-**Draft, awaiting G0.** The expected signs and base measures below are proposals for Loick to approve or change.
+**Approved at G0 by Loick on 2026-11-29 (D-032).** The signals, expected signs and base measures below are locked. Changing one now needs a logged decision and counts as a departure from pre-registration.
 
 **G1 availability** is from snapshot 2026-11-29, revised after the referee report (D-027; `research/002-data-pull/outputs/2026-11-29/qc_facts.json`):
 - "Priced performers" means the 256 performers with a price in the Vivid panel (`src/panel.py`);
@@ -45,15 +45,15 @@ The programme's master list of candidate signals (`RESEARCH_PROGRAMME.md`, Stage
 | S23 | City-month competition | Competition | new (H23) | Other shows in the same city and month compete for the same buyers | - | Count of other tracked shows in the same city and month | theory (brief 9.5.1) | events, venues | **available** |
 | S24 | Calendar month and holidays | Calendar | new (H24) | Seasonal demand and buyers' budgets | ? | Month dummies; holiday-week flag | theory | events | **partial**: dense history covers about 3 months, so month effects are confounded with the market of autumn 2026 |
 
-## Proposed additions (2026-11-29, for G0; classified data-found, D-027)
+## Additions approved at G0 (2026-11-29; held to the data-found standard, D-027 and D-032)
 
 Proposed from the table structures seen in Stage 1. No price relationship had been looked at, but they were written after the data arrived, so they are held to the data-found standard (tested on K only, |t| ≥ 3).
 
 | ID | Signal | Family | Hypothesis | Mechanism | Exp. sign | Proposed base measure | Source | Data | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| S25 | Spotify listeners in the show's city | Audience (local) | new (H25) | Demand is local: fans near the venue matter more than global listeners | + | Share of the artist's listeners in the show's metro, and its 4-week change | data-found (structure) | signals (`spotify_city_listeners`, 556 cities, 16 dates from 2026-10-12 to 2026-11-24; possibly paused, Q-007) | proposed; **partial**: 200 of 256 |
-| S26 | Time to sell | Market (liquidity) | new (H26) | Listings that sell fast signal demand above the ask; slow sales signal the opposite | - (slower sales, lower prices) | Median hours from listing to sale over the last 7 days | data-found (structure) | ticker_sales (`listed_at` on 52%) | proposed; **partial** |
-| S27 | Price-cut intensity | Market (seller pressure) | new (H27) | Sellers cutting their asks reveals pressure before the median moves | - | Share of listings with a price cut in the last 7 days; average cut size | data-found (structure) | aq_listing_changes (from 2026-11-26; 162,914 price changes); ticker_sales `price_changes` | proposed; **partial** |
+| S25 | Spotify listeners in the show's city | Audience (local) | new (H25) | Demand is local: fans near the venue matter more than global listeners | + | Share of the artist's listeners in the show's metro, and its 4-week change | data-found (structure) | signals (`spotify_city_listeners`, 556 cities, 16 dates from 2026-10-12 to 2026-11-24; possibly paused, Q-007) | approved (data-found standard); **partial**: 200 of 256 |
+| S26 | Time to sell | Market (liquidity) | new (H26) | Listings that sell fast signal demand above the ask; slow sales signal the opposite | - (slower sales, lower prices) | Median hours from listing to sale over the last 7 days | data-found (structure) | ticker_sales (`listed_at` on 52%) | approved (data-found standard); **partial** |
+| S27 | Price-cut intensity | Market (seller pressure) | new (H27) | Sellers cutting their asks reveals pressure before the median moves | - | Share of listings with a price cut in the last 7 days; average cut size | data-found (structure) | aq_listing_changes (from 2026-11-26; 162,914 price changes); ticker_sales `price_changes` | approved (data-found standard); **partial** |
 
 H18 to H27 are new hypotheses proposed with this register. H1 to H17 are as in `docs/context/prior-run-2026-11-22/01_hypotheses.md`.
 

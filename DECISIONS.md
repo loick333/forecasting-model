@@ -162,3 +162,21 @@ Decision: Loick accepts D-027 items 1 to 3. The daily Vivid price splices the en
 Why: it keeps all 2,028 priced shows without mixing two measurements in one change.
 Reversible: yes. Revisit if the owner or Ticker explains how each product computes its median (Q-007).
 Loick review: n/a (Loick's decision)
+
+### D-031 | 2026-11-29 | G0 part a: materiality threshold (Loick)
+Decision: a signal is material if a one-standard-deviation move shifts the expected log price change by **at least 0.25 percentage points**, or the probability of clearing break-even by at least 1 point. The same bar applies at 1 day, 1 week and 2 weeks. This replaces the proposed 0.5 points and 2 points (`RESEARCH_PROGRAMME.md`, section 5).
+Why: Loick chose a looser bar, to favour understanding what moves prices. The probability bar was halved with it to stay consistent. Loick can restore 2 points if he prefers.
+Reversible: yes, until Stage 3 results are seen. After that, only with a logged reason.
+Loick review: n/a (Loick's decision)
+
+### D-032 | 2026-11-29 | Gate G0 passed (Loick)
+Decision: G0 is passed.
+- **(b)** The 24 registered signals (S01 to S24), with their expected signs and base measures, are approved as listed and locked.
+- **(c)** S25 (Spotify listeners in the show's city), S26 (time to sell) and S27 (seller price cuts) are added under the data-found standard: tested on K only, at |t| ≥ 3, and replicated.
+- **(a)** The materiality bar is set by D-031.
+- Horizons: 1 day and 1 week, with 2 weeks secondary (D-029).
+
+Why: Loick reviewed each part in turn (4a, 4b, 4c) on 2026-11-29.
+Impact: Stage 2 can start on the exploration set X. From here on, changing a registered signal or its base measure is a logged departure from pre-registration.
+Reversible: only with a logged decision.
+Loick review: n/a (Loick's decision)

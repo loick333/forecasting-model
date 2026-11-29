@@ -42,6 +42,7 @@ Related: D-026
 Question: do you approve the signal register (expected signs, base measures), the materiality threshold (a one-standard-deviation move shifts the expected 1-week log change by at least 0.5 points, or the probability of clearing break-even by at least 2 points), and the new signals S25 to S27?
 Why it matters: Stage 2 can't start until the hypotheses are fixed.
 Default meanwhile: Stage 2 waits.
+Status (2026-11-29): **answered.** G0 passed: the register is approved as listed, the materiality bar is 0.25 points (D-031), and S25 to S27 are added under the data-found standard (D-032).
 Related: D-022
 
 ### Q-007 | 2026-11-29 | Two collection questions for the owner
