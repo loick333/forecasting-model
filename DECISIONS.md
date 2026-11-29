@@ -71,3 +71,19 @@ Seen, for the record (structure only):
 - `aq_listing_daily.price` looks like it's stored in cents (to be verified in Stage 1).
 Reversible: n/a.
 Loick review: recommended
+
+### D-026 | 2026-11-29 | 002-data-pull / Stage 1 handling rules
+Decision:
+1. **Snapshot 2026-11-29** of 25 tables, taken in one read-only repeatable-read transaction. The owner's trading tables (Indy, Automatiq sync), operations tables and Trends task tables were not pulled: the question is about market prices, and the owner's book belongs to the backlog (risk).
+2. **Free-text note columns** have email addresses and North American phone numbers removed on the server before transfer (2 AQ notes had an email address; 0 had a phone number).
+3. **Cutoff C = 2026-11-29.** HO-001 holds every forecast origin after it.
+4. **Past or future** is decided from `event_date` in venue local time, never from `status` (6,777 past events still say "onsale").
+5. **AQ prices are divided by 100** (stored in cents; median ratio 100 to Ticker's AQ get-in on 4,933 event-days).
+6. **Packages:** event names containing package, hotel, VIP, parking or upgrade are flagged, and the plain event is kept, from Stage 2 on (514 duplicate groups).
+7. **Venue tier "unknown"** stays its own category (51% of priced events). Never imputed.
+8. **Results are reported by collection mode**, backfill vs live. The zero-change share is 35% backfilled and 31% live, which contradicts prior-run D-006 (33% vs 6%). That contradiction stays open until more live data exists.
+
+Why: each rule follows the constitution or the brief, or keeps personal data out.
+Evidence: `research/002-data-pull/outputs/2026-11-29/qc_facts.json`; `papers/WP-1-data/paper.md` section 4.7.
+Reversible: 1, 3 and 4 to 8, yes. 2 is applied to every pull.
+Loick review: recommended (item 8: required, since it contradicts the prior run)

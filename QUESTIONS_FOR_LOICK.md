@@ -17,6 +17,30 @@ Why it matters: Q-03 unblocks risk, and Q-05 would need paid queries.
 Default meanwhile: treat them as unanswered.
 Related: D-019
 
+### Q-003 | 2026-11-29 | The 212-concert connector history
+Question: can the owner send the history the November 22 run pulled for 212 finished concerts (Oct 2025 to Nov 2026, in his lab's `data/ticker_history/`)? It isn't in the database.
+Why it matters: it extends the dense price history from about 3 months to about a year, which is what made both horizons "estimable" in the prior run (WP-1, section 4.2).
+Default meanwhile: work with the database only, and report both horizons as "thin".
+Related: D-026
+
+### Q-004 | 2026-11-29 | Venue capacity
+Question: can the platform fill capacity for the 447 venues with priced events that have none (e.g. from Ticker's venue capacity field)?
+Why it matters: 51% of priced events are in the "unknown" tier, so the owner's top hunch (H6, small venues) can only be tested on half the sample.
+Default meanwhile: "unknown" stays its own tier.
+Related: D-026
+
+### Q-005 | 2026-11-29 | Keep the new collectors running
+Question: will the section-level asks (`section_snapshots`) and AQ listing collection (`aq_listing_*`), both started on 2026-11-26, keep running?
+Why it matters: seat-quality pricing (S15, Model A0), GA (S14), the AQ discount (S21) and price cuts (S27) are only as good as the weeks these tables cover.
+Default meanwhile: assume yes.
+Related: D-026
+
+### Q-006 | 2026-11-29 | Gate G0
+Question: do you approve the signal register (expected signs, base measures), the materiality threshold (a one-standard-deviation move shifts the expected 1-week log change by at least 0.5 points, or the probability of clearing break-even by at least 2 points), and the new signals S25 to S27?
+Why it matters: Stage 2 can't start until the hypotheses are fixed.
+Default meanwhile: Stage 2 waits.
+Related: D-022
+
 ## Constitution proposals
 
 None yet.
