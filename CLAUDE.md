@@ -10,3 +10,10 @@ This repository is governed by its research constitution. Follow it in every ses
 3. The last ten entries of `DECISIONS.md`.
 4. `QUESTIONS_FOR_LOICK.md`: answered questions change defaults.
 5. `research/SIGNAL_REGISTER.md`, and the `PLAN.md` of the research item you are working on, if there is one.
+
+## Skills (in `.claude/skills/`; use them instead of re-deriving workflows)
+- `research-stage`: run a programme stage end to end (plan first, shared `src/` code, facts JSON, trials, referee, PR).
+- `snapshot-refresh`: take in new data (a database pull or files from the owner) and refresh everything downstream.
+- `referee-review`: independent referee rounds and how to answer them.
+- `pi-memo`: papers, memos, decisions one at a time, and French messages for the owner.
+- `karpathy-guidelines`: coding discipline (constitution section 7).

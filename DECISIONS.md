@@ -180,3 +180,23 @@ Why: Loick reviewed each part in turn (4a, 4b, 4c) on 2026-11-29.
 Impact: Stage 2 can start on the exploration set X. From here on, changing a registered signal or its base measure is a logged departure from pre-registration.
 Reversible: only with a logged decision.
 Loick review: n/a (Loick's decision)
+
+### D-033 | 2026-11-30 | 003-signal-identification / Stage 2 choices
+Decision:
+1. **Sample:** Stage 2 ran on X only. 1,138 priced events and 132 artists; the 7 priced add-on events in X were excluded (D-028).
+2. **Shared code:** targets and signals now live in shared code, covered by 5 leakage tests (`src/targets.py`, `src/signals.py`, `tests/`).
+3. **Lifecycle adjustment:** each price change has the X mean subtracted for its horizon × days-to-show bucket × venue tier. For the venue-tier comparison itself, the adjustment uses days to show only.
+4. **Correlations** between signals are reported only for pairs with at least 30 shared rows. The first run showed S21 at ±1.0 with S06 and S18 on 7 shared rows: an artefact, because AQ prices exist only from Nov 17.
+5. **Driver-track caveat for listings (dS06):** the listings change in the same window is strongly negative against the median change (IC −0.13 to −0.23). It may be partly mechanical: new or removed listings shift the median (a composition effect). Stage 3 must report it separately from forecast results, and test it on the cheapest ask as well.
+6. **Not run in Stage 2:**
+   - S11 (status changes) and S21 (AQ discount): fewer than 3 usable weeks.
+   - S25: needs a city mapping.
+   - S27: 4 days of data.
+
+   All four are reported as "not yet estimable".
+7. **Count:** 78 exploration statistics are logged in `research/TRIALS.md`. 14 of the 54 with a t-ratio reach |t| ≥ 2, against about 3 expected by chance.
+8. **G2:** no new data-found candidate is added. Every signal going to Stage 3 is already registered, with its mechanism, expected sign and base measure (D-032).
+
+Evidence: `research/003-signal-identification/outputs/2026-11-29/explore_facts.json`.
+Reversible: yes.
+Loick review: recommended (item 5)
