@@ -48,7 +48,7 @@ def ic_stats(df: pd.DataFrame, sig: str, y: str, h: int) -> dict:
     d = df[[sig, y, "day", "event_id", "performer_id"]].dropna()
     if d.empty:
         return {"rows": 0}
-    ev_ic, ar_ic, spread, slope = {}, {}, {}, {}
+    ev_ic, ar_ic, wa_ic, spread, slope, slope_w = {}, {}, {}, {}, {}, {}
     for day, g in d.groupby("day"):
         if len(g) < MIN_XS or g[sig].nunique() < 2:
             continue
@@ -57,6 +57,16 @@ def ic_stats(df: pd.DataFrame, sig: str, y: str, h: int) -> dict:
         spread[day] = g.loc[q == 4, y].mean() - g.loc[q == 0, y].mean()
         z = (g[sig] - g[sig].mean()) / g[sig].std(ddof=0)
         slope[day] = float((z * (g[y] - g[y].mean())).mean())  # OLS slope of y on z: change per 1 SD
+        zc = z.clip(z.quantile(0.01), z.quantile(0.99))                # winsorized at 1st/99th percentiles (D-036)
+        yc = g[y].clip(g[y].quantile(0.01), g[y].quantile(0.99))
+        zc = (zc - zc.mean()) / zc.std(ddof=0) if zc.std(ddof=0) > 0 else zc * 0
+        slope_w[day] = float((zc * (yc - yc.mean())).mean())
+        multi = g[g.groupby("performer_id")["event_id"].transform("size") >= 2]
+        if len(multi) >= MIN_XS:  # within-artist: demean signal and change inside each artist
+            sw = multi[sig] - multi.groupby("performer_id")[sig].transform("mean")
+            yw = multi[y] - multi.groupby("performer_id")[y].transform("mean")
+            if sw.nunique() > 1:
+                wa_ic[day] = spearmanr(sw, yw).statistic
         a = g.groupby("performer_id")[[sig, y]].mean()
         if len(a) >= MIN_ARTISTS and a[sig].nunique() > 1:
             ar_ic[day] = spearmanr(a[sig], a[y]).statistic
@@ -68,6 +78,9 @@ def ic_stats(df: pd.DataFrame, sig: str, y: str, h: int) -> dict:
         return s.groupby(s.index.to_period("W")).mean() if h == 1 else s
 
     s, sp, sl, sa = weekly(ev_ic), weekly(spread), weekly(slope), weekly(ar_ic) if ar_ic else pd.Series(dtype=float)
+    slw = weekly(slope_w)
+    sw_ = weekly(wa_ic) if wa_ic else pd.Series(dtype=float)
+    n_art = d.groupby("day")["performer_id"].nunique()
     n = len(s)
     tr = lambda x: round(float(x.mean() / x.std(ddof=1) * np.sqrt(len(x))), 2) if len(x) > 2 and x.std(ddof=1) > 0 else None
     return {"rows": len(d), "events": int(d["event_id"].nunique()), "artists": int(d["performer_id"].nunique()),
@@ -76,7 +89,11 @@ def ic_stats(df: pd.DataFrame, sig: str, y: str, h: int) -> dict:
             "share_positive": round(float((s > 0).mean()), 2), "q5_minus_q1": round(float(sp.mean()), 4),
             "effect_points_per_sd": round(100 * float(sl.mean()), 3),
             "artist_mean_ic": round(float(sa.mean()), 4) if len(sa) else None,
-            "artist_t_ratio": tr(sa) if len(sa) else None, "artist_weeks": int(len(sa))}
+            "artist_t_ratio": tr(sa) if len(sa) else None, "artist_weeks": int(len(sa)),
+            "effect_points_per_sd_winsorized": round(100 * float(slw.mean()), 3),
+            "within_artist_mean_ic": round(float(sw_.mean()), 4) if len(sw_) else None,
+            "within_artist_t_ratio": tr(sw_) if len(sw_) else None,
+            "artists_per_cross_section_median": int(n_art.median())}
 
 
 def main(date: str) -> None:
@@ -101,10 +118,12 @@ def main(date: str) -> None:
     T = T.merge(ev[["event_id", "local_date", "tier", "performer_id"]], on="event_id", how="left")
     T["dts"] = (T["local_date"] - T["day"]).dt.days
     T = T[T["dts"] >= T["h"]]
-    assert set(T["event_id"]) <= X
+    lab = T["performer_id"].map(pd.read_csv("research/002-data-pull/sample_split.csv").set_index("unit_id")["sample"])
+    assert (lab == "X").all(), "a non-X performer reached the targets"
     T["bucket"] = pd.cut(T["dts"], DTS_BUCKETS, labels=DTS_LABELS)
     T["y_adj"] = T["y"] - T.groupby(["h", "bucket", "tier"], observed=True)["y"].transform("mean")
     T["y_adj_dts"] = T["y"] - T.groupby(["h", "bucket"], observed=True)["y"].transform("mean")
+    T["y_floor_adj"] = T["y_floor"] - T.groupby(["h", "bucket", "tier"], observed=True)["y_floor"].transform("mean")
     F["targets"] = {f"h{h}": {"pairs": int(len(g)), "events": int(g["event_id"].nunique()),
                               "by_origin": g["origin"].value_counts().to_dict()} for h, g in T.groupby("h")}
 
@@ -115,6 +134,7 @@ def main(date: str) -> None:
     F["lifecycle_reference_day"] = ref["dts"].value_counts().to_dict()
     L = S[S["event_id"].isin(ref.index) & S["dts"].between(0, 90)].copy()
     L["rel"] = np.log(L["median"] / L["event_id"].map(ref["median"]))
+    L["is_ref_day"] = L["dts"] == L["event_id"].map(ref["dts"])
     life = L.groupby("dts")["rel"].agg(median="median", count="count", share_at_reference=lambda s: (s == 0).mean()).reset_index()
     life_tier = L.groupby(["tier", "dts"])["rel"].median().unstack(0)
     life.round(4).to_csv(out / "lifecycle.csv", index=False)
@@ -124,8 +144,10 @@ def main(date: str) -> None:
                       "at_day": {int(d): {"median": round(float(li.loc[d, "median"]), 4), "events": int(li.loc[d, "count"]),
                                           "share_at_reference": round(float(li.loc[d, "share_at_reference"]), 3)}
                                  for d in (90, 60, 45, 43, 30, 19, 14, 7, 3, 1, 0) if d in li.index},
-                      "share_at_reference_days_19_to_43": [round(float(li.loc[19:43, "share_at_reference"].min()), 3),
-                                                           round(float(li.loc[19:43, "share_at_reference"].max()), 3)],
+                      "share_at_reference_days_19_to_43_excluding_reference_day": (lambda w: [round(float(w.min()), 3), round(float(w.max()), 3)])(
+                          L[~L["is_ref_day"] & L["dts"].between(19, 43)].groupby("dts")["rel"].apply(lambda s: (s == 0).mean())),
+                      "median_60_to_90": {"min": round(float(li.loc[60:90, "median"].min()), 4), "max": round(float(li.loc[60:90, "median"].max()), 4),
+                                          "argmax_days": int(li.loc[60:90, "median"].idxmax())},
                       "by_tier_day0": {t: (round(float(life_tier.loc[0, t]), 4) if 0 in life_tier.index and pd.notna(life_tier.loc[0, t]) else None)
                                        for t in life_tier.columns},
                       "tier_day0_events": L[L["dts"] == 0].groupby("tier")["event_id"].nunique().to_dict()}
@@ -180,7 +202,7 @@ def main(date: str) -> None:
             r = ic_stats(Mh, sig, "y_adj", h)
             res[f"driver/{sig}/h{h}"] = r
             ledger.append({"track": "driver", "signal": sig, "h": h, "expected": EXPECTED[sig], **r})
-        r = ic_stats(Mh.assign(yf=Mh["y_floor"]), "dS06", "yf", h)  # same-window listings vs the CHEAPEST ask
+        r = ic_stats(Mh, "dS06", "y_floor_adj", h)  # same-window listings vs the lifecycle-adjusted CHEAPEST ask
         res[f"driver/dS06_vs_cheapest/h{h}"] = r
         ledger.append({"track": "driver", "signal": "dS06_vs_cheapest", "h": h, "expected": "-", **r})
         tiers = Mh.groupby("tier")["y_adj_dts"].agg(["mean", "count"]).round(4)
@@ -245,11 +267,18 @@ def main(date: str) -> None:
     s3["ga"] = s3["section"].fillna("").str.upper().str.contains(r"\bGA\b|GENERAL", regex=True) | s3["row"].fillna("").str.upper().eq("GA")
     sales_dts = (s3["event_id"].map(ev.set_index("event_id")["local_date"]) - s3["day"]).dt.days
     within = s3.dropna(subset=["rel_section", "row_bucket"])
+    rng = np.random.default_rng(20261201)
+    def cluster_ci(df):
+        evs = df["event_id"].unique()
+        by = {e: g["rel_section"].values for e, g in df.groupby("event_id")}
+        draws = [np.concatenate([by[e] for e in rng.choice(evs, len(evs))]).mean() for _ in range(2000)]
+        return [round(float(np.quantile(draws, 0.025)), 3), round(float(np.quantile(draws, 0.975)), 3)]
+    seat_ci = {str(b): cluster_ci(g) for b, g in within.groupby("row_bucket", observed=True)}
     F["seat_quality_sales"] = {
         "sales": len(s3), "events": int(s3["event_id"].nunique()), "by_marketplace": s3["marketplace"].value_counts().to_dict(),
         "days_to_show": {"p10": float(sales_dts.quantile(0.1)), "p50": float(sales_dts.median()), "p90": float(sales_dts.quantile(0.9))},
         "share_numeric_row": round(float(rown.notna().mean()), 3),
-        "within_section": {"sales": len(within), "by_row_bucket": within.groupby("row_bucket", observed=True)["rel_section"]
+        "within_section": {"sales": len(within), "ci95_event_bootstrap": seat_ci, "events": int(within["event_id"].nunique()), "by_row_bucket": within.groupby("row_bucket", observed=True)["rel_section"]
                            .agg(median="median", mean="mean", count="count").round(3).reset_index().astype({"row_bucket": str}).to_dict("records")},
         "within_event_day_across_sections": s3.dropna(subset=["row_bucket"]).groupby("row_bucket", observed=True)["rel_day"]
         .agg(median="median", count="count").round(3).reset_index().astype({"row_bucket": str}).to_dict("records"),

@@ -96,10 +96,15 @@
         "share_at_reference": 0.023
       }
     },
-    "share_at_reference_days_19_to_43": [
+    "share_at_reference_days_19_to_43_excluding_reference_day": [
       0.122,
-      1.0
+      0.348
     ],
+    "median_60_to_90": {
+      "min": 0.0394,
+      "max": 0.0632,
+      "argmax_days": 76
+    },
     "by_tier_day0": {
       "large": 0.0528,
       "medium": -0.1218,
@@ -278,6 +283,10 @@
       "artist_mean_ic": 0.0569,
       "artist_t_ratio": 3.18,
       "artist_weeks": 10,
+      "effect_points_per_sd_winsorized": 0.006,
+      "within_artist_mean_ic": -0.0041,
+      "within_artist_t_ratio": -0.38,
+      "artists_per_cross_section_median": 8,
       "raw_mean_ic": 0.0424
     },
     "forecast/S03/h1": {
@@ -294,6 +303,10 @@
       "artist_mean_ic": 0.0167,
       "artist_t_ratio": 0.6,
       "artist_weeks": 10,
+      "effect_points_per_sd_winsorized": -0.186,
+      "within_artist_mean_ic": -0.0185,
+      "within_artist_t_ratio": -3.76,
+      "artists_per_cross_section_median": 8,
       "raw_mean_ic": -0.0051
     },
     "forecast/S04_4w/h1": {
@@ -310,6 +323,10 @@
       "artist_mean_ic": -0.0015,
       "artist_t_ratio": -0.07,
       "artist_weeks": 11,
+      "effect_points_per_sd_winsorized": 0.108,
+      "within_artist_mean_ic": 0.0072,
+      "within_artist_t_ratio": 1.57,
+      "artists_per_cross_section_median": 10,
       "raw_mean_ic": 0.0454
     },
     "forecast/S04_1w/h1": {
@@ -326,6 +343,10 @@
       "artist_mean_ic": 0.0175,
       "artist_t_ratio": 0.91,
       "artist_weeks": 11,
+      "effect_points_per_sd_winsorized": 0.178,
+      "within_artist_mean_ic": 0.006,
+      "within_artist_t_ratio": 0.43,
+      "artists_per_cross_section_median": 10,
       "raw_mean_ic": 0.051
     },
     "forecast/S05/h1": {
@@ -342,6 +363,10 @@
       "artist_mean_ic": -0.0117,
       "artist_t_ratio": -0.65,
       "artist_weeks": 10,
+      "effect_points_per_sd_winsorized": 0.027,
+      "within_artist_mean_ic": 0.009,
+      "within_artist_t_ratio": 1.33,
+      "artists_per_cross_section_median": 48,
       "raw_mean_ic": 0.0118
     },
     "forecast/S06/h1": {
@@ -358,6 +383,10 @@
       "artist_mean_ic": -0.0609,
       "artist_t_ratio": -2.59,
       "artist_weeks": 15,
+      "effect_points_per_sd_winsorized": -0.452,
+      "within_artist_mean_ic": -0.023,
+      "within_artist_t_ratio": -1.88,
+      "artists_per_cross_section_median": 11,
       "raw_mean_ic": -0.0363
     },
     "forecast/S07/h1": {
@@ -374,6 +403,10 @@
       "artist_mean_ic": 0.0243,
       "artist_t_ratio": 1.09,
       "artist_weeks": 11,
+      "effect_points_per_sd_winsorized": 0.068,
+      "within_artist_mean_ic": -0.0116,
+      "within_artist_t_ratio": -1.34,
+      "artists_per_cross_section_median": 10,
       "raw_mean_ic": -0.0271
     },
     "forecast/S10/h1": {
@@ -390,6 +423,10 @@
       "artist_mean_ic": 0.0209,
       "artist_t_ratio": 1.27,
       "artist_weeks": 15,
+      "effect_points_per_sd_winsorized": 0.019,
+      "within_artist_mean_ic": -0.001,
+      "within_artist_t_ratio": -0.08,
+      "artists_per_cross_section_median": 12,
       "raw_mean_ic": -0.008
     },
     "forecast/S11/h1": {
@@ -406,6 +443,10 @@
       "artist_mean_ic": -0.0419,
       "artist_t_ratio": null,
       "artist_weeks": 2,
+      "effect_points_per_sd_winsorized": -0.52,
+      "within_artist_mean_ic": -0.0536,
+      "within_artist_t_ratio": null,
+      "artists_per_cross_section_median": 100,
       "raw_mean_ic": -0.0502
     },
     "forecast/S13_us/h1": {
@@ -422,6 +463,10 @@
       "artist_mean_ic": -0.0208,
       "artist_t_ratio": -1.25,
       "artist_weeks": 15,
+      "effect_points_per_sd_winsorized": 0.029,
+      "within_artist_mean_ic": 0.0121,
+      "within_artist_t_ratio": 0.68,
+      "artists_per_cross_section_median": 12,
       "raw_mean_ic": -0.0046
     },
     "forecast/S18/h1": {
@@ -438,6 +483,10 @@
       "artist_mean_ic": 0.0101,
       "artist_t_ratio": 0.4,
       "artist_weeks": 15,
+      "effect_points_per_sd_winsorized": -0.024,
+      "within_artist_mean_ic": -0.0792,
+      "within_artist_t_ratio": -4.15,
+      "artists_per_cross_section_median": 11,
       "raw_mean_ic": -0.0135
     },
     "forecast/S18_skip/h1": {
@@ -454,6 +503,10 @@
       "artist_mean_ic": 0.0081,
       "artist_t_ratio": 0.42,
       "artist_weeks": 14,
+      "effect_points_per_sd_winsorized": -0.156,
+      "within_artist_mean_ic": -0.0277,
+      "within_artist_t_ratio": -1.85,
+      "artists_per_cross_section_median": 12,
       "raw_mean_ic": 0.0013
     },
     "forecast/S19/h1": {
@@ -470,6 +523,10 @@
       "artist_mean_ic": -0.0398,
       "artist_t_ratio": -3.47,
       "artist_weeks": 15,
+      "effect_points_per_sd_winsorized": -0.464,
+      "within_artist_mean_ic": -0.047,
+      "within_artist_t_ratio": -4.48,
+      "artists_per_cross_section_median": 12,
       "raw_mean_ic": -0.0245
     },
     "forecast/S19_skip/h1": {
@@ -486,6 +543,10 @@
       "artist_mean_ic": -0.0286,
       "artist_t_ratio": -1.2,
       "artist_weeks": 15,
+      "effect_points_per_sd_winsorized": -0.256,
+      "within_artist_mean_ic": -0.0461,
+      "within_artist_t_ratio": -2.94,
+      "artists_per_cross_section_median": 12,
       "raw_mean_ic": 0.0015
     },
     "forecast/S20/h1": {
@@ -502,6 +563,10 @@
       "artist_mean_ic": 0.0183,
       "artist_t_ratio": 0.65,
       "artist_weeks": 8,
+      "effect_points_per_sd_winsorized": 0.019,
+      "within_artist_mean_ic": 0.0209,
+      "within_artist_t_ratio": 1.16,
+      "artists_per_cross_section_median": 12,
       "raw_mean_ic": 0.0112
     },
     "forecast/S21/h1": {
@@ -518,6 +583,10 @@
       "artist_mean_ic": 0.0205,
       "artist_t_ratio": null,
       "artist_weeks": 2,
+      "effect_points_per_sd_winsorized": 0.119,
+      "within_artist_mean_ic": 0.0236,
+      "within_artist_t_ratio": null,
+      "artists_per_cross_section_median": 80,
       "raw_mean_ic": -0.0149
     },
     "forecast/S23/h1": {
@@ -534,6 +603,10 @@
       "artist_mean_ic": 0.0077,
       "artist_t_ratio": 0.37,
       "artist_weeks": 15,
+      "effect_points_per_sd_winsorized": 0.071,
+      "within_artist_mean_ic": -0.0139,
+      "within_artist_t_ratio": -1.78,
+      "artists_per_cross_section_median": 12,
       "raw_mean_ic": 0.0255
     },
     "forecast/S26/h1": {
@@ -550,6 +623,10 @@
       "artist_mean_ic": -0.0195,
       "artist_t_ratio": -1.7,
       "artist_weeks": 8,
+      "effect_points_per_sd_winsorized": -0.008,
+      "within_artist_mean_ic": -0.0517,
+      "within_artist_t_ratio": -1.68,
+      "artists_per_cross_section_median": 51,
       "raw_mean_ic": -0.0067
     },
     "driver/dS02/h1": {
@@ -565,7 +642,11 @@
       "effect_points_per_sd": 0.04,
       "artist_mean_ic": 0.0361,
       "artist_t_ratio": 1.92,
-      "artist_weeks": 10
+      "artist_weeks": 10,
+      "effect_points_per_sd_winsorized": 0.012,
+      "within_artist_mean_ic": 0.0072,
+      "within_artist_t_ratio": 0.9,
+      "artists_per_cross_section_median": 8
     },
     "driver/dS03/h1": {
       "rows": 42585,
@@ -580,7 +661,11 @@
       "effect_points_per_sd": 0.061,
       "artist_mean_ic": -0.0095,
       "artist_t_ratio": -0.7,
-      "artist_weeks": 10
+      "artist_weeks": 10,
+      "effect_points_per_sd_winsorized": 0.042,
+      "within_artist_mean_ic": 0.0113,
+      "within_artist_t_ratio": 1.16,
+      "artists_per_cross_section_median": 8
     },
     "driver/dS04/h1": {
       "rows": 40651,
@@ -595,7 +680,11 @@
       "effect_points_per_sd": 0.013,
       "artist_mean_ic": -0.0118,
       "artist_t_ratio": -0.73,
-      "artist_weeks": 11
+      "artist_weeks": 11,
+      "effect_points_per_sd_winsorized": 0.026,
+      "within_artist_mean_ic": -0.0102,
+      "within_artist_t_ratio": -1.3,
+      "artists_per_cross_section_median": 10
     },
     "driver/dS06/h1": {
       "rows": 50435,
@@ -610,22 +699,30 @@
       "effect_points_per_sd": -1.388,
       "artist_mean_ic": -0.1389,
       "artist_t_ratio": -7.25,
-      "artist_weeks": 15
+      "artist_weeks": 15,
+      "effect_points_per_sd_winsorized": -1.28,
+      "within_artist_mean_ic": -0.1113,
+      "within_artist_t_ratio": -7.05,
+      "artists_per_cross_section_median": 12
     },
     "driver/dS06_vs_cheapest/h1": {
       "rows": 49575,
       "events": 1091,
       "artists": 127,
       "weeks": 19,
-      "mean_ic": -0.168,
-      "t_ratio": -9.82,
+      "mean_ic": -0.1264,
+      "t_ratio": -11.3,
       "t_newey_west": null,
       "share_positive": 0.0,
-      "q5_minus_q1": -0.0383,
-      "effect_points_per_sd": -2.243,
-      "artist_mean_ic": -0.1811,
-      "artist_t_ratio": -9.91,
-      "artist_weeks": 15
+      "q5_minus_q1": -0.0384,
+      "effect_points_per_sd": -2.249,
+      "artist_mean_ic": -0.1669,
+      "artist_t_ratio": -9.69,
+      "artist_weeks": 15,
+      "effect_points_per_sd_winsorized": -1.546,
+      "within_artist_mean_ic": -0.1633,
+      "within_artist_t_ratio": -9.17,
+      "artists_per_cross_section_median": 12
     },
     "forecast/S09_tier/h1": [
       {
@@ -664,6 +761,10 @@
       "artist_mean_ic": 0.0882,
       "artist_t_ratio": 1.88,
       "artist_weeks": 10,
+      "effect_points_per_sd_winsorized": 0.499,
+      "within_artist_mean_ic": 0.0402,
+      "within_artist_t_ratio": 1.14,
+      "artists_per_cross_section_median": 8,
       "raw_mean_ic": 0.0768
     },
     "forecast/S03/h7": {
@@ -680,6 +781,10 @@
       "artist_mean_ic": 0.0646,
       "artist_t_ratio": 1.07,
       "artist_weeks": 10,
+      "effect_points_per_sd_winsorized": -0.707,
+      "within_artist_mean_ic": -0.0173,
+      "within_artist_t_ratio": -1.1,
+      "artists_per_cross_section_median": 8,
       "raw_mean_ic": -0.0196
     },
     "forecast/S04_4w/h7": {
@@ -696,6 +801,10 @@
       "artist_mean_ic": -0.0194,
       "artist_t_ratio": -0.36,
       "artist_weeks": 10,
+      "effect_points_per_sd_winsorized": 0.147,
+      "within_artist_mean_ic": 0.0115,
+      "within_artist_t_ratio": 0.93,
+      "artists_per_cross_section_median": 10,
       "raw_mean_ic": 0.0604
     },
     "forecast/S04_1w/h7": {
@@ -712,6 +821,10 @@
       "artist_mean_ic": -0.037,
       "artist_t_ratio": -0.69,
       "artist_weeks": 10,
+      "effect_points_per_sd_winsorized": 0.055,
+      "within_artist_mean_ic": -0.0081,
+      "within_artist_t_ratio": -0.44,
+      "artists_per_cross_section_median": 10,
       "raw_mean_ic": 0.0411
     },
     "forecast/S05/h7": {
@@ -728,6 +841,10 @@
       "artist_mean_ic": -0.0117,
       "artist_t_ratio": -0.3,
       "artist_weeks": 9,
+      "effect_points_per_sd_winsorized": 0.236,
+      "within_artist_mean_ic": -0.0134,
+      "within_artist_t_ratio": -0.55,
+      "artists_per_cross_section_median": 46,
       "raw_mean_ic": 0.0323
     },
     "forecast/S06/h7": {
@@ -744,6 +861,10 @@
       "artist_mean_ic": 0.0015,
       "artist_t_ratio": 0.03,
       "artist_weeks": 12,
+      "effect_points_per_sd_winsorized": 0.251,
+      "within_artist_mean_ic": -0.0089,
+      "within_artist_t_ratio": -0.33,
+      "artists_per_cross_section_median": 8,
       "raw_mean_ic": -0.0102
     },
     "forecast/S07/h7": {
@@ -760,6 +881,10 @@
       "artist_mean_ic": -0.0054,
       "artist_t_ratio": -0.08,
       "artist_weeks": 9,
+      "effect_points_per_sd_winsorized": 0.202,
+      "within_artist_mean_ic": -0.0171,
+      "within_artist_t_ratio": -0.55,
+      "artists_per_cross_section_median": 10,
       "raw_mean_ic": -0.0289
     },
     "forecast/S10/h7": {
@@ -776,6 +901,10 @@
       "artist_mean_ic": 0.0264,
       "artist_t_ratio": 0.52,
       "artist_weeks": 17,
+      "effect_points_per_sd_winsorized": 0.284,
+      "within_artist_mean_ic": 0.0194,
+      "within_artist_t_ratio": 0.64,
+      "artists_per_cross_section_median": 12,
       "raw_mean_ic": 0.0262
     },
     "forecast/S11/h7": {
@@ -792,6 +921,10 @@
       "artist_mean_ic": -0.0497,
       "artist_t_ratio": null,
       "artist_weeks": 1,
+      "effect_points_per_sd_winsorized": 0.255,
+      "within_artist_mean_ic": 0.0122,
+      "within_artist_t_ratio": null,
+      "artists_per_cross_section_median": 84,
       "raw_mean_ic": -0.0016
     },
     "forecast/S13_us/h7": {
@@ -808,6 +941,10 @@
       "artist_mean_ic": 0.0134,
       "artist_t_ratio": 0.28,
       "artist_weeks": 16,
+      "effect_points_per_sd_winsorized": -0.006,
+      "within_artist_mean_ic": -0.0327,
+      "within_artist_t_ratio": -1.22,
+      "artists_per_cross_section_median": 12,
       "raw_mean_ic": -0.0057
     },
     "forecast/S18/h7": {
@@ -824,6 +961,10 @@
       "artist_mean_ic": -0.0001,
       "artist_t_ratio": -0.0,
       "artist_weeks": 12,
+      "effect_points_per_sd_winsorized": -1.212,
+      "within_artist_mean_ic": -0.139,
+      "within_artist_t_ratio": -4.29,
+      "artists_per_cross_section_median": 8,
       "raw_mean_ic": -0.087
     },
     "forecast/S18_skip/h7": {
@@ -840,6 +981,10 @@
       "artist_mean_ic": 0.0467,
       "artist_t_ratio": 1.79,
       "artist_weeks": 13,
+      "effect_points_per_sd_winsorized": 0.035,
+      "within_artist_mean_ic": -0.1137,
+      "within_artist_t_ratio": -3.12,
+      "artists_per_cross_section_median": 11,
       "raw_mean_ic": -0.0586
     },
     "forecast/S19/h7": {
@@ -856,6 +1001,10 @@
       "artist_mean_ic": -0.0888,
       "artist_t_ratio": -2.81,
       "artist_weeks": 17,
+      "effect_points_per_sd_winsorized": -1.409,
+      "within_artist_mean_ic": -0.0844,
+      "within_artist_t_ratio": -3.27,
+      "artists_per_cross_section_median": 12,
       "raw_mean_ic": -0.0668
     },
     "forecast/S19_skip/h7": {
@@ -872,6 +1021,10 @@
       "artist_mean_ic": -0.0807,
       "artist_t_ratio": -2.35,
       "artist_weeks": 14,
+      "effect_points_per_sd_winsorized": -1.042,
+      "within_artist_mean_ic": -0.0635,
+      "within_artist_t_ratio": -2.49,
+      "artists_per_cross_section_median": 12,
       "raw_mean_ic": -0.0569
     },
     "forecast/S20/h7": {
@@ -888,6 +1041,10 @@
       "artist_mean_ic": -0.0251,
       "artist_t_ratio": -0.44,
       "artist_weeks": 7,
+      "effect_points_per_sd_winsorized": -0.058,
+      "within_artist_mean_ic": 0.0486,
+      "within_artist_t_ratio": 1.48,
+      "artists_per_cross_section_median": 12,
       "raw_mean_ic": -0.0049
     },
     "forecast/S21/h7": {
@@ -904,6 +1061,10 @@
       "artist_mean_ic": 0.1175,
       "artist_t_ratio": null,
       "artist_weeks": 1,
+      "effect_points_per_sd_winsorized": 0.865,
+      "within_artist_mean_ic": 0.0996,
+      "within_artist_t_ratio": null,
+      "artists_per_cross_section_median": 72,
       "raw_mean_ic": 0.0653
     },
     "forecast/S23/h7": {
@@ -920,6 +1081,10 @@
       "artist_mean_ic": 0.0021,
       "artist_t_ratio": 0.05,
       "artist_weeks": 17,
+      "effect_points_per_sd_winsorized": -0.162,
+      "within_artist_mean_ic": -0.0168,
+      "within_artist_t_ratio": -0.57,
+      "artists_per_cross_section_median": 12,
       "raw_mean_ic": 0.0414
     },
     "forecast/S26/h7": {
@@ -936,6 +1101,10 @@
       "artist_mean_ic": -0.0231,
       "artist_t_ratio": -0.57,
       "artist_weeks": 7,
+      "effect_points_per_sd_winsorized": 0.22,
+      "within_artist_mean_ic": -0.074,
+      "within_artist_t_ratio": -1.88,
+      "artists_per_cross_section_median": 45,
       "raw_mean_ic": -0.0219
     },
     "driver/dS02/h7": {
@@ -951,7 +1120,11 @@
       "effect_points_per_sd": -0.864,
       "artist_mean_ic": 0.0057,
       "artist_t_ratio": 0.18,
-      "artist_weeks": 10
+      "artist_weeks": 10,
+      "effect_points_per_sd_winsorized": -0.785,
+      "within_artist_mean_ic": -0.0087,
+      "within_artist_t_ratio": -0.59,
+      "artists_per_cross_section_median": 8
     },
     "driver/dS03/h7": {
       "rows": 5262,
@@ -966,7 +1139,11 @@
       "effect_points_per_sd": 0.874,
       "artist_mean_ic": 0.1094,
       "artist_t_ratio": 1.7,
-      "artist_weeks": 10
+      "artist_weeks": 10,
+      "effect_points_per_sd_winsorized": 0.697,
+      "within_artist_mean_ic": -0.0038,
+      "within_artist_t_ratio": -0.32,
+      "artists_per_cross_section_median": 8
     },
     "driver/dS04/h7": {
       "rows": 5151,
@@ -981,7 +1158,11 @@
       "effect_points_per_sd": 0.044,
       "artist_mean_ic": -0.01,
       "artist_t_ratio": -0.31,
-      "artist_weeks": 10
+      "artist_weeks": 10,
+      "effect_points_per_sd_winsorized": 0.104,
+      "within_artist_mean_ic": -0.0017,
+      "within_artist_t_ratio": -0.07,
+      "artists_per_cross_section_median": 10
     },
     "driver/dS06/h7": {
       "rows": 6494,
@@ -996,22 +1177,30 @@
       "effect_points_per_sd": -5.279,
       "artist_mean_ic": -0.2307,
       "artist_t_ratio": -4.29,
-      "artist_weeks": 17
+      "artist_weeks": 17,
+      "effect_points_per_sd_winsorized": -4.019,
+      "within_artist_mean_ic": -0.1728,
+      "within_artist_t_ratio": -5.71,
+      "artists_per_cross_section_median": 12
     },
     "driver/dS06_vs_cheapest/h7": {
       "rows": 6186,
       "events": 991,
       "artists": 115,
       "weeks": 19,
-      "mean_ic": -0.1807,
-      "t_ratio": -7.11,
+      "mean_ic": -0.1686,
+      "t_ratio": -7.55,
       "t_newey_west": null,
       "share_positive": 0.0,
-      "q5_minus_q1": -0.0715,
-      "effect_points_per_sd": -4.393,
-      "artist_mean_ic": -0.2259,
-      "artist_t_ratio": -4.82,
-      "artist_weeks": 17
+      "q5_minus_q1": -0.0729,
+      "effect_points_per_sd": -4.432,
+      "artist_mean_ic": -0.2504,
+      "artist_t_ratio": -5.89,
+      "artist_weeks": 17,
+      "effect_points_per_sd_winsorized": -3.56,
+      "within_artist_mean_ic": -0.1195,
+      "within_artist_t_ratio": -3.92,
+      "artists_per_cross_section_median": 12
     },
     "forecast/S09_tier/h7": [
       {
@@ -1050,6 +1239,10 @@
       "artist_mean_ic": 0.0772,
       "artist_t_ratio": 1.8,
       "artist_weeks": 8,
+      "effect_points_per_sd_winsorized": 0.988,
+      "within_artist_mean_ic": 0.0431,
+      "within_artist_t_ratio": 1.08,
+      "artists_per_cross_section_median": 8,
       "raw_mean_ic": 0.1014
     },
     "forecast/S03/h14": {
@@ -1066,6 +1259,10 @@
       "artist_mean_ic": -0.0592,
       "artist_t_ratio": -1.65,
       "artist_weeks": 8,
+      "effect_points_per_sd_winsorized": -1.696,
+      "within_artist_mean_ic": -0.0214,
+      "within_artist_t_ratio": -1.96,
+      "artists_per_cross_section_median": 8,
       "raw_mean_ic": -0.0582
     },
     "forecast/S04_4w/h14": {
@@ -1082,6 +1279,10 @@
       "artist_mean_ic": -0.0607,
       "artist_t_ratio": -0.82,
       "artist_weeks": 8,
+      "effect_points_per_sd_winsorized": 0.436,
+      "within_artist_mean_ic": 0.0222,
+      "within_artist_t_ratio": 1.07,
+      "artists_per_cross_section_median": 8,
       "raw_mean_ic": 0.0683
     },
     "forecast/S04_1w/h14": {
@@ -1098,6 +1299,10 @@
       "artist_mean_ic": -0.0619,
       "artist_t_ratio": -1.46,
       "artist_weeks": 8,
+      "effect_points_per_sd_winsorized": 0.067,
+      "within_artist_mean_ic": 0.001,
+      "within_artist_t_ratio": 0.06,
+      "artists_per_cross_section_median": 8,
       "raw_mean_ic": 0.0382
     },
     "forecast/S05/h14": {
@@ -1114,6 +1319,10 @@
       "artist_mean_ic": -0.0213,
       "artist_t_ratio": -0.49,
       "artist_weeks": 7,
+      "effect_points_per_sd_winsorized": 0.426,
+      "within_artist_mean_ic": 0.0023,
+      "within_artist_t_ratio": 0.11,
+      "artists_per_cross_section_median": 45,
       "raw_mean_ic": 0.0429
     },
     "forecast/S06/h14": {
@@ -1130,6 +1339,10 @@
       "artist_mean_ic": -0.042,
       "artist_t_ratio": -0.63,
       "artist_weeks": 11,
+      "effect_points_per_sd_winsorized": -0.168,
+      "within_artist_mean_ic": -0.0152,
+      "within_artist_t_ratio": -0.49,
+      "artists_per_cross_section_median": 10,
       "raw_mean_ic": -0.0466
     },
     "forecast/S07/h14": {
@@ -1146,6 +1359,10 @@
       "artist_mean_ic": 0.0123,
       "artist_t_ratio": 0.18,
       "artist_weeks": 8,
+      "effect_points_per_sd_winsorized": 0.447,
+      "within_artist_mean_ic": 0.0198,
+      "within_artist_t_ratio": 0.52,
+      "artists_per_cross_section_median": 9,
       "raw_mean_ic": -0.0417
     },
     "forecast/S10/h14": {
@@ -1162,6 +1379,10 @@
       "artist_mean_ic": 0.0039,
       "artist_t_ratio": 0.07,
       "artist_weeks": 15,
+      "effect_points_per_sd_winsorized": 0.072,
+      "within_artist_mean_ic": 0.0426,
+      "within_artist_t_ratio": 1.22,
+      "artists_per_cross_section_median": 10,
       "raw_mean_ic": 0.0002
     },
     "forecast/S11/h14": {
@@ -1182,6 +1403,10 @@
       "artist_mean_ic": 0.0251,
       "artist_t_ratio": 0.48,
       "artist_weeks": 14,
+      "effect_points_per_sd_winsorized": -0.131,
+      "within_artist_mean_ic": -0.0383,
+      "within_artist_t_ratio": -1.19,
+      "artists_per_cross_section_median": 10,
       "raw_mean_ic": -0.0214
     },
     "forecast/S18/h14": {
@@ -1198,6 +1423,10 @@
       "artist_mean_ic": -0.0216,
       "artist_t_ratio": -0.59,
       "artist_weeks": 11,
+      "effect_points_per_sd_winsorized": -1.33,
+      "within_artist_mean_ic": -0.1081,
+      "within_artist_t_ratio": -2.95,
+      "artists_per_cross_section_median": 10,
       "raw_mean_ic": -0.0516
     },
     "forecast/S18_skip/h14": {
@@ -1214,6 +1443,10 @@
       "artist_mean_ic": -0.031,
       "artist_t_ratio": -0.62,
       "artist_weeks": 12,
+      "effect_points_per_sd_winsorized": -0.32,
+      "within_artist_mean_ic": -0.104,
+      "within_artist_t_ratio": -2.22,
+      "artists_per_cross_section_median": 11,
       "raw_mean_ic": -0.0545
     },
     "forecast/S19/h14": {
@@ -1230,6 +1463,10 @@
       "artist_mean_ic": -0.065,
       "artist_t_ratio": -1.83,
       "artist_weeks": 15,
+      "effect_points_per_sd_winsorized": -2.41,
+      "within_artist_mean_ic": -0.1307,
+      "within_artist_t_ratio": -3.0,
+      "artists_per_cross_section_median": 10,
       "raw_mean_ic": -0.1055
     },
     "forecast/S19_skip/h14": {
@@ -1246,6 +1483,10 @@
       "artist_mean_ic": -0.0959,
       "artist_t_ratio": -2.12,
       "artist_weeks": 12,
+      "effect_points_per_sd_winsorized": -1.708,
+      "within_artist_mean_ic": -0.1145,
+      "within_artist_t_ratio": -2.96,
+      "artists_per_cross_section_median": 12,
       "raw_mean_ic": -0.0864
     },
     "forecast/S20/h14": {
@@ -1262,6 +1503,10 @@
       "artist_mean_ic": -0.0566,
       "artist_t_ratio": -0.64,
       "artist_weeks": 5,
+      "effect_points_per_sd_winsorized": -0.112,
+      "within_artist_mean_ic": -0.0159,
+      "within_artist_t_ratio": -0.32,
+      "artists_per_cross_section_median": 10,
       "raw_mean_ic": -0.0325
     },
     "forecast/S21/h14": {
@@ -1282,6 +1527,10 @@
       "artist_mean_ic": 0.0536,
       "artist_t_ratio": 1.14,
       "artist_weeks": 15,
+      "effect_points_per_sd_winsorized": 0.131,
+      "within_artist_mean_ic": -0.0072,
+      "within_artist_t_ratio": -0.22,
+      "artists_per_cross_section_median": 10,
       "raw_mean_ic": 0.0638
     },
     "forecast/S26/h14": {
@@ -1298,6 +1547,10 @@
       "artist_mean_ic": -0.095,
       "artist_t_ratio": -0.92,
       "artist_weeks": 5,
+      "effect_points_per_sd_winsorized": -0.53,
+      "within_artist_mean_ic": -0.0491,
+      "within_artist_t_ratio": -1.36,
+      "artists_per_cross_section_median": 35,
       "raw_mean_ic": -0.0488
     },
     "driver/dS02/h14": {
@@ -1313,7 +1566,11 @@
       "effect_points_per_sd": -0.739,
       "artist_mean_ic": 0.0226,
       "artist_t_ratio": 0.54,
-      "artist_weeks": 8
+      "artist_weeks": 8,
+      "effect_points_per_sd_winsorized": -0.638,
+      "within_artist_mean_ic": -0.001,
+      "within_artist_t_ratio": -0.05,
+      "artists_per_cross_section_median": 8
     },
     "driver/dS03/h14": {
       "rows": 3825,
@@ -1328,7 +1585,11 @@
       "effect_points_per_sd": 1.133,
       "artist_mean_ic": 0.0624,
       "artist_t_ratio": 1.21,
-      "artist_weeks": 8
+      "artist_weeks": 8,
+      "effect_points_per_sd_winsorized": 1.171,
+      "within_artist_mean_ic": 0.0016,
+      "within_artist_t_ratio": 0.09,
+      "artists_per_cross_section_median": 8
     },
     "driver/dS04/h14": {
       "rows": 3950,
@@ -1343,7 +1604,11 @@
       "effect_points_per_sd": 0.117,
       "artist_mean_ic": -0.0035,
       "artist_t_ratio": -0.11,
-      "artist_weeks": 8
+      "artist_weeks": 8,
+      "effect_points_per_sd_winsorized": 0.151,
+      "within_artist_mean_ic": -0.0239,
+      "within_artist_t_ratio": -1.6,
+      "artists_per_cross_section_median": 8
     },
     "driver/dS06/h14": {
       "rows": 5002,
@@ -1358,22 +1623,30 @@
       "effect_points_per_sd": -5.329,
       "artist_mean_ic": -0.2295,
       "artist_t_ratio": -3.25,
-      "artist_weeks": 15
+      "artist_weeks": 15,
+      "effect_points_per_sd_winsorized": -4.169,
+      "within_artist_mean_ic": -0.1995,
+      "within_artist_t_ratio": -6.78,
+      "artists_per_cross_section_median": 10
     },
     "driver/dS06_vs_cheapest/h14": {
       "rows": 4694,
       "events": 780,
       "artists": 91,
       "weeks": 17,
-      "mean_ic": -0.1842,
-      "t_ratio": -9.73,
-      "t_newey_west": -9.64,
-      "share_positive": 0.0,
-      "q5_minus_q1": -0.0847,
-      "effect_points_per_sd": -4.629,
-      "artist_mean_ic": -0.2772,
-      "artist_t_ratio": -5.34,
-      "artist_weeks": 15
+      "mean_ic": -0.1918,
+      "t_ratio": -7.87,
+      "t_newey_west": -7.31,
+      "share_positive": 0.06,
+      "q5_minus_q1": -0.0873,
+      "effect_points_per_sd": -4.68,
+      "artist_mean_ic": -0.2995,
+      "artist_t_ratio": -5.94,
+      "artist_weeks": 15,
+      "effect_points_per_sd_winsorized": -4.177,
+      "within_artist_mean_ic": -0.1077,
+      "within_artist_t_ratio": -2.91,
+      "artists_per_cross_section_median": 10
     },
     "forecast/S09_tier/h14": [
       {
@@ -1471,6 +1744,25 @@
     "share_numeric_row": 0.575,
     "within_section": {
       "sales": 758,
+      "ci95_event_bootstrap": {
+        "1-5": [
+          0.039,
+          0.138
+        ],
+        "6-10": [
+          0.011,
+          0.078
+        ],
+        "11-20": [
+          -0.016,
+          0.022
+        ],
+        "21+": [
+          -0.008,
+          0.023
+        ]
+      },
+      "events": 49,
       "by_row_bucket": [
         {
           "row_bucket": "1-5",

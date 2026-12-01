@@ -234,3 +234,22 @@ Decision: the share of events sitting exactly at the reference price between 43 
 Evidence: `research/003-signal-identification/outputs/2026-11-29/lifecycle.csv`.
 Reversible: n/a.
 Loick review: no
+
+### D-036 | 2026-12-01 | 003-signal-identification / revisions after referee report v0.5
+Decision:
+1. **Fair checks by signal level.** Show-level signals (S06, S07, S10, S13, S18 to S20, S23, S26) are checked **within artist**: signal and change demeaned within each artist that has at least 2 events on the date. Artist-level signals (S02 to S05) are checked at **artist level**.
+   - S18 within artist: IC −0.139 (t −4.3) at 1 week, and −0.114 (t −3.1) measured a day earlier. That reverses D-034's reading that S18 "doesn't survive": the artist-level average removes the show-to-show variation S18 measures.
+2. **Effect size for G3.** Materiality is judged on the **winsorized** effect: the signal z-score and the change are clipped at their 1st and 99th percentiles within each cross-section. It applies only where the effect's sign agrees with the IC. The raw effect is still reported.
+3. **S04 enters Stage 3 with both registered measures** (1-week and 4-week), both in the Benjamini-Hochberg family. D-034 item 8 picked 4-week after seeing both on X, which is a selection, so this supersedes it. The 4-week measure stays the one used for decay.
+4. **The S18 and S19 one-day-earlier variants** are robustness checks only, outside the multiple-testing family.
+5. **Stage 3 tests for S14 and S15** (completed sales, near the show only):
+   - **S15:** the within-section, same-day row-bucket premium, against zero, with event-clustered inference.
+   - **S14:** the GA vs reserved premium within the event-day, against zero.
+6. **Smaller changes:**
+   - the dS06 vs cheapest-ask check uses the lifecycle-adjusted cheapest-ask change;
+   - the sample check now compares artists against the split file;
+   - the share of events at the lifecycle reference excludes events whose reference is that day (12% to 35%);
+   - the front-row premium gets a 95% event-bootstrap interval (+3.9% to +13.8%).
+Evidence: `research/003-signal-identification/outputs/2026-11-29/explore_facts.json`; `papers/WP-1-data/referee-v0.5.md`.
+Reversible: yes.
+Loick review: recommended (item 2 sets how G3 reads materiality)

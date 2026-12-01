@@ -62,14 +62,14 @@ H18 to H27 are new hypotheses proposed with this register. H1 to H17 are as in `
 - **Partial:** 13 (S02, S03, S04, S05, S07, S09, S11, S12, S14, S15, S20, S21, S24), plus the 3 proposed additions.
 - **Unavailable or parked:** 4 (S08, S16, S17, S22).
 
-## Stage 3 list (G2, 2026-12-01; D-033, D-034)
+## Stage 3 list (G2, 2026-12-01; D-033, D-034, D-036)
 
 | Signal | Base measure | Stage 3 status | Sample |
 |---|---|---|---|
 | S01 | Days-to-show buckets | control in every model | X+K |
 | S02 | Spotify listener 4-week log growth, lag 7 | to-test (prior-run signal: time-based confirmation only) | X+K |
 | S03 | Mean 4-week growth of 4 follower series, at least 2 of 4, lag 7 | to-test | X+K |
-| S04 | 4-week growth of 7-day Wikipedia sums, lag 7 | to-test | X+K |
+| S04 | 1-week AND 4-week growth of 7-day Wikipedia sums, lag 7 (both registered at G0; both in the BH family, D-036) | to-test | X+K |
 | S05 | Google Trends national index, 4-week % change, lag 7 | to-test (Aug 20 to Nov 15 only) | X+K |
 | S06 | 7-day log change in listings (same source) | to-test (prior-run signal) | X+K |
 | S07 | Listings / venue capacity | to-test (45% coverage) | X+K |
@@ -78,10 +78,10 @@ H18 to H27 are new hypotheses proposed with this register. H1 to H17 are as in `
 | S11 | Status change in the last 7 days | not estimable yet (history from Nov 12) | |
 | S12 | Log Ticketmaster minimum face value | not estimable yet (2.1% of priced events) | |
 | S13 | US dummy | to-test (Canada thin) | X+K |
-| S14 | GA share of event-day completed sales | to-test on sales only (near-show) | X+K |
-| S15 | Within-section row premium on completed sales | to-test on sales only (near-show) | X+K |
-| S18 | 7-day log change in median (same source) | to-test (prior-run signal), with the one-day-earlier variant | X+K |
-| S19 | log(median / cheapest), with the one-day-earlier variant | to-test | X+K |
+| S14 | GA vs reserved price premium within the event-day (completed sales) | to-test on sales only (near-show), premium against zero | X+K |
+| S15 | Within-section, same-day row-bucket premium on completed sales | to-test on sales only (near-show), premium against zero, event-clustered | X+K |
+| S18 | 7-day log change in median (same source) | to-test (prior-run signal). Fair check within artist. The one-day-earlier variant is robustness only | X+K |
+| S19 | log(median / cheapest) | to-test. Fair check within artist. The one-day-earlier variant is robustness only | X+K |
 | S20 | 7-day completed sales / listings | to-test (break on Nov 6) | X+K |
 | S21 | log(AQ get-in / Vivid median) | not estimable yet (AQ from Nov 17) | |
 | S23 | Other shows, same city and month | to-test | X+K |
