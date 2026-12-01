@@ -1,6 +1,6 @@
 # WP-1: What the Bas-Canada data can and cannot tell us, and how prices behave
 
-**Bas-Canada Research Unit, Working Paper 1** · Version 0.4 (draft) · 2026-11-30
+**Bas-Canada Research Unit, Working Paper 1** · Version 0.5 (draft, after referee report v0.4) · 2026-12-01
 **Principal investigator:** Loick · **Prepared by:** lead researcher (Claude Code)
 **Parts:**
 - **Part A** (Stage 1): the data. Referee reports v0.1 and v0.2, answered.
@@ -16,46 +16,63 @@ Every number comes from `qc_facts.json` (Part A) or `explore_facts.json` (Part B
 
 ## Memo 2 to the PI (Stage 2)
 
-**To:** Loick · **From:** lead researcher · **Re:** first look at what moves prices. Some clear patterns, nothing proven yet
+**To:** Loick · **From:** lead researcher · **Re:** first look at what moves prices. One robust pattern, a few promising ones, nothing proven yet
 
-**Bottom line.** On half the artists, prices follow a clear path toward the show, completed sales happen well below the asking prices, and a few signals lean consistently with next week's price move. Spotify listener growth is the most promising. None of this is proven yet. These are first looks, and the formal tests (Stage 3) use all the artists, with corrections for having looked at many signals.
+**Bottom line.** On half the artists:
+- prices follow a clear path toward the show;
+- one signal is robust: the gap between the cheapest and the median asking price;
+- Spotify listener growth is promising but not yet clear.
+
+An independent referee made me redo several checks, and **this memo corrects my first draft** (corrections are marked). The formal tests (Stage 3) still have to confirm everything, on all the artists.
 
 **What I found, in order of importance**
-1. **Prices drift down into the show.** Compared with 30 days before the show, the median ask is:
 
-   | Days before the show | Median ask vs 30 days out |
-   |---|---|
-   | 60 to 90 | about 4% to 6% higher |
-   | 30 to 14 | flat |
-   | 7 | 1.5% lower |
-   | 3 | 4.7% lower |
-   | 1 | 8.6% lower |
-   | Show day | **12% lower** |
+1. **The gap between the cheapest and the median ask is the most robust signal.**
+   - **What it does:** when the gap is wide, the median ask tends to fall over the next 1 to 2 weeks.
+   - **Robustness:** it holds when each artist counts once, and when the gap is measured a day earlier (so it can't be an artefact of sharing the same day's price).
+   - **Size:** a typical difference in the gap moves next week's price change by about 1.6 points, and by 2.5 points over 2 weeks. That's well above our 0.25-point bar.
+   - **A plausible reading:** expensive listings that don't sell get cut or withdrawn, pulling the median down.
+2. **Spotify listener growth is promising, not proven.**
+   - **What it does:** artists gaining listeners see their prices rise more over the next 1 to 2 weeks. A typical difference is worth about 0.5 points at 1 week and 1 point at 2 weeks.
+   - **The catch:** counting each artist once (instead of each of their shows), the lean is the same size but no longer clear enough to rule out luck (t of 1.9 to 1.8).
+   - **Correction:** my first draft called this clear.
+   - The November 22 run saw the same thing, on the same artists, so only future data can confirm it.
+3. **Prices drift down into the show.** The median ask, compared with 30 days before the show:
 
-   Based on 424 shows (Figure 1). That's the "lifecycle" every model has to beat.
-2. **Sales happen at about two thirds of the median ask.** A completed sale clears at **0.67 times** the median asking price, and at 1.4 times the cheapest listing. That holds at every distance from the show. The median ask overstates what a seller actually gets by about a third. The cheapest listing is a better guide to real prices.
-3. **Prices are jumpiest far from the show and in the last days** (Figure 2). A typical daily move is 5% to 7% between two months and two weeks out, about 12% more than six months out, and 21% in the last three days.
-4. **The signals that lean with next week's price move** (Figure 3), after removing the usual lifecycle path:
-   - **Spotify listener growth (S02):** artists gaining listeners see prices rise more. This holds at 1 day, 1 week and 2 weeks, and in 8 of 10 weeks at 1 week. Its information is strongest about a week after the listener data is dated. The November 22 run found the same thing, but on the same artists, so only future data can confirm it.
-   - **Last week's price move (S18):** prices that just rose tend to fall back the following week ("mean reversion"). It also matches November 22.
-   - **The gap between the cheapest and the median ask (S19):** when it's wide, the median tends to fall afterwards. This is new. One plausible reading: expensive listings that don't sell get cut or withdrawn.
-   - **Wikipedia views and Google searches:** weaker positive leans.
-   - **Little or nothing:** follower growth, weekend shows, US vs Canada, sales volume, competing shows in the same city, time to sell, and venue size.
-5. **The strongest pattern is a "driver", not a forecast.** When the number of listings grows during a week, the median ask falls in that same week. That was true in every one of the 19 weeks. It isn't tradable as it stands, because you only see it once the week is over. And part of it may be mechanical: new listings change which tickets make up the median.
-6. **Your friend's seat idea, on completed sales near the show:**
-   - **Rows 1 to 5** sell for about **3% more** than that day's typical sale for the same show;
-   - **rows 21 and beyond** sell for about **3% less**;
-   - **General admission** sells for about the same.
+   | Days before the show | Median ask vs 30 days out | Shows behind the number |
+   |---|---|---|
+   | 60 to 90 | about 4% higher | 70 at 90 days |
+   | 45 to 14 | about flat | |
+   | 7 | 1.4% lower | |
+   | 3 | 4.5% lower | |
+   | 1 | 8.6% lower | |
+   | Show day | **11.5% lower** | 171 |
 
-   Real, but modest, and only measured close to the show.
+   **Correction:** the "flat" stretch isn't stable prices. On any day between 43 and 19 days out, 12% to 37% of shows sit at exactly their day-30 price, and the others move up and down about equally, so the middle value stays at zero.
+4. **Your friend's seat idea is stronger than I first said.**
+   - **Within the same section on the same day,** front rows (1 to 5) sell for about **8.5% more** on average than that section's typical sale, rows 6 to 10 about 4% more, and rows 11 and beyond about the same.
+   - **Correction:** my first draft compared rows across different sections and said 3%.
+   - **Limits:** this rests on completed sales near the show (a median of 15 days out), and on 110 front-row sales.
+5. **Sales happen at about two thirds of the median ask, but that's mostly about *which* tickets sell.**
+   - **What it means:** cheaper seats sell more often and sooner, so the typical completed sale is below the typical listing. Put the other way, the median ask is about 1.5 times the typical sale.
+   - **What it doesn't mean:** that a seller asking the median price ends up getting a third less.
+   - **Correction:** my first draft said that, and also that the cheapest listing is a better guide. It isn't: the typical sale is 1.4 times the cheapest ask, about as far off in the other direction.
+6. **What didn't hold up:**
+   - **Mean reversion** (prices that just rose fall back) looked strong, but disappears when each artist counts once. It's mostly noise in individual shows.
+   - **Wikipedia views and Google searches** also disappear at the artist level.
+   - **Little or nothing to begin with:** follower growth, weekend shows, US vs Canada, sales volume, competing shows in the same city, time to sell, and venue size.
+7. **The strongest pattern is still a "driver", not a forecast.**
+   - When the number of listings grows during a week, the median ask falls that same week. That happens in every week, and it holds when each artist counts once.
+   - It isn't tradable, because you only see it after the fact. And it may be partly mechanical: it shows up just as strongly on the cheapest ask, and both prices are built from the same listings.
+   - To separate a real effect from the mechanical part, we'll need AQ's record of new, removed and repriced listings, once a few weeks of it exist.
 
-**How much to trust this.** I computed 78 statistics. Of the 54 that can be scored for strength, 14 look strong, against about 3 expected by pure luck. So there's real structure here, but any single one could still be luck. Two things limit what this can show: everything rests on about 10 to 19 weeks, and only on the exploration half of the artists.
+**How much to trust this.** "Strong" here means a t-ratio of at least 2, roughly "unlikely to be luck alone" (primer). Among the 48 forecast statistics, 12 are strong, against about 3.4 expected by luck. So there's real structure. But several of the 12 don't survive counting each artist once, and every result rests on 5 to 19 weeks of data.
 
-**Decisions I need from you.** None at this stage. The next checkpoint you sign is G3, after Stage 3's formal tests.
+**Decisions I need from you.** None. The next checkpoint you sign is G3, after Stage 3.
 
-**What happens next.** Stage 3 tests each registered signal formally:
-- the original signals on all 256 artists, with a correction for testing many at once;
-- the three signals added after the data arrived (local listeners, time to sell, price cuts) only on the half of the artists we haven't looked at.
+**What happens next.** Stage 3 tests each signal on the "to-test" list formally:
+- the original signals on all 256 artists, correcting for testing many at once;
+- the signals added after the data arrived only on the half we haven't looked at.
 
 If your friend's 212-concert history arrives first, I'll add it before Stage 3.
 
@@ -71,17 +88,31 @@ If your friend's 212-concert history arrives first, I'll add it before Stage 3.
 - **Ask:** the price on a listing (what the seller wants).
 - **Sale:** a listing that sold, at the price actually paid.
 - **Section and row:** where the seat is. Sections are areas of the venue (Floor 1, Section 333); rows are lines within a section.
-- **Our price** is the **median ask**: for one show at one moment, line up every Vivid Seats listing from cheapest to dearest and take the middle one. It isn't any one ticket's price. Because it's a middle value, **it moves when the mix of listings changes**, even if no seller changes their price. If the cheap tickets sell first, the median rises (a "composition effect").
+- **Cheapest ask** (Ticker calls it the "floor" or "get-in" price): the lowest asking price for a show at one moment.
+- **Our price** is the **median ask**: for one show at one moment, line up the Vivid Seats asking prices from cheapest to dearest and take the middle one. Whether Ticker counts each listing once or each ticket once is still an open question (Q-007). It isn't any one ticket's price. Because it's a middle value, **it moves when the mix of listings changes**, even if no seller changes their price: if the cheap tickets sell first, the median rises (a "composition effect").
 - **Two Ticker products report the median ask:**
   - the **daily series**: one value per show per day; we don't yet know at what time of day;
   - the **intraday snapshot**: a reading at a known time.
 
   They round differently, so we never compare a price from one with a price from the other.
-- **Fees and break-even:** the seller pays a 6.8% fee on the sale price, plus loan interest. A ticket must rise about **7.3%** above cost just to break even.
+- **Days to show:** how many days before the concert a price is observed (0 is show day).
+- **Venue tier:** venue size class (small under 5,000 seats, medium 5,000 to 20,000, large over 20,000, unknown).
+- **Price change:** we measure changes in percentage-like terms (log changes). A change of 0.05 is about 5%.
+- **The two halves of the artists:** the artists were split at random into an **exploration half**, where we look for patterns, and a **confirmation half**, kept aside to check them.
+- **Signal codes:** each signal has a code (S02 = Spotify listener growth, and so on). The full list is in the signal register.
+- **How a signal is scored:** each week, we rank the shows by the signal and by their next price change, and measure how well the two rankings agree. That's a **rank correlation**, also called the **IC**. 0 means no link, positive means "higher signal, higher price change", and even 0.05 to 0.10 counts as meaningful in finance.
+  - **The t-ratio** measures how consistent that agreement is from week to week. |t| of 2 or more is roughly "unlikely to be luck alone".
+  - **The quintile spread** is the price change of the top fifth of shows by signal minus the bottom fifth.
+  - **"Artist level":** each artist counts once instead of once per show.
+- **Fees and break-even:** the seller pays a 6.8% fee on the sale price, so an immediate resale must be about **7.3%** above cost to break even. With a week of loan interest it's about 7.5%.
+- **G0 to G7:** the checkpoints between research stages. Loick signs some of them off.
 
 ---
 
 # Part A. The data (Stage 1)
+
+> **Note (2026-12-01):** Part A is as written for Stage 1 (v0.3). Two things have changed since: the horizons are now 1 day and 1 week, with 2 weeks secondary, and 1 month dropped (D-029); and Stage 2 is done (Part B). Mentions of a 1-month horizon or of "Stage 2 next" in Part A are historical.
+
 
 ## Memo 1 to the PI (Stage 1)
 
@@ -403,59 +434,85 @@ On every track, the 1-month forecast results are exploratory (section 4.3).
 # Part B. Stylized facts and a first look at the signals (Stage 2, exploration set)
 
 ## B1. Design
-- **Sample:** the exploration set X. 132 artists and 1,138 priced events, with add-on products excluded (D-028). The confirmation set K was not loaded (asserted in code).
-- **Target:** the same-source log change of the Vivid median ask before fees, at 1 day (every day), and at 1 week and 2 weeks (Monday origins), using `src/targets.py`. That gives 50,435, 6,494 and 5,002 origin-target pairs.
+- **Sample:** the exploration set X. 132 artists and 1,138 priced events, with the 7 priced add-on events excluded (D-028). K rows are read from disk with the full tables and dropped before any computation. The code asserts that only X events reach the targets (D-034).
+- **Target:** the same-source log change of the Vivid median ask before fees (`src/targets.py`). The horizons are 1 day (every day as an origin), and 1 week and 2 weeks (Monday origins). That gives 50,435, 6,494 and 5,002 origin-target pairs.
 - **Lifecycle adjustment:** each change has the X mean subtracted for its horizon × days-to-show bucket × venue tier.
-- **Signals:** the registered base measures (D-032) from `src/signals.py`. Audience and attention signals are lagged 7 days.
-- **Statistics:** the mean weekly cross-sectional rank correlation with the adjusted change (the information coefficient, IC), its t-ratio across weeks, the share of positive weeks, and the top-minus-bottom quintile spread.
-
-Stage 2 tests nothing. All 78 statistics are logged as exploration trials (`research/TRIALS.md`).
+- **Signals:** the registered base measures (D-032, D-034) from `src/signals.py`. Audience and attention signals are lagged 7 days.
+- **Statistics, per signal and horizon:**
+  - the mean weekly cross-sectional rank correlation (IC) with the adjusted change, its t-ratio across weeks, and the share of positive weeks;
+  - the top-minus-bottom quintile spread;
+  - the effect in points per one-standard-deviation move of the signal;
+  - the same IC with one row per artist per date ("artist level", at least 20 artists);
+  - at 2 weeks, a Newey-West t for the overlap of consecutive Monday origins.
+- **Trials:** Stage 2 tests nothing. All statistics are logged as exploration trials (`research/TRIALS.md`).
 
 ## B2. The lifecycle
-Using the daily series (424 events with a price about 30 days out), the median ask relative to 30 days before the show is:
+Using the daily series, the reference is the price on the day nearest 30 days before the show (day 30 itself for 401 of 424 events). The median ask relative to it:
 
-| Days before the show | 90 | 60 | 45 | 30 | 14 | 7 | 3 | 1 | 0 |
-|---|---|---|---|---|---|---|---|---|---|
-| Median ask vs day 30 | +4.3% | +4.1% | +1.8% | 0 | 0 | −1.5% | −4.7% | −8.6% | −12.0% |
+| Days before the show | 90 | 60 | 45 | 30 | 19 | 14 | 7 | 3 | 1 | 0 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Median vs reference | +3.9% | +4.3% | +1.5% | 0 | 0 | 0 | −1.4% | −4.5% | −8.6% | −11.5% |
+| Events | 70 | 328 | 368 | 401 | 279 | 186 | 182 | 184 | 180 | 171 |
+| Share exactly at the reference | 1.4% | 5.5% | 10.9% | 100% | 12.2% | 8.1% | 2.7% | 2.2% | 0.6% | 2.3% |
 
-That's consistent with a declining option value of waiting to sell (Sweeting 2012). The curve is exactly flat from about 43 to 19 days because more than half of the events show no change at all over that stretch, the stickiness of the backfilled series (Part A, 4.1), so the plateau shouldn't be read as stable prices. By tier on show day: small −13.7%, medium −11.7%, unknown −12.3%, large +5.2%. The large-venue figure rests on few events and isn't interpreted.
+- **The pattern** is consistent with a declining option value of waiting to sell (Sweeting 2012).
+- **The flat stretch from 43 to 12 days** is a property of the median, not stable prices. Between 43 and 19 days (outside day 30 itself), 12% to 37% of events sit exactly at the reference price, and rises and falls are balanced around them.
+- **By tier on show day:** small −13.7% (18 events), medium −12.2% (68), unknown −12.3% (79), large +5.3% (6). The large-venue figure is not interpreted.
 
 ![Figure 1. Lifecycle](figures/lifecycle.png)
 
-## B3. Volatility
-The standard deviation of daily same-source changes in the daily series (`volatility.csv`):
+## B3. Spread of daily moves
+Standard deviation of daily same-source changes in the daily series:
 
-| Days before the show | Daily std. dev. |
+| Days before the show | Std. dev. of daily changes |
 |---|---|
-| 0 to 3 | 0.21 |
+| 1 to 3 | 0.21 |
 | 4 to 7 | 0.13 |
 | 8 to 90 | 0.05 to 0.07 |
 | 181 and over | 0.12 |
 
-The snapshot source is unchanged from one day to the next in 38% to 54% of cases (Part A, 4.1).
+The 1-day horizon needs at least one day to the show, so the first bucket is effectively 1 to 3 days. Between 8 and 90 days, 27% to 39% of series days show no change at all. The snapshot source is unchanged in 38% to 54% of days.
 
-![Figure 2. Volatility](figures/volatility.png)
+![Figure 2. Spread of daily moves](figures/volatility.png)
 
-## B4. Asks vs trades
-On 1,630 event-days (235 events) with at least 3 completed Vivid sales, the median sale price is **0.67 times** the median ask and **1.41 times** the cheapest ask. The ratio to the median stays between 0.64 and 0.68 across days-to-show buckets. The median ask is therefore a biased level for exit prices, while its changes remain informative. Economic tests in Stage 5 must scale exits accordingly (as in prior-run D-011).
+## B4. Asks vs completed sales
+On 1,582 event-days (224 events) with at least 3 priced Vivid sales:
+- the median sale price is **0.67 times** the median ask, and **1.41 times** the cheapest ask;
+- the ratio to the median stays between 0.64 and 0.68 across days-to-show buckets.
+
+**Reading:** this is **mainly selection**. Cheaper seats sell more often and sooner, so the typical sale sits below the typical listing. It doesn't show that a seller asking the median price gets a third less. Neither ask is a direct estimate of the price a given ticket would fetch. Economic tests (Stage 5) must model exits at the seat level, or at least scale them, as prior-run D-011 did.
 
 ## B5. Signals: exploration statistics
-Mean weekly IC with the lifecycle-adjusted change. The t-ratio is in brackets. Only cells with at least 5 weeks are shown; blank cells have fewer weeks or no data.
+For each signal: the expected sign, then the mean weekly IC with the lifecycle-adjusted change, with the t-ratio in brackets. The artist-level IC and t follow, then the effect in points per one-standard-deviation move. Blank cells: fewer than 3 usable weeks.
 
-| Signal (base measure) | 1 day | 1 week | 2 weeks | Reading |
-|---|---|---|---|---|
-| S02 Spotify listener growth, 4 weeks, lag 7 | +0.040 (2.4) | **+0.090 (3.2)** | **+0.109 (2.9)** | Listener growth leans with later rises. Prior-run signal |
-| S04 Wikipedia views, 4-week growth | +0.041 (2.2) | +0.070 (1.8) | +0.072 (1.7) | Weak positive |
-| S05 Google searches, 4-week change | −0.008 (−0.5) | +0.027 (0.9) | +0.053 (2.7) | 7 weeks only at 2 weeks |
-| S18 Last week's price move | −0.021 (−1.3) | **−0.090 (−3.0)** | −0.048 (−1.3) | Mean reversion. Prior-run signal |
-| S19 Log of median over cheapest ask | −0.031 (−2.5) | −0.059 (−2.0) | **−0.099 (−3.3)** | A wide spread precedes a falling median |
-| S03 Follower growth index | +0.019 (1.1) | +0.005 (0.1) | −0.044 (−0.8) | None |
-| S06 Listings change, last week | −0.021 (−1.7) | −0.000 (−0.0) | −0.039 (−1.2) | None as a forecast |
-| S07, S10, S13, S20, S23, S26 | between −0.04 and +0.05 | | | No consistent lean |
+| Signal (base measure) | Exp. | 1 day | 1 week | 2 weeks | Artist level, 1 week | Effect, 1 week (points/SD) |
+|---|---|---|---|---|---|---|
+| S19 log(median / cheapest ask) | ? | −0.031 (−2.5) | −0.059 (−2.0) | −0.099 (−3.3; NW −3.2) | −0.089 (−2.8) | −1.58 |
+| S19, measured a day earlier | ? | −0.004 (−0.3) | −0.047 (−1.7) | −0.079 (−2.8) | −0.081 (−2.4) | −1.22 |
+| S02 Spotify listener growth, 4 weeks, lag 7 | + | +0.040 (2.4) | +0.090 (3.2) | +0.109 (2.9; NW 3.1) | +0.088 (1.9) | +0.53 |
+| S18 Last week's price move | − | −0.021 (−1.3) | −0.090 (−3.0) | −0.048 (−1.3) | −0.000 (−0.0) | −1.34 |
+| S18, measured a day earlier | − | −0.006 (−0.5) | −0.062 (−2.4) | −0.054 (−1.7) | +0.047 (1.8) | +0.08 |
+| S04 Wikipedia views, 4-week growth | + | +0.041 (2.2) | +0.070 (1.8) | +0.072 (1.7) | −0.019 (−0.4) | +0.17 |
+| S05 Google searches, 4-week change | + | −0.008 (−0.5) | +0.027 (0.9) | +0.053 (2.7) | −0.012 (−0.3) | +0.23 |
+| S06 Listings change, last week | − | −0.021 (−1.7) | −0.000 (−0.0) | −0.039 (−1.2) | +0.002 (0.0) | +0.47 |
+| S03 Follower growth index | + | +0.019 (1.1) | +0.005 (0.1) | −0.044 (−0.8) | +0.065 (1.1) | −0.47 |
+| S26 Time to sell (K-only in Stage 3) | − | −0.024 (−1.5) | −0.036 (−0.9) | −0.046 (−0.9) | −0.023 (−0.6) | +0.74 |
+| S07, S10, S13, S20, S23 | −, +, ?, +, − | between −0.04 and +0.05, all \|t\| < 1.3 | | | | |
 
-On the driver track (signal change over the same window): the listings change dS06 has an IC of −0.13 (t −9.3), −0.22 (t −8.3) and −0.23 (t −6.5), negative in every week at 1 day and 1 week. Follower growth dS03 is +0.08 (t 2.2) at 1 week.
+**Reading the table:**
+- **S19 is the most robust:** negative at every horizon, at artist level, and measured a day earlier.
+- **S02** keeps its size at artist level, but its t falls below 2.
+- **S18, S04 and S05** lose their sign or their size at artist level.
+- **Signs vs expectations:** S06 is near zero at 1 week, against an expected −. S26 leans negative as expected, but weakly. S23 is mixed.
+- **Venue tier:** the mean days-to-show-adjusted change differs across tiers by at most 0.25, 0.60 and 1.18 points at 1 day, 1 week and 2 weeks.
+- **Driver track** (signal change over the same window):
+  - listings change dS06: IC −0.13, −0.22 and −0.23 (t −9.3, −8.3, −6.5), with artist-level t of −7.3, −4.3 and −3.3;
+  - against the cheapest ask instead of the median, dS06 is −0.17, −0.18 and −0.18. So a cheapest-ask test doesn't separate the mechanical part, since both prices are built from the same listings (D-034);
+  - follower growth dS03: +0.08 (t 2.2) at 1 week, with artist-level t 1.7.
 
 ![Figure 3. Signal IC at one week](figures/signal_ic_1w.png)
+
+Figure 3 ranks signals estimated on different rows (coverage varies by signal). Each label gives the event-level and the artist-level t.
 
 **Decay.** The IC of S02 at h = 7, by signal lag:
 
@@ -463,37 +520,57 @@ On the driver track (signal change over the same window): the listings change dS
 |---|---|---|---|---|---|
 | IC | 0.072 | 0.080 | 0.090 | 0.074 | 0.049 |
 
-The information isn't exhausted within a week. Wikipedia's 1-week growth peaks at lag 7 (0.044) and is gone by lag 14.
+S04 (4-week) is 0.038, 0.019, 0.070, 0.025 and 0.036 at the same lags.
 
-**Redundancy.** Among pairs with at least 30 shared rows, only one has a rank correlation of 0.5 or more: S19 and S21 (−0.82). That's partly mechanical, since both use the Vivid median, and S21 isn't estimable yet anyway. A PCA on the six audience growth series puts 32% of the variance in the first component, which loads on Spotify followers and YouTube subscribers. So the audience signals are not near-duplicates.
+**Redundancy.**
+- Among signal pairs with at least 30 shared rows, only one has a rank correlation of 0.5 or more: S19 and S21 (−0.82). That's partly mechanical, since both use the Vivid median.
+- A PCA on the five audience growth series (Wikipedia excluded, being attention) puts 39% of the variance in the first component. That component loads mainly on Spotify followers and YouTube subscribers, which correlate at 0.69. That's to be checked for a shared collection artefact before S03 is used.
 
-**Venue tier.** The mean days-to-show-adjusted change differs by tier by less than 1 point at every horizon.
+**Multiple looks.**
+- **Forecast track:** 12 of 48 statistics reach |t| ≥ 2, against 3.4 expected by chance (t-distribution on each statistic's weeks). The statistics are correlated, and several don't survive the artist-level check.
+- **Driver track:** 7 of 15, against 1.0.
 
-**Not yet estimable:**
-- S11 (status changes) and S21 (AQ discount): fewer than 3 usable weeks;
-- S25: needs a city mapping;
-- S27: 4 days of data.
+Stage 3 tests formally:
+- Benjamini-Hochberg for pre-specified signals (Benjamini and Hochberg 1995);
+- |t| ≥ 3 plus replication for data-found ones.
 
-**Multiple looks.** Of the 54 statistics with a t-ratio, 14 reach |t| ≥ 2, against about 3 expected by chance. Individual results could still be chance. Stage 3 tests each one formally with the programme's corrections (Benjamini-Hochberg for pre-specified signals; |t| ≥ 3 and replication for data-found ones).
+## B6. Seat quality on completed sales
+**Sample:**
+- 12,115 priced X sales (5,935 Vivid, 6,180 StubHub) on 181 events, on event-days with at least 5 sales;
+- a median of 15 days before the show (10th and 90th percentiles: 1 and 32). That comes from the data's availability, not a filter;
+- 57.5% have a purely numeric row.
 
-## B6. Seat quality on completed sales (near-show trades)
-- **Sample:** 13,127 X sales on 187 events, on event-days with at least 5 sales. 57% have a purely numeric row.
-- **Rows:** relative to the median sale of the same event and day:
+**Results:**
 
-  | Rows | Price vs the day's median sale |
-  |---|---|
-  | 1 to 5 | +3.1% |
-  | 6 to 20 | 0 |
-  | 21 and beyond | −2.8% |
+| Rows | Within the same section and day: mean (sales) | Within the event-day, across sections: median |
+|---|---|---|
+| 1 to 5 | **+8.5%** (110) | +3.4% |
+| 6 to 10 | +4.0% (130) | 0 |
+| 11 to 20 | +0.4% (294) | 0 |
+| 21 and beyond | +0.5% (224) | −2.7% |
 
-- **General admission:** +0.7% vs reserved.
+- **The within-section mean** compares like with like: same show, same day, same section, 758 sales. Its medians are 0, because many same-section sales share one price.
+- **General admission** vs reserved, within the event-day: +1.1%.
 
-The location premium exists but is modest, and it's measured only in the last weeks before shows (Part A, 4.5). Section-level asks and AQ listings (from Nov 26) will extend it to earlier in a show's life.
+The front-row premium is material. It's measured near the show and on a modest sample. Section-level asks and AQ listings (from Nov 26) will extend it earlier in the lifecycle.
 
-## B7. What goes to Stage 3
-All registered signals with enough data go to Stage 3 under their locked base measures (G2, D-033). No new data-found candidate is added. Two points carry over:
-- the listings driver (dS06) may be partly mechanical through the composition of the median, so Stage 3 also tests it on the cheapest ask;
-- S02 and S18 are prior-run signals, so their confirmation can only come from time-based data.
+## B7. What goes to Stage 3 (G2)
+- **Signals:** the "Stage 3 list" in `research/SIGNAL_REGISTER.md` gives each signal's single base measure and status (to-test or not estimable yet). The base measures fixed here are S04 (4-week), S03 (at least 2 of 4 platforms), S12, S13, S14, S15 and S24 (D-034).
+- **No new data-found candidate** is added.
+- **Points carried over to Stage 3:**
+  - S02, S06 and S18 are prior-run signals, so they can only be confirmed on time-based data;
+  - the S18 and S19 one-day-earlier variants are reported next to the base measures;
+  - dS06 stays "driver, possibly mechanical" until AQ listing changes allow a split into new, removed and repriced listings;
+  - all statistics are reported at both event and artist level.
+
+## B8. Limitations of Part B
+- **Weeks:** 5 to 19 weeks per statistic, within one autumn.
+- **Exploration half only.**
+- **Artist-level effective sample:** a few dozen artists per cross-section.
+- **Intraday timing:** the sales, AQ and status windows (S20, S26, S11, S21) use everything dated on day t, which can overlap the 1-day target window, because the daily series' time of day is unknown.
+- **S23** counts every event in the snapshot, including ones announced after the origin.
+- **S20** has a break on Nov 6, when StubHub sales start.
+- **The leakage tests** cover the as-of helper and the target builder, not yet every signal window.
 
 ## References
 - Benjamini, Y. and Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society B*, 57(1), 289-300.
@@ -507,15 +584,22 @@ All registered signals with enough data go to Stage 3 under their locked base me
 **A. Decisions:**
 - D-023 and D-024: data access;
 - D-025: the pre-split preview;
-- D-026: Stage 1 handling rules;
-- D-027: the two-source panel, split draw 2, the feasibility readings;
-- D-028: same-source feasibility, embargo-testable weeks, add-on rule, units, logged departures.
+- D-026 to D-028: Stage 1 handling rules and corrections;
+- D-029: horizons;
+- D-030: the price target;
+- D-031 and D-032: G0;
+- D-033 and D-034: Stage 2.
 
-**B. Trials:** none. No tests or models were run in Stage 1.
+**B. Trials:**
+- Stage 1: none.
+- Stage 2: 72 exploration ledger rows (52 also with a raw-change IC) plus 12 extra decay statistics, all on X (`research/TRIALS.md`).
 
 **C. Reproducibility:**
 - **Pull:** `.venv\Scripts\python -m src.pull 2026-11-29`. Snapshots are immutable, so a rerun needs a new date.
 - **Verify the snapshot and regenerate the data dictionary:** `.venv\Scripts\python -m scripts.verify_snapshot 2026-11-29`. It rewrites the manifest's hash column and the data dictionary each run; both are idempotent.
 - **Verify the split without writing:** `.venv\Scripts\python research\002-data-pull\split.py 2026-11-29 --check`.
-- **Checks:** `.venv\Scripts\python research\002-data-pull\qc.py 2026-11-29`.
+- **Part A checks:** `.venv\Scripts\python research\002-data-pull\qc.py 2026-11-29`.
+- **Part B exploration:** `.venv\Scripts\python research\003-signal-identification\explore.py 2026-11-29` (about 2 minutes).
+- **Part B figures:** `.venv\Scripts\python research\003-signal-identification\charts.py 2026-11-29`.
+- **Leakage tests:** `.venv\Scripts\python -m pytest -q tests`.
 - **Code:** Python 3.10.6, versions pinned in `requirements.txt`.

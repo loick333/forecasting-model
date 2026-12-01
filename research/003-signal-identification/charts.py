@@ -33,6 +33,11 @@ def main(date: str) -> None:
     ax.set_xlabel("Days before the show")
     ax.set_ylabel("Median ask vs 30 days out (%)")
     ax.set_title("Asking prices drift down into the show (exploration set, daily series)", color=INK, loc="left")
+    for d in (90, 60, 30, 7, 0):  # how many shows each point rests on
+        r = life[life["dts"] == d]
+        if len(r):
+            ax.annotate(f"n={int(r['count'].iloc[0])}", (d, 100 * r["median"].iloc[0]), textcoords="offset points",
+                        xytext=(0, 8), ha="center", color=INK2, fontsize=8)
     fig.tight_layout()
     fig.savefig(fig_dir / "lifecycle.png", dpi=160)
 
@@ -41,8 +46,8 @@ def main(date: str) -> None:
     fig, ax = plt.subplots(figsize=(7, 3.4))
     ax.bar(v["bucket"], 100 * v["sd"], color=BLUE, width=0.6)
     ax.set_xlabel("Days before the show")
-    ax.set_ylabel("Typical daily move (%, std. dev.)")
-    ax.set_title("Prices are jumpiest far out and in the last week", color=INK, loc="left")
+    ax.set_ylabel("Spread of daily moves (%, std. dev.)")
+    ax.set_title("Daily moves are widest far out and in the last three days", color=INK, loc="left")
     fig.tight_layout()
     fig.savefig(fig_dir / "volatility.png", dpi=160)
 
@@ -52,16 +57,17 @@ def main(date: str) -> None:
              "S07": "Listings vs capacity", "S10": "Weekend show", "S13_us": "US (vs Canada)",
              "S18": "Last week's price move", "S19": "Gap cheapest vs median", "S20": "Sales volume",
              "S23": "Competing shows, city-month", "S26": "Time to sell"}
-    rows = [(names[k.split("/")[1]], v["mean_ic"], v.get("t_ratio")) for k, v in F["signals"].items()
+    rows = [(names[k.split("/")[1]], v["mean_ic"], (v.get("t_ratio"), v.get("artist_t_ratio"))) for k, v in F["signals"].items()
             if k.startswith("forecast/") and k.endswith("/h7") and isinstance(v, dict) and k.split("/")[1] in names
             and v.get("mean_ic") is not None and (v.get("weeks") or 0) >= 5]
     rows.sort(key=lambda r: r[1])
     fig, ax = plt.subplots(figsize=(7, 4.6))
     ax.barh([r[0] for r in rows], [r[1] for r in rows], color=BLUE, height=0.6)
     hi = max(abs(r[1]) for r in rows)
-    ax.set_xlim(-hi * 1.15, hi * 1.6)
+    ax.set_xlim(-hi * 1.15, hi * 2.1)
     for i, (_, ic, t) in enumerate(rows):  # t-ratios in one column on the right, clear of the bars
-        ax.text(hi * 1.25, i, f"t {t}", va="center", ha="left", color=INK2, fontsize=8)
+        fmt = lambda x: "n/a" if x is None else f"{x:.1f}".replace("-", "−")
+        ax.text(hi * 1.25, i, f"t {fmt(t[0])} (artist {fmt(t[1])})", va="center", ha="left", color=INK2, fontsize=8)
     ax.axvline(0, color=INK2, linewidth=0.8)
     ax.set_xlabel("Weekly rank correlation with next week's price change\n(after removing the usual lifecycle path)")
     ax.set_title("Signals vs next week's price move", color=INK, loc="left")

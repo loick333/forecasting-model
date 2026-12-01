@@ -14,7 +14,7 @@ def toy_panel():
     rows = []
     for i, day in enumerate(d):
         origin = "series" if i < 10 else "snapshot"  # source switch on day 10
-        rows.append({"event_id": 1, "day": day, "median": 100 + i, "listings": 50 + i, "origin": origin, "mode": "live"})
+        rows.append({"event_id": 1, "day": day, "median": 100 + i, "floor": 60 + i, "listings": 50 + i, "origin": origin, "mode": "live"})
     return pd.DataFrame(rows)
 
 
@@ -50,3 +50,12 @@ def test_asof_treats_stale_values_as_missing():
     daily = pd.DataFrame({"entity_id": 1, "metric": "m", "date": [pd.Timestamp("2026-10-01")], "value": [5.0]})
     left = pd.DataFrame({"performer_id": [1], "metric": ["m"], "day": [pd.Timestamp("2026-11-20")]})
     assert np.isnan(_asof(daily, left, 7).iloc[0])
+
+
+def test_asof_lag_is_enforced_leaky_fixture_must_differ():
+    """Deliberately leaky fixture: with lag 0 the value of origin day itself is visible; with lag 7 it must not be."""
+    daily = pd.DataFrame({"entity_id": 1, "metric": "m",
+                          "date": pd.date_range("2026-11-01", periods=30, freq="D"), "value": np.arange(30.0)})
+    left = pd.DataFrame({"performer_id": [1], "metric": ["m"], "day": [pd.Timestamp("2026-11-20")]})
+    leaky, safe = _asof(daily, left, 0).iloc[0], _asof(daily, left, 7).iloc[0]
+    assert leaky == 19.0 and safe == 12.0

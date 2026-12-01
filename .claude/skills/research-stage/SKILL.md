@@ -35,7 +35,7 @@ Read first, and only these: `RESEARCH_PROGRAMME.md` (the stage and its gate), `d
 - **The 1-day horizon** serves mainly the driver track (many zero changes).
 
 ## Commands
-- Dash check: `Get-ChildItem -Recurse -File -Include *.md,*.py | ? { $_.FullName -notmatch '\\docs\\context\\|\\data\\|\\.venv\\' } | Select-String "[—–]"`. It must find nothing.
+- Dash check: `Get-ChildItem -Recurse -File -Include *.md,*.py | ? { $_.FullName -notmatch '\\docs\\context\\|\\data\\|\\.venv\\' } | Select-String "[\u2014\u2013]"`. It must find nothing.
 - Data guard: before committing, `git diff --cached --name-only` must not list `.env` or anything under `data/`.
 - Background runs: scripts over about 2 minutes go with `run_in_background`. Wait for the notification; don't poll.
 

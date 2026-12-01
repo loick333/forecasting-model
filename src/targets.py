@@ -39,9 +39,9 @@ def event_frame(raw: Path, split_csv: Path = Path("research/002-data-pull/sample
 
 def targets(panel: pd.DataFrame, horizons=(1, 7, 14)) -> pd.DataFrame:
     """Same-source log changes of the median (and listings) from each origin day to t + h."""
-    base = panel[["event_id", "day", "median", "listings", "origin", "mode"]]
-    tgt = panel[["event_id", "day", "median", "listings", "origin"]].rename(
-        columns={"day": "day_t", "median": "median_t", "listings": "listings_t", "origin": "origin_t"})
+    base = panel[["event_id", "day", "median", "floor", "listings", "origin", "mode"]]
+    tgt = panel[["event_id", "day", "median", "floor", "listings", "origin"]].rename(
+        columns={"day": "day_t", "median": "median_t", "floor": "floor_t", "listings": "listings_t", "origin": "origin_t"})
     out = []
     for h in horizons:
         found = None
@@ -53,6 +53,7 @@ def targets(panel: pd.DataFrame, horizons=(1, 7, 14)) -> pd.DataFrame:
                 m = m[m["_merge"] == "left_only"].drop(columns="_merge")
             found = m if found is None else pd.concat([found, m], ignore_index=True)
         found = found.assign(h=h, y=np.log(found["median_t"] / found["median"]),
+                             y_floor=np.log(found["floor_t"] / found["floor"]),
                              dlistings=np.log(found["listings_t"] / found["listings"]))
         out.append(found)
     T = pd.concat(out, ignore_index=True)

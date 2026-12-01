@@ -200,3 +200,37 @@ Decision:
 Evidence: `research/003-signal-identification/outputs/2026-11-29/explore_facts.json`.
 Reversible: yes.
 Loick review: recommended (item 5)
+
+### D-034 | 2026-12-01 | 003-signal-identification / revisions after referee report v0.4 (refines D-033)
+Decision:
+1. **Artist dependence.** Every IC is also reported on artist-level cross-sections: one row per artist per date, at least 20 artists. This is now the more conservative reading, because the median artist has several events per cross-section. At 2 weeks, a Newey-West t (1 lag) is reported for the overlap of Monday origins.
+2. **Effect size.** Each statistic reports the change, in points, per one-standard-deviation move of the signal, for comparison with the materiality bar of 0.25 points (D-031).
+3. **One-day-earlier variants of S18 and S19** (`S18_skip`, `S19_skip`), so that the signal and the target don't share the day-t price.
+4. **Listings driver.** dS06 is also tested against the change in the cheapest ask. Its IC is about as strong (−0.17 to −0.18), so the cheapest ask doesn't isolate the mechanical part. The remedy for Stage 3 is a listing-level split of AQ listing changes into new, removed and repriced, once enough AQ history exists. Until then dS06 is reported as "driver, possibly mechanical". This supersedes D-033 item 5's remedy.
+5. **Lifecycle reference** is the day nearest 30, preferring 30 itself (401 of 424 events). The plateau's explanation is corrected: 12% to 22% of events sit exactly at the reference price on any given day between 19 and 43 days, with rises and falls balanced around them.
+6. **Seat quality.** Rows are compared within the same section and day, as well as within the event-day.
+7. **Ask-to-trade.** The ratio counts priced sales only, and it is read as **mostly selection** (which tickets sell), not as a discount on a given listing.
+8. **Base measures fixed for G2** (completing D-032):
+   - **S04:** the 4-week growth of 7-day Wikipedia sums. The 1-week version is a secondary variant only, and decay uses S04 4-week.
+   - **S03:** the mean of the 4-week growths of Spotify followers, Instagram followers, YouTube subscribers and TikTok followers, requiring at least 2 of the 4. Spotify followers and YouTube subscribers correlate at 0.69. That gets checked before Stage 3 builds the index.
+   - **S12:** the log of the Ticketmaster minimum face value.
+   - **S13:** a US dummy.
+   - **S14:** the GA share of the event-day's completed sales.
+   - **S15:** the within-section row premium on completed sales.
+   - **S24:** month-of-show dummies.
+9. **Stage 3 list.** The register now carries `to-test` or `not estimable yet` for every signal (`research/SIGNAL_REGISTER.md`, "Stage 3 list").
+10. **K handling, stated exactly.** K rows are read from disk with the full tables and dropped before any computation. The code asserts that the targets contain only X events. No K row enters any statistic.
+11. **Trials.** 72 ledger rows (52 of them also with a raw-change IC) plus 12 extra decay statistics. The first run behind D-033 item 4 is logged as superseded: the only statistics that changed were the S21 correlations.
+12. **Known limits, stated in the paper:**
+    - S20, S26, S11 and S21 use everything dated on Toronto day t, which can overlap the 1-day target window;
+    - S23 counts every event in the snapshot, including ones announced after the origin;
+    - S20 has a structural break on Nov 6, when StubHub sales start.
+Evidence: `research/003-signal-identification/outputs/2026-11-29/explore_facts.json`; `papers/WP-1-data/referee-v0.4.md`.
+Reversible: yes.
+Loick review: recommended
+
+### D-035 | 2026-12-01 | Correction to D-034 item 5
+Decision: the share of events sitting exactly at the reference price between 43 and 19 days before the show (day 30 excluded) is **12% to 37%**, not 12% to 22%. The median is exactly zero on every day from 43 to 12 days except 17, 18 and 21.
+Evidence: `research/003-signal-identification/outputs/2026-11-29/lifecycle.csv`.
+Reversible: n/a.
+Loick review: no
