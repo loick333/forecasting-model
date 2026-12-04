@@ -72,13 +72,16 @@ def test_skip_variants_use_only_the_day_before():
     assert np.isnan(first_snap["S18_skip"])
 
 
-def test_s20_coverage_never_depends_on_later_sales():
-    """S20 at origin t must not change when sales dated after t are added (D-049)."""
-    import importlib
-    sig = importlib.import_module("src.signals")
-    sales = pd.DataFrame({"event_id": [1, 1], "d": pd.to_datetime(["2026-11-05", "2026-11-20"])})
-    first = sales.groupby("event_id")["d"].min()
-    early = sales[sales["d"] <= "2026-11-10"].groupby("event_id")["d"].min()
-    O = pd.DataFrame({"event_id": [1, 1], "day": pd.to_datetime(["2026-11-03", "2026-11-08"])})
-    assert ((O["day"] >= O["event_id"].map(first)) == (O["day"] >= O["event_id"].map(early))).all()
-    assert "first_sale" in open(sig.__file__, encoding="utf-8").read()
+def test_s20_never_uses_sales_after_the_origin():
+    """Calls the production code: adding sales dated after t must not change S20 or S26 at t (D-049)."""
+    from src.signals import sales_window_features
+    O = pd.DataFrame({"event_id": [1, 1, 2], "day": pd.to_datetime(["2026-11-03", "2026-11-08", "2026-11-08"]), "listings": [10.0, 10.0, 20.0]})
+    past = pd.DataFrame({"event_id": [1], "d": pd.to_datetime(["2026-11-05"]), "hrs": [5.0]})
+    future = pd.DataFrame({"event_id": [1, 2], "d": pd.to_datetime(["2026-11-20", "2026-11-20"]), "hrs": [9.0, 9.0]})
+    a = sales_window_features(O, past)
+    b = sales_window_features(O, pd.concat([past, future], ignore_index=True))
+    pd.testing.assert_series_equal(a["S20"], b["S20"])
+    pd.testing.assert_series_equal(a["S26"], b["S26"])
+    assert np.isnan(a.loc[0, "S20"])          # before event 1's first sale: missing, not zero
+    assert np.isclose(a.loc[1, "S20"], 0.1)    # one sale in (Nov 1, Nov 8] over 10 listings
+    assert np.isnan(b.loc[2, "S20"])           # event 2 sells only later: still missing at Nov 8

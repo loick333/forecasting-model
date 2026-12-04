@@ -441,3 +441,25 @@ Decision: with S20's coverage corrected (D-049), S20 at 2 weeks is +1.58 points 
 Evidence: `research/004-hypothesis-tests/outputs/2026-11-29/tests_facts.json` (rerun after D-049).
 Reversible: yes.
 Loick review: given
+
+### D-051 | 2026-12-04 | 005-features / revisions after referee report v0.1 (WP-3 Part A)
+Decision:
+1. **"Point in time" is qualified everywhere as "on observation dates".**
+   - **The fact:** the backfilled archive was collected on or after 2026-11-17. The median daily-series row was fetched 19 days after its date (31 for the Vivid rows), and 100% of series and sales rows dated on or before 2026-11-10 were fetched on or after 2026-11-17.
+   - **What the test proves:** the code uses no later-dated row. It doesn't prove that the values were knowable on their dates.
+   - **In the live window,** 735 of 942 Vivid series rows dated 2026-11-18 to 2026-11-20 were fetched after 2026-11-20, and the panel prefers them to the same-day snapshot.
+   - **What follows:** this is now stated in WP-3, REPORT and WP-2's limitations, with the numbers in `features_facts.json` (`fetch_vs_observation`). A fetch-time test inside the live window is a Stage 7 item.
+2. **Catalogue wording:**
+   - 27 features from passing signals, plus 5 S20 features kept for the record and marked `usable_in_models = False`;
+   - the traceability check is stated as G4's rule: every feature usable in a model traces to a hypothesis that passed G3 (asserted in code).
+3. **Corrections to the log:**
+   - D-048's "at most 7.97 before combining" was the value before the D-049 fix; after it, 7.29;
+   - the Stage 3 re-estimates after D-049 cover 24 rows, not 22;
+   - the first Stage 4 diagnostics run (same IDs E-943 to E-1038, before D-049) is superseded.
+4. **The S20 window logic** is moved into `sales_window_features` in `src/signals.py`, with no change in output: the diagnostics and the truncation-test results are byte-identical. A unit test now calls it with later-dated sales added.
+5. **Questions for the owner** (added to Q-007's follow-up):
+   - is `fetched_at` the first fetch or the last update?
+   - is the backfill limited to shows still tracked on 2026-11-17 (survivors)?
+Evidence: `papers/WP-3-models/referee-v0.1.md`.
+Reversible: yes.
+Loick review: no

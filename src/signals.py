@@ -100,17 +100,7 @@ def signal_frame(raw: Path, panel: pd.DataFrame, ev: pd.DataFrame, origins: pd.D
     sa = pd.read_parquet(raw / "ticker_sales.parquet", columns=["event_id", "sold_at", "listed_at", "quantity"])
     sa["d"] = sa["sold_at"].dt.tz_convert("America/Toronto").dt.tz_localize(None).dt.normalize()
     sa["hrs"] = (sa["sold_at"] - sa["listed_at"]).dt.total_seconds() / 3600
-    keys = O[["event_id", "day"]].drop_duplicates()
-    win = pd.concat([keys.assign(d=keys["day"] - pd.Timedelta(days=k)).merge(sa, on=["event_id", "d"]) for k in range(7)],
-                    ignore_index=True)  # sales dated in (t - 7, t], joined day by day instead of all sales then filtered
-    agg = win.groupby(["event_id", "day"]).agg(n_sales=("d", "size"), hrs=("hrs", "median")).reset_index()
-    O = O.merge(agg, on=["event_id", "day"], how="left")
-    # Covered from the event's first recorded sale on (point in time, D-049). The earlier rule used whether the
-    # event EVER had a sale in the snapshot, which looked ahead.
-    first_sale = sa.groupby("event_id")["d"].min()
-    covered = O["day"] >= O["event_id"].map(first_sale)
-    O["S20"] = np.where(covered, O["n_sales"].fillna(0) / O["listings"], np.nan)
-    O["S26"] = O["hrs"]
+    O = sales_window_features(O, sa)
 
     # AQ discount vs Vivid median (event level, dollars; Toronto fetch date)
     sn = pd.read_parquet(raw / "ticker_snapshots.parquet", columns=["event_id", "fetched_at", "aq_get_in"]).dropna()
@@ -165,3 +155,19 @@ def skip_variants(panel: pd.DataFrame, Sg: pd.DataFrame) -> pd.DataFrame:
     S["S18_skip"] = np.where(ok, np.log(S["m1"] / S["m8"]), np.nan)
     S["S19_skip"] = np.where(S["o1"] == S["origin"], np.log(S["m1"] / S["f1"]), np.nan)
     return S.drop(columns=["m1", "f1", "o1", "m8", "o8"])
+
+
+def sales_window_features(O: pd.DataFrame, sa: pd.DataFrame) -> pd.DataFrame:
+    """S20 (7-day completed sales / listings) and S26 (median hours to sell) at each origin, from sales with
+    Toronto date d in (t - 7, t]. S20 exists from the event's first recorded sale on or before t (D-049): an event
+    with no sale yet is missing, not zero. Only sales dated on or before t are used."""
+    keys = O[["event_id", "day"]].drop_duplicates()
+    win = pd.concat([keys.assign(d=keys["day"] - pd.Timedelta(days=k)).merge(sa, on=["event_id", "d"]) for k in range(7)],
+                    ignore_index=True)  # sales dated in (t - 7, t], joined day by day instead of all sales then filtered
+    agg = win.groupby(["event_id", "day"]).agg(n_sales=("d", "size"), hrs=("hrs", "median")).reset_index()
+    O = O.merge(agg, on=["event_id", "day"], how="left")
+    first_sale = sa.groupby("event_id")["d"].min()
+    covered = O["day"] >= O["event_id"].map(first_sale)
+    O["S20"] = np.where(covered, O["n_sales"].fillna(0) / O["listings"], np.nan)
+    O["S26"] = O["hrs"]
+    return O

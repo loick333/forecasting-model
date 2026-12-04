@@ -1,6 +1,6 @@
 """Stage 4 feature engineering (research/005-features/PLAN.md, D-047).
 
-Run from the repo root (about 5 minutes):
+Run from the repo root (about 3 minutes):
     .venv\\Scripts\\python -W ignore research\\005-features\\features.py 2026-11-29
 Writes outputs/<date>/: features_facts.json, feature_catalogue.csv, feature_diagnostics.csv, feature_correlations.csv.
 """
@@ -87,10 +87,37 @@ def main(date: str) -> None:
                          "artists": int(g.loc[g[f].notna(), "performer_id"].nunique())} for h, g in F.groupby("h")}
         cat.append({"feature": f, "signal": sig, "hypothesis": hyp, "g3_status": G3[sig], "family": fam, "formula": formula,
                     "point_in_time": pit, "default": f in DEFAULT_FORECAST + DEFAULT_DRIVER,
+                    "usable_in_models": sig != "S20",  # S20 rejected at G3 (D-050): its variants are kept for the record only
                     **{f"{h}_{k}": v for h, d in cov.items() for k, v in d.items()}})
     C = pd.DataFrame(cat)
     C.to_csv(out / "feature_catalogue.csv", index=False)
-    R["catalogue"] = {"features": len(C), "default": C.loc[C["default"], "feature"].tolist()}
+    R["catalogue"] = {"features": len(C), "from_passing_signals": int(C["usable_in_models"].sum()),
+                      "kept_for_record_rejected_S20": int((~C["usable_in_models"]).sum()), "default": C.loc[C["default"], "feature"].tolist()}
+    assert C.loc[C["default"], "usable_in_models"].all(), "G4: a default feature traces to a rejected signal"
+    one_week = F[F["h"] == 7]
+    cc = one_week.dropna(subset=DEFAULT_FORECAST + DEFAULT_DRIVER)
+    cf = one_week.dropna(subset=DEFAULT_FORECAST)
+    R["complete_cases_h7"] = {"rows_total": len(one_week), "artists_total": int(one_week["performer_id"].nunique()),
+                              "forecast_set_rows": len(cf), "forecast_set_artists": int(cf["performer_id"].nunique()),
+                              "forecast_and_driver_rows": len(cc), "forecast_and_driver_artists": int(cc["performer_id"].nunique())}
+    # Observation date vs fetch date (referee v0.1 major 1): the truncation test uses observation dates
+    s = pd.read_parquet(raw / "ticker_series_daily.parquet", columns=["source", "day", "fetched_at"])
+    s["day"] = pd.to_datetime(s["day"])
+    s["fd"] = s["fetched_at"].dt.tz_convert("America/Toronto").dt.tz_localize(None).dt.normalize()
+    sa = pd.read_parquet(raw / "ticker_sales.parquet", columns=["sold_at", "fetched_at"])
+    sa["sd"] = sa["sold_at"].dt.tz_convert("America/Toronto").dt.tz_localize(None).dt.normalize()
+    sa["fd"] = sa["fetched_at"].dt.tz_convert("America/Toronto").dt.tz_localize(None).dt.normalize()
+    vs = s[s["source"] == "vs"]
+    live = vs[(vs["day"] >= "2026-11-18") & (vs["day"] <= "2026-11-20")]
+    R["fetch_vs_observation"] = {
+        "series_median_lag_days": float((s["fd"] - s["day"]).dt.days.median()),
+        "vivid_series_median_lag_days": float((vs["fd"] - vs["day"]).dt.days.median()),
+        "sales_median_lag_days": float((sa["fd"] - sa["sd"]).dt.days.median()),
+        "share_fetched_on_or_after_2026_11_17": {D: {"series": round(float((s.loc[s["day"] <= D, "fd"] >= "2026-11-17").mean()), 4),
+                                                     "sales": round(float((sa.loc[sa["sd"] <= D, "fd"] >= "2026-11-17").mean()), 4),
+                                                     "series_rows": int((s["day"] <= D).sum()), "sales_rows": int((sa["sd"] <= D).sum())}
+                                                 for D in ("2026-10-15", "2026-11-10")},
+        "vivid_series_rows_2026_11_18_to_20": len(live), "of_which_fetched_after_2026_11_20": int((live["fd"] > "2026-11-20").sum())}
 
     # ---------- Correlations and the combine rule ----------
     U = F[F["h"] == 7].drop_duplicates(["event_id", "day"])

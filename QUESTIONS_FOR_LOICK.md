@@ -52,6 +52,7 @@ Question:
 Why it matters: (1) decides whether the two-source splice (D-027) is permanent. (2) decides whether S25 can be tested.
 Default meanwhile: splice both sources and report by source; S25 stays "partial".
 Status (2026-11-29): held by Loick, not sent yet.
+Follow-up (2026-12-04, D-051): two more questions for the owner. (3) In `ticker_series_daily` and `ticker_sales`, is `fetched_at` the first fetch or the last update? (4) Was the 2026-11-17 backfill limited to shows still tracked that day (survivors only)? Both decide how far the backfilled history can be trusted as point in time.
 Related: D-027, D-028
 
 ### Q-008 | 2026-11-29 | Data requests from Loick for the owner

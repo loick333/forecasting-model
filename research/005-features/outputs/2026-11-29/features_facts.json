@@ -3,6 +3,8 @@
   "origin_rows_for_cross_sections": 98380,
   "catalogue": {
     "features": 32,
+    "from_passing_signals": 27,
+    "kept_for_record_rejected_S20": 5,
     "default": [
       "S19_R",
       "S02_R",
@@ -13,6 +15,35 @@
       "S18_r1_R",
       "S18_r7_R"
     ]
+  },
+  "complete_cases_h7": {
+    "rows_total": 11836,
+    "artists_total": 223,
+    "forecast_set_rows": 4376,
+    "forecast_set_artists": 128,
+    "forecast_and_driver_rows": 4358,
+    "forecast_and_driver_artists": 128
+  },
+  "fetch_vs_observation": {
+    "series_median_lag_days": 19.0,
+    "vivid_series_median_lag_days": 31.0,
+    "sales_median_lag_days": 6.0,
+    "share_fetched_on_or_after_2026_11_17": {
+      "2026-10-15": {
+        "series": 1.0,
+        "sales": 1.0,
+        "series_rows": 74258,
+        "sales_rows": 1578
+      },
+      "2026-11-10": {
+        "series": 1.0,
+        "sales": 1.0,
+        "series_rows": 214545,
+        "sales_rows": 13380
+      }
+    },
+    "vivid_series_rows_2026_11_18_to_20": 942,
+    "of_which_fetched_after_2026_11_20": 735
   },
   "combine_rule": {
     "pairs_abs_rho_ge_0.7": [

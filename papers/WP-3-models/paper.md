@@ -1,8 +1,8 @@
 # WP-3: Explainable models of resale price changes. Part A: features (Stage 4)
 
-**Bas-Canada Research Unit, Working Paper 3** · Part A, version 0.1 (draft) · 2026-12-04
-**Principal investigator:** Loick · **Prepared by:** lead researcher (Claude Code) · **Referee report:** `referee-v0.1.md` (to come)
-**Data:** snapshot 2026-11-29 · **Plan:** `research/005-features/PLAN.md` (commit `902b661`, before any result) · **Rerun:** `.venv\Scripts\python -W ignore research\005-features\features.py 2026-11-29` (about 3 minutes) and `pit_check.py` (about 5 minutes)
+**Bas-Canada Research Unit, Working Paper 3** · Part A, version 0.2 (draft, after referee report v0.1) · 2026-12-04
+**Principal investigator:** Loick · **Prepared by:** lead researcher (Claude Code) · **Referee report:** `referee-v0.1.md` (minor revision), answered in `response-v0.1.md`
+**Data:** snapshot 2026-11-29 · **Plan:** `research/005-features/PLAN.md` (commit `902b661`, before any result) · **Rerun:** `.venv\Scripts\python -W ignore research\005-features\features.py 2026-11-29` (about 3 minutes) and `pit_check.py` (about 5 to 8 minutes)
 **Numbers:** from `research/005-features/outputs/2026-11-29/` (`features_facts.json`, `feature_catalogue.csv`, `feature_diagnostics.csv`, `pit_check.json`). Parts B and C (in-sample and out-of-sample models, Stages 5 and 6) will be added to this paper.
 
 ---
@@ -14,7 +14,7 @@
 **Bottom line.**
 - The signals that passed G3 are now 8 clean model inputs ("features"), fixed by a rule written before any result.
 - Every feature passed the automated checks:
-  - none uses information from after the forecast date;
+  - none uses data **dated** after the forecast date. That's checked on the dates printed on the data. Most of the history was collected later, on or after November 17, and dated back (section A4), so this proves the code is clean, not that every value was available in real time;
   - none is a near-duplicate of another;
   - each traces to a signal you passed.
 - **On its first run, the look-ahead check failed,** and it found a real flaw in the sales-volume signal. That flaw had been in our code since Stage 2. Fixing it removed sales volume from the list (your decision, D-050).
@@ -34,7 +34,7 @@
 
    For explaining (drivers): listing growth and follower growth in the same window.
 
-   Each is "neutralized": compared only with shows observed on the same day, at the same point of their countdown and in the same venue size class, so it can't secretly encode the countdown or a market-wide move.
+   The forecast features are "neutralized": compared only with shows observed on the same day, at the same point of their countdown and in the same venue size class, so they can't secretly encode the countdown or a market-wide move. The longer-term index is a z-score within the day. The two drivers are "normalized" (z-scores among shows at the same point of their countdown, on the same day).
 3. **Your autoregressive request (D-039) is in.**
    - **Which terms:** the 1-, 7- and 14-day moves, and the price against its own 4-week average.
    - **Merged:** the 14-day move and the 4-week level moved together (correlation 0.84), so the rule merged them into one index.
@@ -54,6 +54,8 @@
 
 ## How to read this paper (primer)
 
+- **The price:** as in WP-2, the Vivid Seats median ask before fees; a price change is the log change of that median between two dates, from the same Ticker product.
+- **Points:** percentage points of price change per standard deviation of the feature. The materiality bar from G0 is 0.25 points.
 - **Feature:** a signal turned into a model input, with an exact formula and a rule for which data it may use.
 - **Point in time:** a feature at forecast date t may use only data dated on or before t, and audience data a week older still (it has no collection time stamp).
 - **Normalized (N):** turned into a z-score (how many standard deviations from the day's average) among shows at the same point of their countdown, on the same day.
@@ -78,12 +80,12 @@
 
 ## A1. Data and inputs
 
-- **Data:** snapshot 2026-11-29, X+K (244 artists, 1,952 events), add-ons excluded, the same price changes as WP-2.
+- **Data:** snapshot 2026-11-29, X+K (244 artists, 1,952 events), add-ons excluded. The target is the same as WP-2's: the log change of the Vivid Seats median ask before fees, from the same Ticker product at both dates.
 - **Inputs:** the signals that passed G3:
   - forecast: S19, S02 (provisional), S18 (provisional, knife-edge);
   - driver: dS06 (provisional), dS03 (provisional, knife-edge);
   - level: S14 (catalogued for price-level models only).
-- **Cross-sections:** features are computed for every event-day in the price panel, not only rows with a later price change. This matters: if the cross-section at date t were restricted to shows with a price at t + h, normalizing and neutralizing would depend on future data. That was a design error caught before any result.
+- **Cross-sections:** features are computed for every event-day in the price panel, not only rows with a later price change. This matters: if the cross-section at date t were restricted to shows with a price at t + h, normalizing and neutralizing would depend on future data. That was a design error, corrected in `origin_features`.
 
 ## A2. Methods
 
@@ -112,7 +114,7 @@ All transforms are defined in `src/features.py` and fixed in the plan.
 | dS06_N | dS06 (H4) | z-score of the listing change over [t, t+h] within horizon x bucket x date | driver: uses the target window by design | 11,836 | 223 |
 | dS03_N | dS03 (H2) | z-score of the follower change over [t, t+h] within horizon x bucket x date | driver: uses the target window by design | 9,559 | 175 |
 
-The full catalogue (32 features, with coverage at each horizon) is `feature_catalogue.csv`.
+The full catalogue is `feature_catalogue.csv`, with coverage at each horizon. It holds 32 features: 27 from signals that passed G3, plus 5 S20 features kept for the record and marked `usable_in_models = False` (S20 was rejected, D-050).
 
 ## A4. Gate G4
 
@@ -121,7 +123,15 @@ The full catalogue (32 features, with coverage at each horizon) is `feature_cata
    - **Result:** all forecast features match the full-data values for every origin on or before the cutoff, on 38,297, 70,791 and 85,242 event-days respectively. All driver features match on rows whose window ended before the cutoff.
    - **Documented exception:** static tables (events, venues, performer tiers) are as of the snapshot.
    - **The first run failed** for S20 and the artist-size groups (section A5).
-2. **Embargo:** `embargo_mask` keeps a training row only if its target date is on or before the test origin; it has a unit test. Every target date is after its origin (asserted).
+   - **What the test does and doesn't prove** (D-051).
+     - **It proves:** the code uses no row dated after the origin.
+     - **It doesn't prove:** that the rows were *available* on their dates. The archive before 2026-11-17 was backfilled:
+       - **Timing:** 100% of daily-series and sales rows dated on or before 2026-10-15 or 2026-11-10 were fetched on or after 2026-11-17.
+       - **Delay:** the median series row was fetched 19 days after its date (31 days for the Vivid rows used here), and the median sale 6 days after it.
+     - **In the live window:** 735 of 942 Vivid series rows dated 2026-11-18 to 2026-11-20 were fetched after 2026-11-20. The panel prefers them to the same-day snapshot.
+     - **Spreading:** the same-day transforms carry any backfilled value into every other show's feature that day.
+     - **What would settle it:** a test on fetch times inside the live window, planned for Stage 7. It also needs the owner's answer on whether `fetched_at` is the first fetch or the last update (Q-007 follow-up).
+2. **Embargo:** `embargo_mask` keeps a training row only if its target date is on or before the test origin; it has a unit test. Every target date is after its origin (asserted). At Stage 4 this is a helper and a check on targets. The embargo is applied for real in Stage 5's walk-forward fits.
 3. **VIF** on the default set, with bucket and tier controls (complete cases):
 
 | Horizon | Rows | S19_R | S02_R | S18_r1_R | S18_r7_R | S18_long_idx | S02xSmall |
@@ -132,7 +142,7 @@ The full catalogue (32 features, with coverage at each horizon) is `feature_cata
 
    Driver VIF (1 week, 9,559 rows): dS06_N 1.00, dS03_N 1.01. Before the combine rule, the maximum was 7.29 (7.97 before the D-049 fix).
 
-4. **Traceability:** every catalogue row names its register signal, hypothesis and G3 status.
+4. **Traceability:** every feature usable in a model traces to a hypothesis that passed G3 (G4's rule, asserted in code for the default set). The 5 S20 features are kept for the record only and can't enter a model.
 
 ## A5. The look-ahead the test found (D-049, D-050)
 
@@ -144,10 +154,18 @@ The full catalogue (32 features, with coverage at each horizon) is `feature_cata
      - no other verdict changed, and other adjusted p-values moved by at most 0.019 (WP-2 v0.5).
    - **Loick's decision:** reject S20 at G3 (D-050).
 2. **Artist-size terciles** were computed over the artists in the sample, so they shifted with the sample. They are now computed over the whole platform tier table.
+3. **Two remarks on the fix:**
+   - **The first-sale rule selects on demand:** S20 now exists only for shows that have already sold once.
+   - **Two constructions of S20_prev:**
+     - the base column comes from the Stage 3 frame (2-week origins only);
+     - its R and N variants come from the origin frame, shifted by a day (every event-day);
+     - they agree on all 1,593 overlapping 2-week rows.
+
+   Neither matters for modelling: S20 is out (D-050).
 
 ## A6. Diagnostics (descriptive; trials E-943 to E-1038)
 
-The Stage 3 headline regression for each feature: points per standard deviation (t), X+K. These numbers are **not** used to choose features.
+The Stage 3 headline regression for each feature: points of price change per standard deviation of the feature (t), X+K. The materiality bar is 0.25 points. These numbers are **not** used to choose features.
 
 | Feature | Default | 1 day | 1 week | 2 weeks |
 |---|---|---|---|---|
@@ -174,15 +192,19 @@ The Stage 3 headline regression for each feature: points per standard deviation 
 - **The 1-day move** matters only at 1 day.
 - **Follower change (dS03_N)** is weak once each show is compared only with others that day (t 1.4).
 - **The H6 interaction** is weak (t 1.9). The data-informed size interaction is clearer (t 3.7), but it was suggested by the data, so it gets no credit here.
-- **Coverage:** a model using every default feature on complete cases keeps 4,376 of the 11,836 one-week rows. Spotify growth (175 artists) and the longer-term index (which needs 14 days of history) limit it. Stage 5 must handle missing values explicitly.
+- **Coverage:** on complete cases, the 6 forecast features keep 4,376 of the 11,836 one-week rows; with the two drivers too, 4,358 rows from 128 of the 223 artists. Spotify growth (175 artists) and the longer-term index (which needs 14 days of history) limit it. Stage 5 must handle missing values explicitly.
 
 ## A7. Limitations
 1. **The backfill clock.** Observation dates are the point-in-time clock, but backfilled series were fetched later. The collection-mode caveat of WP-2 stands.
-2. **Static tables** (event dates, venue capacity, artist size) are as of the snapshot.
+2. **Static tables** (event dates, venue capacity, artist size) are as of the snapshot. That makes the data-informed S02 × size feature not point in time; it isn't in the default set.
 3. **Neutralizing removes the market-wide level** of each signal. If that level carried information, it is lost to the default set (the B variants keep it).
 4. **The diagnostics are in-sample,** on the development window, and repeat Stage 3's test 96 times across variants. They are counted as trials, not evidence.
+5. **Clocks:** audience signals are dated by UTC day but truncated by Toronto day in the test. That's harmless with the 7-day lag.
 
 ## Appendix
 - **Decisions:** D-039 (autoregressive terms), D-047 (Stage 4 choices), D-048 (combine rule), D-049 (look-ahead fix), D-050 (S20 rejected).
 - **Code:** `src/features.py`, `research/005-features/features.py`, `pit_check.py`.
-- **Tests:** `tests/test_features.py` (including a leaky fixture for the same-date transforms) and the S20 test in `tests/test_targets_signals.py`. 22 tests pass.
+- **Tests:**
+  - `tests/test_features.py`, including a date-locality test for the same-date transforms: changing a later date's data mustn't change earlier values;
+  - the S20 test in `tests/test_targets_signals.py`, which calls the production function with later-dated sales added;
+  - 22 tests pass.

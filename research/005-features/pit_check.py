@@ -5,7 +5,7 @@ t <= D, with the full-data features. Forecast features must match exactly (NaN e
 Driver features are compared on rows whose target window ended by D - 1 (the +-1 day target rule).
 Static tables (events, venues, performer tiers) are as of the snapshot: a documented exception.
 
-Run from the repo root (about 10 minutes):
+Run from the repo root (about 5 to 8 minutes):
     .venv\\Scripts\\python -W ignore research\\005-features\\pit_check.py 2026-11-29
 Writes outputs/<date>/pit_check.json. Truncated copies go to data/tmp/ (never committed).
 """
