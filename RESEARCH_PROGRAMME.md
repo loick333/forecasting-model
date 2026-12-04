@@ -183,12 +183,21 @@ Every stage has the same parts: **inputs → work → outputs → gate**. At a g
 
 ---
 
-## 6. Publications: the working-paper series
+## 6. Publications: one research report, by stage (D-052)
 
-Each paper follows `docs/templates/WORKING_PAPER.md`. Each one has a **one-page non-technical summary for the team** at the top, then an academic body (abstract, literature, data, methods with equations, results with standard errors, robustness, limitations, references). A referee report comes with every version.
+From 2026-12-04, the research is written up as **one report**, `papers/report/report.md`. It replaces the working-paper series as the document to read. Its structure, at Loick's request:
+- an **abstract for the whole report**, then a plain-language **summary for the team**;
+- **one section per stage**, numbered by stage (Section 1 = Stage 1, and so on). Each opens with **its own abstract**, then lettered subsections (1.A, 1.B ...);
+- **descriptive data sources**: vendor, website, what each table holds, granularity, history and quirks;
+- **appendices**: a glossary, **pictures of what each table looks like**, the table inventory, the signal register, decisions and trials, the review history, and reproducibility.
 
-| Paper | Title (working) | Stages | Answers |
-|---|---|---|---|
+**How it is built.** The report is assembled by `scripts/build_report.py` from section sources in `papers/report/src/`. Tables are copied from the stage outputs and verified papers by placeholders, never retyped. The table pictures and figures come from `scripts/table_pictures.py` and `scripts/report_figures.py`. Each new stage adds a section (and updates the front abstract and summary), and a referee report comes with every version.
+
+**The working papers** (`papers/WP-1-data`, `WP-2-tests`, `WP-3-models`) stay as the record of how each stage was reviewed, with their referee reports and responses.
+- **Versions:** v0.x are drafts, and **v1.0 is the version Loick signs off** for the team.
+- **Format:** Markdown with LaTeX equations (GitHub renders them), exportable to the vault or to PDF on request.
+
+---|---|---|---|
 | **WP-1** | The resale ticket market in the Bas-Canada data: sources, coverage and stylized facts | 1, 2 | What the data can and can't tell us; the lifecycle, volatility and the ask-to-trade gap |
 | **WP-2** | Which signals move resale prices? Pre-registered hypothesis tests | 2, 3 | Q1, Q2 |
 | **WP-3** | Explainable models of resale price changes: in-sample and out-of-sample evidence | 4, 5, 6 | Q3, Q4, Q5 |

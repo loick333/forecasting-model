@@ -463,3 +463,17 @@ Decision:
 Evidence: `papers/WP-3-models/referee-v0.1.md`.
 Reversible: yes.
 Loick review: no
+
+### D-052 | 2026-12-04 | Publications: one research report, by stage (Loick)
+Decision: at Loick's request, the working papers are replaced by **one report**, `papers/report/report.md`.
+- **Structure:**
+  - an abstract for the whole report;
+  - one section per stage, each with its own abstract and lettered subsections;
+  - descriptive data sources;
+  - appendices with pictures of each data table, the table inventory, the register, decisions and trials, the review history and reproducibility.
+- **Why:** WP-1 had grown a "Memo 2" above "Memo 1" and held Stages 1 and 2 under a name that said "data", which was confusing.
+- **How it's built:** from section sources by `scripts/build_report.py`, with tables copied from verified outputs. The WPs stay as the review record. `RESEARCH_PROGRAMME.md` section 6 and the pi-memo skill are updated.
+- **The example he gave** (an Imperial College MSc thesis) returned HTTP 403 to automated reading, so the structure follows his description and standard thesis conventions.
+Evidence: Loick's messages of 2026-12-04.
+Reversible: yes.
+Loick review: given (the request); the report itself at v1.0
