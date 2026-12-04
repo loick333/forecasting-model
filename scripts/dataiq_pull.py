@@ -215,6 +215,15 @@ def history():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
+    # one process at a time (D-056): an exclusive lock file, removed on exit
+    import atexit, os
+    lock = OUT / "pull.lock"
+    try:
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        os.write(fd, str(os.getpid()).encode()); os.close(fd)
+    except FileExistsError:
+        print("STOPPED: another pull holds", lock); sys.exit(3)
+    atexit.register(lambda: lock.unlink(missing_ok=True))
     try:
         {"probe": probe, "artists": artists, "catalogue": catalogue, "history": history}[sys.argv[1]]()
     except StopPull as e:

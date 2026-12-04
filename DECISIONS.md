@@ -505,3 +505,12 @@ Decision: record, as a **question to settle in the Stage 2 rewrite**, that the p
 Evidence: Loick's message of 2026-12-05; report Section 2.D.
 Reversible: yes.
 Loick review: required (the mark price and the fee basis)
+
+### D-056 | 2026-12-05 | Incident: two copies of the DataIQ pull ran at once for 19 minutes
+What happened: a background runner I stopped through the tool kept running after the stop; a second, detached runner started 2 minutes later. Both ran the artist and catalogue phases from 23:16 to 23:35 UTC on 2026-12-04.
+- **Effect:** 307 duplicate requests (of 712 so far), which used part of the 3,000-call cap; the combined rate averaged one call every 1.7 seconds, with up to 4 calls in 3 seconds, **faster than the 3-second rule of D-053**. DataIQ returned no error and no limit header.
+- **Data:** no loss. Duplicate pages are identical requests; the loader removes duplicate rows by id (events, sales) and by show and date (history).
+- **Fix:** the stray process was killed at 23:35 UTC; one process ran from then on. The pull script now takes an exclusive lock file, so a second copy refuses to start.
+Evidence: `data/raw/dataiq-2026-12-05/calls.jsonl` (time stamps, duplicate keys).
+Reversible: n/a.
+Loick review: required (the rate breach should be mentioned if the owner talks to Automatiq)
