@@ -268,3 +268,33 @@ Decision:
 Evidence: `research/004-hypothesis-tests/outputs/2026-11-29/tests_facts.json`, `test_table.csv`.
 Reversible: yes.
 Loick review: required at G3 (items 3 and 6 feed the sign-off)
+
+### D-038 | 2026-12-04 | 004-hypothesis-tests / revision plan after referee report v0.1 (committed before the revised results)
+Decision:
+1. **The headline tests and verdicts don't change.** Everything below is robustness or disclosure, outside the BH family, and every new statistic is a trial.
+2. **New robustness checks**, decided after the referee report and before running them:
+   - **Degrees of freedom:** for each family test, also a p-value with df = (number of origin weeks holding 90% of the test's rows) − 1, and BH over the family on those p-values. A pass that fails under it is flagged "knife-edge".
+   - **Cheapest-ask target:** the forecast passers (S19, S18, S02, S20) against the change in the cheapest ask (`y_floor`), the price nearer to what a buyer pays.
+   - **Origin-date fixed effects** in place of the month control, for every passing signal.
+   - **Live collection only** at 1 day for the passers, reported even under the 4-week coverage rule (live rows start on 2026-11-18), labelled "thin".
+   - **X only**, for every passing signal (the referee asked for it on dS02).
+   - **S19:** with S19 and S19_skip on common rows; with S18 as an added control; and with the target measured from t + 1 (h = 7 and 14), so the target never starts at the day-t median.
+   - **S20** at 2 weeks with sales in (t − 8, t − 1] (the value at origin t − 1).
+   - **Driscoll-Kraay with 5 lags** at 1 day for the passers.
+   - **S14:** floor GA against reserved floor seats, within the event-day.
+3. **Drop rule, committed before seeing the results.** A signal that passes the headline rule is recommended for dropping at G3 if, in any of K only, the fair check or untrimmed, its estimate at the passing horizon has the opposite sign or is below one third of the headline. Applied to every passing signal alike. Loick decides.
+4. **Prior-run label, rule stated.** A signal is "in development only, confirmation only in time" if the register lists `prior-run` as its source, or it is the driver version of such a signal. So S02, S03, S04, S06, S10, S13_us, S18 and the drivers dS02, dS03, dS04 and dS06. This adds dS02, dS03 and dS04 to the label (previously only dS06). K is not called "unseen" for them.
+5. **Trial IDs.** The first run keeps E-247 to E-481. The current run is renumbered from E-482. Its outputs were overwritten, which is now stated in TRIALS.
+6. **Corrections without new tests:**
+   - the dS06 cheapest-ask sentence is removed: the cheapest ask is the price most exposed to a mechanical channel (D-034 item 4);
+   - S14's mechanism is "not separable from location" rather than "not supported";
+   - the pass count follows the mechanical rule, with recommendations given separately;
+   - the break-even model results are reported for all 55 tests;
+   - premia are given as ratios (43.4 log points is 54%);
+   - break-even shares are on all rows;
+   - backfill shares are given at every horizon.
+7. **Stage 2 rerun record (referee question 6):** `explore_facts.json` SHA-256 after the code moves of D-037 item 4: recorded with the revised results.
+8. **Environment:** `linearmodels` 7.1 installed (free, open source) for a Driscoll-Kraay reference test; `requirements.txt` regenerated from the environment (it lacked scipy, statsmodels and pytest).
+Evidence: `papers/WP-2-tests/referee-v0.1.md`.
+Reversible: yes.
+Loick review: recommended (item 3 shapes the G3 recommendations)
