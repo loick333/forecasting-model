@@ -253,3 +253,18 @@ Decision:
 Evidence: `research/003-signal-identification/outputs/2026-11-29/explore_facts.json`; `papers/WP-1-data/referee-v0.5.md`.
 Reversible: yes.
 Loick review: recommended (item 2 sets how G3 reads materiality)
+
+### D-037 | 2026-12-04 | 004-hypothesis-tests / Stage 3 choices and departures
+Decision:
+1. **Design as pre-registered** in `research/004-hypothesis-tests/PLAN.md` (commit `01f6168`, before any result): one regression per signal × horizon × track on X+K (S26 on K only); controls for days-to-show bucket, venue tier and month; winsorized change and signal, the signal standardized; three SEs (artist, two-way artist and week, Driscoll-Kraay), the largest is the headline; Benjamini-Hochberg at q = 0.10 over the pre-specified family.
+2. **Family size is 55, not the 56 planned.** S15 (front-row premium) has 27 artists, under the plan's 30-artist coverage rule, so it is "can't tell" and leaves the family. The first run applied the rule to S14 only, a coding error against the plan; it is fixed and the first run is logged as superseded (TRIALS).
+3. **Added after the first run, robustness only, outside the family:** S14 on GA sales that are not floor or pit standing (`S14_nonfloor`). Reason: 75% of the GA sales in the S14 test are floor or pit sections, so S14 mostly measures location near the stage rather than the registered mechanism (GA tickets trade more easily).
+4. **Shared code, no change in results:**
+   - seat parsing moved from `explore.py` to `src/seats.py`, and the one-day-earlier variants of S18 and S19 to `src/signals.py` (`skip_variants`);
+   - the S20/S26 sales window in `signal_frame` is now joined day by day instead of joining all of a show's sales and then filtering (the X+K run took 40 minutes);
+   - `explore.py` rerun after each change: `explore_facts.json` byte-identical.
+5. **Time profile disclosed:** origins run from 2025-10-27 to 2026-11-28, but about 90% of the rows date from September to November 2026, and about 83% come from backfilled rather than live collection. Mode wasn't a pre-specified robustness split.
+6. **Verdicts are mechanical, from the headline test only.** Robustness results don't change a verdict. Where they disagree, the paper flags the signal and the G3 recommendation says so.
+Evidence: `research/004-hypothesis-tests/outputs/2026-11-29/tests_facts.json`, `test_table.csv`.
+Reversible: yes.
+Loick review: required at G3 (items 3 and 6 feed the sign-off)

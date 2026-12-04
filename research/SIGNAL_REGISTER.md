@@ -90,3 +90,22 @@ H18 to H27 are new hypotheses proposed with this register. H1 to H17 are as in `
 | S26 | Median hours to sell, last 7 days | to-test (data-found standard) | K |
 | S27 | Share of listings cut, last 7 days | not estimable yet (4 days of AQ changes) | K |
 | S08, S16, S17, S22 | | parked | |
+
+## Stage 3 results (2026-12-04; D-037). Pending Loick's G3 sign-off, so statuses above don't change yet
+
+Effects are points of price change per standard deviation at 1 week (headline), from `research/004-hypothesis-tests/outputs/2026-11-29/tests_facts.json`.
+
+| Signal | Track | Stage 3 verdict (pre-registered rule) | 1-week effect (t) | Robustness note |
+|---|---|---|---|---|
+| S19 | forecast | passes | −2.06 (−6.6) | holds on K, within artist, untrimmed, a day earlier |
+| S18 | forecast | passes; prior-run, confirmation only in time | −0.66 (−2.3) | holds on K; stronger within artist |
+| S02 | forecast | passes; prior-run, confirmation only in time | +0.53 (+3.4) | K t 2.3; one-per-artist t 1.8; no effect on break-even probability |
+| S20 | forecast | passes at 2 weeks only | +0.24 (+0.7); 2 weeks +1.04 (+3.2) | fragile: untrimmed t 0.9 at 2 weeks |
+| dS06 | driver | passes; prior-run, confirmation only in time | −2.76 (−5.8) | holds everywhere; possibly partly mechanical |
+| dS03 | driver | passes | +0.53 (+2.4) | K t 1.7; fair check t 2.6 |
+| dS02 | driver | passes (headline only) | +0.37 (+2.9) | fails K (t 0.2) and one-per-artist (t −0.2): recommended drop |
+| S14 | level | passes | +43.4 log points (t 3.2) | 75% floor or pit: measures location, not the registered mechanism |
+| S15 | level | can't tell (27 artists) | +7.2 log points (t 3.9) | |
+| S03, S04_1w, S04_4w, S05, S06, S07, S09, S10, S13_us, S23 | forecast | rejected | | S06 significant at 1 day but below the 0.25-point bar |
+| dS04 | driver | rejected | | |
+| S26 | forecast (K) | rejected | +0.07 (+0.2) | |
