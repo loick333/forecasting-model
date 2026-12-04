@@ -119,6 +119,7 @@ Every stage has the same parts: **inputs → work → outputs → gate**. At a g
   - **Normalize:** standardize each signal within its days-to-show bucket and calendar week, so it doesn't secretly encode the lifecycle or a market-wide move.
   - **Neutralize:** regress the signal on the lifecycle, the market factor and venue tier, and keep the residual. This tests whether the signal is just a known factor in disguise (the article's factor neutralization).
   - **Smooth and difference:** trailing windows and growth rates. For each signal, its decay profile from Stage 2 picks a small set of lags.
+  - **Autoregressive variants of S18** (D-039), if S18 passes G3: the median's own log change over the last 1, 7 and 14 days entered together (an AR(p) form), and the median's level against its own trailing 4-week average. Every variant counts as a trial.
   - **Combine:** build family indices where signals are redundant (e.g. an equal-weight audience-base index, prior-run D-012).
   - **Interact:** only where a hypothesis says so (e.g. growth × venue tier, H6).
 - **Output:** a feature catalogue (definition, formula, point-in-time rule, hypothesis ID, coverage). Every variant counts as a trial.
@@ -136,7 +137,7 @@ Every stage has the same parts: **inputs → work → outputs → gate**. At a g
 
 ### Stage 6. Out-of-sample testing (your Stage 6)
 - **Work:** walk-forward evaluation over the development window (constitution 4.1). Then, **once**, the locked holdout HO-001.
-  - Forecast track: beat both "no change" and the lifecycle curve on the same rows; Diebold-Mariano test; block-bootstrap win share. With more than 3 competing models, also run Hansen's (2005) test for superior predictive ability, so that picking the best model doesn't count as evidence.
+  - Forecast track: beat "no change", the lifecycle curve **and an autoregressive benchmark** (each show's own past changes at 1, 7 and 14 days, with the lifecycle buckets; D-039) on the same rows; Diebold-Mariano test; block-bootstrap win share. With more than 3 competing models, also run Hansen's (2005) test for superior predictive ability, so that picking the best model doesn't count as evidence.
   - Driver track: the coefficients estimated on development keep their sign on the holdout, and each holdout estimate falls within the development confidence interval.
 - **The article's 5 to 10 years can't be had here.** The data spans about a year. The substitute is to report results by segment (venue tier, country, lifecycle stage, collection mode, season), and to say plainly that the evidence covers about one year of market conditions.
 - **Output:** **Working Paper 3**, with in-sample and out-of-sample results side by side.
@@ -149,6 +150,7 @@ Every stage has the same parts: **inputs → work → outputs → gate**. At a g
   - **Regime stability:** results by segment and by collection mode.
   - **Tradability:** does the forecast-track signal still work where the owner actually trades (on-sale week, AQ entry)? This replaces the article's capacity analysis.
   - **Forward test:** each week, commit predictions before outcomes arrive, and score them as deliveries land.
+  - **Daily ranking (the operational goal, D-039):** each morning, after the day's data delivery, score every live show with the frozen model and commit a ranked list of expected price changes, and of the probability of clearing break-even, before the outcomes are known. The forward test is this ranking, scored. It starts in shadow mode (logged, not acted on) and is used for buying only after G7. Its target (buy price vs sell price) is Q-011.
 - **Output:** **Working Paper 4**, then the **Synthesis paper**, which answers the problem statement.
 - **Gate G7 (supervised):** Loick approves the Synthesis for release to the team.
 

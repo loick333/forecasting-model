@@ -3,30 +3,34 @@
 **The full write-up is `papers/WP-2-tests/paper.md`, with the memo to the PI on top.** This report only records the gate.
 
 ## The answer
-On X+K (244 artists, 1,952 events), 17 of 55 pre-registered tests are significant after Benjamini-Hochberg at q = 0.10. By the pre-registered rule:
-- **passes:**
-  - S19, the cheapest-to-median gap (forecast);
-  - S14, GA vs reserved (level; mostly a floor and pit premium);
-  - dS03, follower change (driver);
-  - dS02, Spotify change (driver; fails K and the one-per-artist check);
-- **passes, in development only (prior-run signals, confirmation only in time):** S02 (Spotify growth, forecast), S18 (last week's move, forecast), dS06 (listing change, driver);
-- **passes at 2 weeks only:** S20 (sales volume; fragile untrimmed);
-- **can't tell:** S15 (front rows; 27 artists);
-- **rejected:**
-  - forecast: S03, S04_1w, S04_4w, S05, S06 (significant at 1 day but below the 0.25-point bar), S07, S09, S10, S13_us and S23;
-  - driver: dS04;
-  - data-found, on K: S26.
+On X+K (244 artists, 1,952 events), 17 of 55 pre-registered tests are significant after Benjamini-Hochberg at q = 0.10.
+
+By the pre-registered rule:
+- **passes:** S19, S18, S02 (forecast); dS06, dS03, dS02 (driver); S14 (level);
+- **passes at 2 weeks only:** S20;
+- **can't tell:** S15;
+- **rejected:** everything else.
+
+Prior-run signals (S02, S18 and the drivers) can only be confirmed in time.
+
+Recommendations after the D-038 flags (WP-2 v0.2, section 10):
+- **pass:** S19, and S02 (provisional);
+- **driver:** dS06 (provisional);
+- **pass but knife-edge:** S18 and dS03;
+- **S14** as a location premium;
+- **S20:** weak;
+- **dS02:** drop (the drop rule triggered).
 
 ## Gate G3 (supervised, Loick signs): pending
 | Check | Result |
 |---|---|
 | Plan committed before results | Pass: `PLAN.md` (commit `01f6168`) |
 | Sample: pre-specified on X+K, data-found on K; add-ons excluded; no row after cutoff C | Pass: asserted in `hypothesis_tests.py` |
-| Leakage and inference tests | Pass: 13 of 13 (`tests/`) |
+| Leakage and inference tests | Pass: 15 of 15 (`tests/`) |
 | Deterministic rerun | Pass: byte-identical `tests_facts.json` and `test_table.csv` |
-| Every test counted, including failures | Pass: E-247 to E-483 in `research/TRIALS.md`; the superseded first run stays counted |
-| Departures from the plan logged | Pass: D-037 (family of 55 after the S15 coverage fix; S14 non-floor robustness added after seeing results) |
-| Referee report | To come: `papers/WP-2-tests/referee-v0.1.md` |
+| Every test counted, including failures | Pass: E-482 to E-802 in `research/TRIALS.md`; the superseded first run (E-247 to E-481) stays counted |
+| Departures from the plan logged | Pass: D-037 (family of 55 after the S15 coverage fix; S14 non-floor robustness added after seeing results); D-038 (revision plan and drop rule, committed before the revised results) |
+| Referee report | v0.1: major revision (`referee-v0.1.md`), answered in `response-v0.1.md` and WP-2 v0.2; round 2 to come |
 | Loick's sign-off on the passing list | Pending (Q-010) |
 
 ## Decisions requiring review

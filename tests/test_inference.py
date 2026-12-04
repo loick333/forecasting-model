@@ -52,3 +52,20 @@ def test_winsorize_clips_tails():
     s = pd.Series(np.arange(101, dtype=float))
     w = winsorize(s)
     assert w.min() == 1 and w.max() == 99
+
+
+def test_driscoll_kraay_matches_linearmodels():
+    from linearmodels.panel import PanelOLS
+    d = toy(seed=4)
+    d = d.groupby(["a", "w"], as_index=False).first()  # one row per entity and period, as PanelOLS needs
+    res = fit(d, "y", ["x"], [], artist="a", week="w", date="w", dk_lags=2)
+    p = d.set_index(["a", "w"])
+    ref = PanelOLS(p["y"], p[["x"]].assign(const=1.0)).fit(cov_type="kernel", kernel="bartlett", bandwidth=2)
+    T = d["w"].nunique()
+    assert np.isclose(res["se_all"]["dk"], ref.std_errors["x"] * np.sqrt(T / (T - 1)), rtol=0.05)
+
+
+def test_bh_refuses_missing_values():
+    import pytest
+    with pytest.raises(ValueError):
+        bh([0.01, float("nan")])

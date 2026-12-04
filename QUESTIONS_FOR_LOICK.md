@@ -84,6 +84,14 @@ Why it matters: Stage 4 builds features only from signals that pass G3.
 Default meanwhile: Stage 4 doesn't start.
 Related: D-037
 
+### Q-011 | 2026-12-04 | What price should the daily ranking forecast?
+Question: for "which shows have the most upside", which two prices define the gain?
+- **Buy price:** the cheapest Vivid ask, the AQ wholesale price (where the owner buys), or a specific section?
+- **Sell price:** the median Vivid ask later, the cheapest ask later, or the actual sale price?
+Why it matters: the research target is the change in the median ask (D-030), which isn't what the owner pays or receives. Stage 3 shows the difference matters: a wide cheapest-to-median gap predicts the median **down** but the cheapest ask **up**.
+Default meanwhile: report both the median-ask and the cheapest-ask change for every forecast signal.
+Related: D-030, D-039
+
 ## Constitution proposals
 
 None yet.

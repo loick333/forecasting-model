@@ -298,3 +298,13 @@ Decision:
 Evidence: `papers/WP-2-tests/referee-v0.1.md`.
 Reversible: yes.
 Loick review: recommended (item 3 shapes the G3 recommendations)
+
+### D-039 | 2026-12-04 | Autoregressive terms and the daily ranking (Loick)
+Decision:
+1. **Autoregressive benchmark in Stage 6:** forecast-track models must also beat a model of each show's own past median changes (1, 7 and 14 days) with the lifecycle buckets, on the same rows. This is a benchmark, not a hypothesis, so it doesn't enter any BH family.
+2. **Autoregressive variants of S18 in Stage 4,** only if S18 passes G3: the 1-, 7- and 14-day own changes together, and the level against the trailing 4-week average. Each variant counts as a trial. Because the prior run saw price momentum, any gain from them can only be confirmed in time (HO-001 or the forward test).
+3. **The operational goal is a daily ranking:** each morning, after the data delivery from the owner's agent, score every live show with the frozen model and commit the ranking before outcomes are known. It is the Stage 7 forward test, run daily, in shadow mode until G7.
+4. **The ranking's target is still open (Q-011):** the median ask (D-030) is not what a buyer pays.
+Evidence: Loick's request of 2026-12-04; Stage 3 robustness (S19 predicts the median down but the cheapest ask up).
+Reversible: yes.
+Loick review: given (items 1 to 3); item 4 open

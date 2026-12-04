@@ -12,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from src.inference import bh, fit, winsorize  # noqa: E402
@@ -33,11 +34,15 @@ FORECAST = ["S02", "S03", "S04_1w", "S04_4w", "S05", "S06", "S07", "S09", "S10",
 DRIVER = ["dS02", "dS03", "dS04", "dS06"]
 DATA_FOUND = ["S26"]
 EXP = {"S02": "+", "S03": "+", "S04_1w": "+", "S04_4w": "+", "S05": "+", "S06": "-", "S07": "-", "S09": "+", "S10": "+",
-       "S13_us": "?", "S18": "-", "S19": "?", "S20": "+", "S23": "-", "S26": "-", "S18_skip": "-", "S19_skip": "?",
-       "dS02": "+", "dS03": "+", "dS04": "+", "dS06": "-", "S14": "+", "S14_nonfloor": "+", "S15": "+"}
+       "S13_us": "?", "S18": "-", "S19": "?", "S20": "+", "S23": "-", "S26": "-", "S20_prev": "+", "S18_skip": "-", "S19_skip": "?",
+       "dS02": "+", "dS03": "+", "dS04": "+", "dS06": "-", "S14": "+", "S14_nonfloor": "+", "S14_floor": "+", "S15": "+"}
 ARTIST_LEVEL = {"S02", "S03", "S04_1w", "S04_4w", "S05", "dS02", "dS03", "dS04"}
 DUMMY = {"S10", "S13_us"}
-PRIOR_RUN = {"S02", "S06", "dS06", "S18"}
+# D-038 item 4: register source prior-run, plus the driver versions of those signals
+PRIOR_RUN = {"S02", "S03", "S04_1w", "S04_4w", "S06", "S10", "S13_us", "S18", "dS02", "dS03", "dS04", "dS06"}
+# D-038 item 2: signals that passed the headline rule in v0.1 get the extra robustness checks
+PASSERS = {"forecast": ["S19", "S18", "S02", "S20"], "driver": ["dS06", "dS03", "dS02"]}
+TRIAL_START = 482  # D-038 item 5: the first run keeps E-247 to E-481
 NOT_ESTIMABLE = {"S11": "status history from 2026-11-12 only", "S12": "face value on 2.1% of priced events",
                  "S21": "AQ prices from 2026-11-17 only", "S24": "about 3 months of dense data",
                  "S25": "needs a city mapping", "S27": "4 days of AQ listing changes"}
@@ -47,8 +52,19 @@ def sign_ok(beta: float, exp: str) -> bool:
     return exp == "?" or (beta > 0 if exp == "+" else beta < 0)
 
 
+def weeks90(weeks: pd.Series) -> int:
+    """Number of origin weeks holding 90% of the rows (D-038 item 2, df sensitivity)."""
+    c = weeks.value_counts().sort_values(ascending=False).cumsum() / len(weeks)
+    return int((c < 0.9).sum() + 1)
+
+
 def one_test(M: pd.DataFrame, sig: str, h: int, sample: str, variant: str, ycol: str = "y") -> dict | None:
     d = M[(M["h"] == h) & M["sample"].isin(["X", "K"] if sample == "X+K" else [sample])]
+    if variant == "live":
+        d = d[d["mode"] == "live"]
+    if variant == "common":
+        d = d.dropna(subset=["S19", "S19_skip"])
+    extra = ["S18"] if variant == "s18ctrl" else []
     controls = ["bucket", "tier", "month"]
     if sig == "S09":
         d = d.assign(small=(d["tier"] == "small").astype(float), medium=(d["tier"] == "medium").astype(float),
@@ -56,16 +72,20 @@ def one_test(M: pd.DataFrame, sig: str, h: int, sample: str, variant: str, ycol:
         x, controls = ["small", "medium", "unknown"], ["bucket", "month"]
     else:
         x = [sig]
-    d = d.dropna(subset=[ycol, *x]).copy()
-    if d["performer_id"].nunique() < 30 or d["week"].nunique() < 4:
+    d = d.dropna(subset=[ycol, *x, *extra]).copy()
+    short = d["performer_id"].nunique() < 30 or d["week"].nunique() < 4
+    if short and (variant != "live" or len(d) < 100 or d["performer_id"].nunique() < 10):
         return {"status": "cant_tell", "n": len(d), "artists": int(d["performer_id"].nunique()), "weeks": int(d["week"].nunique())}
     raw = variant == "raw"
     d["yy"] = d[ycol] if raw else winsorize(d[ycol])
     d["be"] = (d[ycol] > BREAK_EVEN).astype(float)
-    if sig not in DUMMY and sig != "S09":
-        s = d[sig] if raw else winsorize(d[sig])
-        d[sig] = (s - s.mean()) / s.std(ddof=0)
-    kw = dict(controls=controls, artist="performer_id", week="week", date="day", dk_lags=DK_LAGS[h])
+    for c in ([sig] if sig not in DUMMY and sig != "S09" else []) + extra:
+        s = d[c] if raw else winsorize(d[c])
+        d[c] = (s - s.mean()) / s.std(ddof=0)
+    x = x + extra
+    kw = dict(controls=controls, artist="performer_id", week="week", date="day", dk_lags=5 if variant == "dk5" else DK_LAGS[h])
+    if variant == "date_fe":
+        kw["absorb"] = "day"
     if variant == "within":
         if sig in ARTIST_LEVEL:  # each artist counts once per origin
             d["w_artist"] = 1.0 / d.groupby("artist_day")["event_id"].transform("size")
@@ -74,8 +94,10 @@ def one_test(M: pd.DataFrame, sig: str, h: int, sample: str, variant: str, ycol:
             kw["absorb"] = "artist_day"
     r = fit(d, "yy", x, **kw)
     lpm = fit(d, "be", x, **kw)
+    w90 = weeks90(d["week"])
     r.update(effect_points=round(100 * r["beta"], 3), lpm_points=round(100 * lpm["beta"], 3), lpm_p=lpm["p"],
-             break_even_share=round(float(d["be"].mean()), 4), status="ok")
+             break_even_share=round(float(d["be"].mean()), 4), status="thin" if short else "ok",
+             weeks90=w90, p_w90=float(2 * stats.t.sf(abs(r["t"]), max(min(w90, r["artists"]) - 1, 1))))
     return r
 
 
@@ -119,6 +141,17 @@ def seat_tests(raw: Path, ev: pd.DataFrame, keep: set, sample: str) -> dict:
     else:
         r = {"status": "cant_tell", "n": len(g4), "event_days": int(g4["ed"].nunique())}
     out["S14_nonfloor"] = r
+    # D-038 item 2: floor GA vs reserved floor seats, within the event-day (same location band)
+    s5 = s3[s3["section"].fillna("").str.upper().str.contains("FLOOR|PIT", regex=True)].copy()
+    both5 = s5.groupby("ed")["ga"].transform(lambda q: q.any() and not q.all())
+    g5 = s5[both5].assign(gaf=lambda q: q["ga"].astype(float))
+    if g5["performer_id"].nunique() >= 2 and g5["ed"].nunique() >= 5:
+        r = fit(g5, "rel_day", ["gaf"], [], artist="performer_id", week=None, date=None, absorb="ed", extra_cluster="event_id")
+        r.update(effect_points=round(100 * r["beta"], 3), events=int(g5["event_id"].nunique()), event_days=int(g5["ed"].nunique()),
+                 status="ok" if r["artists"] >= 30 else "cant_tell")
+    else:
+        r = {"status": "cant_tell", "n": len(g5), "event_days": int(g5["ed"].nunique())}
+    out["S14_floor"] = r
     return out
 
 
@@ -144,7 +177,16 @@ def build(raw: Path):
     T["month"] = T["day"].dt.month.astype(str)
     T["week"] = T["day"].dt.to_period("W-SUN").astype(str)
 
+    # D-038 item 2: target measured from t + 1 (same source), for h >= 7
+    nx = P[["event_id", "day", "median", "origin"]].assign(day=lambda q: q["day"] - pd.Timedelta(days=1)).rename(
+        columns={"median": "m_next", "origin": "o_next"})
+    T = T.merge(nx, on=["event_id", "day"], how="left")
+    T["y_next"] = np.where((T["o_next"] == T["origin"]) & (T["h"] > 1), np.log(T["median_t"] / T["m_next"]), np.nan)
     Sg = skip_variants(P, signal_frame(raw, P, ev, T[["event_id", "day"]]))
+    # D-038 item 2: S20 with sales in (t - 8, t - 1], i.e. its value at origin t - 1, for the 2-week rows
+    o14 = T.loc[T["h"] == 14, ["event_id", "day"]].drop_duplicates()
+    prev = signal_frame(raw, P, ev, o14.assign(day=o14["day"] - pd.Timedelta(days=1)))[["event_id", "day", "S20"]]
+    Sg = Sg.merge(prev.assign(day=prev["day"] + pd.Timedelta(days=1)).rename(columns={"S20": "S20_prev"}), on=["event_id", "day"], how="left")
     M = T.merge(Sg.drop(columns=["performer_id", "dts", "tier", "origin"]), on=["event_id", "day"], how="left")
     M = M.merge(driver_changes(raw, T, ev).drop(columns=["dS06"]), on=["event_id", "day", "h"], how="left")
     M["dS06"] = M["dlistings"]
@@ -192,17 +234,36 @@ def main(date: str) -> None:
         for sig in DATA_FOUND:
             add(sig, h, "forecast", "K", "headline", "data_found")
             add(sig, h, "forecast", "K", "raw", "robustness")
+        # D-038 item 2: extra robustness for the signals that passed in v0.1
+        for track, sigs in PASSERS.items():
+            for sig in sigs:
+                add(sig, h, track, "X", "headline", "robustness")
+                add(sig, h, track, "X+K", "date_fe", "robustness")
+                if h == 1:
+                    add(sig, h, track, "X+K", "live", "robustness")
+                    add(sig, h, track, "X+K", "dk5", "robustness")
+                if track == "forecast":
+                    add(sig, h, track, "X+K", "cheapest_target", "robustness", ycol="y_floor")
+        for sig in ("S19", "S19_skip"):
+            add(sig, h, "forecast", "X+K", "common", "robustness")
+        add("S19", h, "forecast", "X+K", "s18ctrl", "robustness")
+        if h > 1:
+            for sig in ("S19", "S18"):
+                add(sig, h, "forecast", "X+K", "from_t1", "robustness", ycol="y_next")
+    add("S20_prev", 14, "forecast", "X+K", "headline", "robustness")
     for sample, fam in (("X+K", "prespecified"), ("K", "robustness")):
         seats = seat_tests(raw, ev, keep, sample)
         F.setdefault("ga_floor_pit_share", {})[sample] = seats.pop("_ga_floor_pit_share")
         for sig, r in seats.items():
             rows.append({"signal": sig, "h": None, "track": "level", "sample": sample, "variant": "headline",
-                         "family": "robustness" if sig == "S14_nonfloor" else fam, **r})
+                         "family": "robustness" if sig.startswith("S14_") else fam, **r})
 
     R = pd.DataFrame(rows)
     R["expected"] = R["signal"].map(EXP)
     fam = (R["family"] == "prespecified") & (R["status"] == "ok")
     R.loc[fam, "p_bh"] = bh(R.loc[fam, "p"])
+    R.loc[R["track"] == "level", "p_w90"] = R.loc[R["track"] == "level", "p"]  # seat tests have no time dimension
+    R.loc[fam, "p_bh_w90"] = bh(R.loc[fam, "p_w90"])  # D-038 item 2: df sensitivity
     R["sign_ok"] = [sign_ok(b, e) if pd.notna(b) else None for b, e in zip(R["beta"], R["expected"])]
     seat = R["track"] == "level"
     R["material"] = np.where(seat, R["effect_points"].abs() >= MATERIAL_SEAT,
@@ -214,10 +275,10 @@ def main(date: str) -> None:
     rawb = R[R["variant"] == "raw"].set_index(key)["beta"]
     R["raw_sign_agrees"] = [np.sign(b) == np.sign(rawb.get(tuple(k), np.nan)) if v == "headline" and tuple(k) in rawb.index else None
                             for b, v, k in zip(R["beta"], R["variant"], R[key].values.tolist())]
-    R["trial"] = [f"E-{247 + i:03d}" for i in range(len(R))]
+    R["trial"] = [f"E-{TRIAL_START + i:03d}" for i in range(len(R))]
     R = R.drop(columns=["se_all"]).join(pd.json_normalize(rows)[[c for c in pd.json_normalize(rows).columns if c.startswith("se_all.")]])
     cols = ["trial", "signal", "track", "h", "sample", "variant", "family", "status", "expected", "beta", "effect_points", "se", "se_used",
-            "t", "p", "p_bh", "df", "lpm_points", "lpm_p", "sign_ok", "material", "raw_sign_agrees", "n", "artists", "weeks", "dates",
+            "t", "p", "p_bh", "df", "weeks90", "p_w90", "p_bh_w90", "lpm_points", "lpm_p", "sign_ok", "material", "raw_sign_agrees", "n", "artists", "weeks", "dates",
             "events", "event_days", "break_even_share"] + [c for c in R.columns if c.startswith("se_all.")]
     R = R[[c for c in cols if c in R.columns]]
     R.round(6).to_csv(out / "test_table.csv", index=False)
@@ -248,13 +309,37 @@ def main(date: str) -> None:
             v += "; in development only, confirmation only in time"
         verdicts[f"{track}/{sig}"] = v
     F["verdicts"] = verdicts
+
+    # ---------- D-038: knife-edge flags (df sensitivity) and the pre-committed drop rule ----------
+    flags = {}
+    for (sig, track), g in H[H["family"] == "prespecified"].groupby(["signal", "track"]):
+        v = verdicts[f"{track}/{sig}"]
+        if not v.startswith("passes") or track == "level":
+            continue
+        ok = g[(g["status"] == "ok") & (g["p_bh"] <= Q) & g["sign_ok"].astype(bool) & g["material"].astype(bool)]
+        per_h = {}
+        for r in ok.itertuples():
+            checks = {}
+            for name, (smp, var) in {"K only": ("K", "headline"), "fair check": ("X+K", "within"), "untrimmed": ("X+K", "raw")}.items():
+                q = R[(R["signal"] == sig) & (R["track"] == track) & (R["h"] == r.h) & (R["sample"] == smp) & (R["variant"] == var)]
+                e = float(q["effect_points"].iloc[0]) if len(q) and pd.notna(q["effect_points"].iloc[0]) else np.nan
+                checks[name] = {"effect": e, "fails": bool(np.isnan(e) or np.sign(e) != np.sign(r.effect_points) or abs(e) < abs(r.effect_points) / 3)}
+            per_h[f"h{int(r.h)}"] = {"headline": r.effect_points, "knife_edge_df": bool(r.p_bh_w90 > Q), "p_bh_w90": round(float(r.p_bh_w90), 4),
+                                     "checks": checks, "drop_rule_triggered": any(c["fails"] for c in checks.values())}
+        flags[f"{track}/{sig}"] = per_h
+    F["d038_flags"] = flags
+    F["break_even_share_all_rows"] = {f"h{h}": round(float((g["y"] > BREAK_EVEN).mean()), 4) for h, g in M.groupby("h")}
+    st = pd.read_parquet(raw / "signals.parquet", columns=["entity_type", "entity_id", "metric", "value_text"])
+    st = st[(st["entity_type"] == "event") & (st["metric"] == "status")]
+    moved = set(st.loc[st["value_text"].isin(["rescheduled", "postponed"]), "entity_id"])
+    F["rescheduled_or_postponed_events_in_sample"] = int(len(moved & set(M["event_id"])))
     F["not_estimable"] = NOT_ESTIMABLE
     F["family"] = {"size": int(fam.sum()), "q": Q, "significant_bh": int((R.loc[fam, "p_bh"] <= Q).sum()),
                    "cant_tell": [f"{a}/{b}/{c}" for a, b, c in R.loc[(R["family"] == "prespecified") & (R["status"] != "ok"), ["signal", "track", "h"]].values]}
     F["trials"] = {"first": R["trial"].iloc[0], "last": R["trial"].iloc[-1], "count": len(R)}
     F["tests"] = {f"{r.track}/{r.signal}/h{'' if pd.isna(r.h) else int(r.h)}/{r.sample}/{r.variant}": {
         k: (None if pd.isna(v) else (round(v, 4) if isinstance(v, float) else v)) for k, v in r._asdict().items()
-        if k in ("effect_points", "se", "se_used", "t", "p", "p_bh", "lpm_points", "sign_ok", "material", "raw_sign_agrees", "n", "artists", "weeks", "status")}
+        if k in ("effect_points", "se", "se_used", "t", "p", "p_bh", "p_w90", "p_bh_w90", "lpm_points", "sign_ok", "material", "raw_sign_agrees", "n", "artists", "weeks", "status")}
         for r in R.itertuples(index=False)}
     (out / "tests_facts.json").write_text(json.dumps(F, indent=2, default=str), encoding="utf-8")
     print(json.dumps(verdicts, indent=1))

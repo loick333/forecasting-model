@@ -19,6 +19,8 @@ def winsorize(s: pd.Series, lo: float = 0.01, hi: float = 0.99) -> pd.Series:
 def bh(p) -> np.ndarray:
     """Benjamini-Hochberg adjusted p-values (step-up, monotone)."""
     p = np.asarray(p, dtype=float)
+    if np.isnan(p).any():
+        raise ValueError("bh: missing p-values would silently corrupt every adjusted value")
     n = len(p)
     order = np.argsort(p)
     adj = p[order] * n / np.arange(1, n + 1)
