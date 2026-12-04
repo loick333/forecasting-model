@@ -380,3 +380,20 @@ Decision:
 Evidence: WP-2 v0.3; `research/004-hypothesis-tests/REPORT.md`.
 Reversible: yes.
 Loick review: given
+
+### D-045 | 2026-12-04 | Segmentation results, and DataIQ assessed
+Decision:
+1. **Segmentation (D-041 item 2) changes no G3 verdict:**
+   - no Simpson's-paradox flag;
+   - genre fixed effects leave every passing signal's estimate essentially unchanged.
+   - **Heterogeneity across genres:** S19 at 1 week (p 0.031) and dS03 (p 0.011), out of 24 Q tests.
+   - **S02** is clearest for small and medium artists.
+
+   Any genre or size interaction enters Stage 4 only with a written hypothesis (programme, Stage 4). WP-2 goes to v0.4 with section 7b.
+2. **DataIQ (Automatiq)** was assessed from public pages only (`docs/handoff/2026-12-04-dataiq-assessment.md`):
+   - **What it offers:** section-level live get-in across AQ and three retail exchanges, daily historical get-in per event (no AQ or Vivid history), and time-stamped broker sales by section.
+   - **Unknowns:** rate limits, price and history depth.
+   - **Rules until the provider answers Q-012:** no calls. When the key arrives, a one-off read-only sample before any bulk pull, and no paid calls without the owner's approval.
+Evidence: `research/004-hypothesis-tests/outputs/2026-11-29/segmentation_facts.json`; the DataIQ OpenAPI spec (public).
+Reversible: yes.
+Loick review: recommended (item 2)

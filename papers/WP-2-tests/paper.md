@@ -1,6 +1,6 @@
 # WP-2: Which signals move resale ticket prices? Pre-registered hypothesis tests
 
-**Bas-Canada Research Unit, Working Paper 2** · Version 0.3 (draft, after referee reports v0.1 and v0.2) · 2026-12-04
+**Bas-Canada Research Unit, Working Paper 2** · Version 0.4 (G3 passed; segmentation addendum) · 2026-12-04
 **Principal investigator:** Loick · **Prepared by:** lead researcher (Claude Code) · **Referee reports:** `referee-v0.1.md` (major revision) and `referee-v0.2.md` (minor revision), answered in `response-v0.1.md` and `response-v0.2.md`
 **Data:** snapshot 2026-11-29 (manifest `docs/snapshots/2026-11-29.md`) · **Plan:** `research/004-hypothesis-tests/PLAN.md`, committed before any result (`01f6168`); revision plans D-038 (`aee6720`) and D-040 (`717885e`), each committed before its results · **Rerun:** `.venv\Scripts\python -W ignore research\004-hypothesis-tests\hypothesis_tests.py 2026-11-29` (about 4 minutes)
 **Numbers:** every number below comes from `research/004-hypothesis-tests/outputs/2026-11-29/tests_facts.json` and `test_table.csv`.
@@ -49,6 +49,8 @@
 2. dropping dS02;
 3. how to read the GA result (location, or the registered "trades more easily"; the data can't tell yet);
 4. the bar for seat premia (1% by default).
+
+**After G3 (your decisions D-041 to D-044), segmentation by genre and artist size:** no Simpson's paradox. Every passing signal keeps its sign once genre is controlled for. The gap signal has the same sign in every genre. Spotify growth looks strongest for small and mid-size artists (section 7b).
 
 **What happens next.**
 - Stage 4 builds model inputs from the signals you pass, including the autoregressive variants of last week's move you asked for (D-039).
@@ -463,6 +465,52 @@ Robustness cells show the effect (t) [unadjusted p].
 
 **S15** on K alone: +5.7 log points (t 4.0), 13 artists.
 
+## 7b. Segmentation by genre and artist size (addendum after G3, D-041)
+
+Loick asked, at G3, whether the relationships hold within genres, with Simpson's paradox in mind. The paradox: a relationship that holds in the pooled data can reverse inside every subgroup when the groups differ in both the signal and the outcome.
+
+**The groups**, set before any result:
+- **Genre** (from `performers.category`, one per artist), in 5 groups: Rock (with metal, alternative and folk) 67 artists, Country 34, Hip-Hop/R&B 43, Pop/Dance 41, Other 59.
+- **Artist size**, by Spotify monthly listeners in the platform's tier table: small (up to 2.4 million), medium (up to 9.7 million), large, and unknown. 113 artists have no listener count, so they form their own group.
+
+**For each signal that passed G3**, at its passing horizons:
+- the headline with genre fixed effects added;
+- the same regression inside each group (groups under 15 artists are "can't tell");
+- Cochran's Q test of equal effects across groups;
+- a Simpson flag: the genre-effects estimate reverses the pooled sign, or groups holding most rows have the opposite sign.
+
+All 132 statistics are trials (E-811 to E-942), outside the BH family.
+
+**Table 9. Segmentation by genre and artist size (D-041; effect in points per standard deviation, (t); robustness only).**
+
+| Signal, horizon | Pooled | With genre effects | Rock | Country | Hip-Hop/R&B | Pop/Dance | Other | Genre heterogeneity p | Size: small | Size: medium | Size: large | Size: unknown | Size heterogeneity p | Simpson flag |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| S19, 1 days | -0.51 (-6.2) | -0.52 (-6.9) | -0.59 (-5.2) | -0.57 (-2.6) | -0.69 (-4.5) | -0.29 (-2.5) | -0.57 (-5.4) | 0.209 | -0.50 (-3.8) | -0.46 (-4.5) | -0.45 (-2.8) | -0.69 (-4.1) | 0.679 | no |
+| S19, 7 days | -2.06 (-6.6) | -2.11 (-6.7) | -2.24 (-5.3) | -2.53 (-1.5) | -3.52 (-5.7) | -1.24 (-3.2) | -2.32 (-3.7) | 0.031 | -1.67 (-2.6) | -2.93 (-3.8) | -1.63 (-4.2) | -2.76 (-3.5) | 0.320 | no |
+| S19, 14 days | -3.45 (-6.9) | -3.52 (-6.9) | -3.55 (-5.0) | -4.53 (-1.8) | -5.62 (-5.3) | -2.23 (-3.0) | -4.31 (-4.0) | 0.111 | -2.89 (-2.5) | -4.50 (-3.6) | -3.16 (-4.2) | -4.52 (-4.2) | 0.575 | no |
+| S02, 7 days | +0.53 (+3.4) | +0.53 (+3.4) | +0.75 (+2.3) | +2.75 (+1.4) | +0.64 (+1.3) | +0.27 (+0.9) | -0.05 (-0.2) | 0.266 | +0.78 (+2.4) | +1.35 (+2.7) | +0.25 (+1.2) | +0.46 (+0.6) | 0.155 | no |
+| S02, 14 days | +1.25 (+3.0) | +1.19 (+2.6) | +1.33 (+1.6) | +8.30 (+1.9) | +1.62 (+1.4) | +0.96 (+1.5) | +0.02 (+0.0) | 0.389 | can't tell | +2.90 (+3.0) | +0.57 (+1.3) | +0.82 (+0.8) | 0.083 | no |
+| S18, 7 days | -0.66 (-2.3) | -0.67 (-2.3) | -0.87 (-2.9) | +0.12 (+0.1) | -2.18 (-3.1) | -0.20 (-0.5) | -0.45 (-1.0) | 0.132 | -1.31 (-2.6) | -0.06 (-0.1) | -0.90 (-1.9) | -0.74 (-2.1) | 0.397 | no |
+| S18, 14 days | -1.08 (-2.3) | -1.10 (-2.4) | -1.69 (-3.8) | +0.17 (+0.1) | -2.46 (-2.8) | -0.53 (-1.0) | -0.62 (-0.9) | 0.168 | -2.67 (-3.0) | -0.56 (-0.7) | -0.89 (-1.9) | -0.94 (-1.8) | 0.274 | no |
+| S20, 14 days | +1.04 (+3.2) | +1.06 (+3.4) | +0.73 (+1.0) | +0.03 (+0.0) | +1.54 (+2.5) | +1.65 (+2.3) | -0.61 (-0.6) | 0.229 | +0.79 (+0.6) | -0.47 (-0.6) | +1.56 (+3.6) | +1.51 (+2.6) | 0.104 | no |
+| dS06, 1 days | -0.86 (-8.2) | -0.86 (-8.1) | -0.65 (-5.0) | -1.38 (-5.4) | -1.26 (-3.9) | -0.88 (-3.2) | -0.69 (-4.7) | 0.054 | -1.04 (-6.3) | -0.72 (-3.4) | -0.92 (-4.9) | -0.74 (-4.4) | 0.538 | no |
+| dS06, 7 days | -2.76 (-5.8) | -2.77 (-5.8) | -1.84 (-3.1) | -6.58 (-3.9) | -2.71 (-2.4) | -3.16 (-4.6) | -2.05 (-2.3) | 0.088 | -2.92 (-4.4) | -2.60 (-2.0) | -2.39 (-5.2) | -3.13 (-3.9) | 0.840 | no |
+| dS06, 14 days | -3.38 (-3.8) | -3.38 (-3.8) | -2.29 (-2.1) | -6.97 (-2.2) | -2.35 (-1.4) | -5.36 (-6.3) | -1.66 (-1.1) | 0.062 | -4.03 (-5.0) | -3.02 (-1.6) | -3.39 (-3.7) | -2.67 (-2.0) | 0.826 | no |
+| dS03, 7 days | +0.53 (+2.4) | +0.54 (+2.4) | +0.89 (+1.9) | +0.94 (+2.0) | +0.88 (+1.5) | +0.73 (+2.1) | -0.24 (-1.2) | 0.011 | -0.34 (-0.3) | +0.56 (+1.4) | +0.59 (+1.9) | +0.59 (+1.5) | 0.910 | no |
+
+**What it shows:**
+- **No Simpson's paradox.**
+  - Adding genre effects leaves every estimate essentially unchanged (e.g. S19 at 1 week: −2.06 to −2.11).
+  - No flag is raised.
+  - For the show-level signals (S19, S18, S20, dS06), this was expected: the within-artist check (section 7) already removes everything an artist's shows share, genre included.
+- **S19** has the same sign in every genre and every size group. Its strength varies across genres (Pop/Dance −1.24, Hip-Hop/R&B −3.52 at 1 week; heterogeneity p 0.031).
+- **S02 (Spotify growth)** is positive in four genres and near zero in "Other". By size, it is clearest for medium (+1.35, t 2.7) and small artists (+0.78, t 2.4), and weak for large ones (+0.25, t 1.2). Heterogeneity isn't significant (p 0.155). The pattern fits the idea that audience growth matters more when the audience is smaller, but this is a reading, not a test.
+- **S18** comes mostly from Hip-Hop/R&B (−2.18, t −3.1) and Rock (−0.87, t −2.9), and is near zero in Country.
+- **dS03** is positive in four genres and negative in "Other" (heterogeneity p 0.011).
+- **dS06** is negative in every group, strongest in Country (−6.58).
+- **S20** is positive in Hip-Hop/R&B and Pop/Dance, near zero in Country, negative in "Other".
+- **Caution:** 24 heterogeneity tests were run, and about 1.2 would fall below 0.05 by chance; two did. The group estimates rest on 34 to 113 artists each. None of this changes a G3 verdict. It suggests interactions with genre or artist size to consider in Stage 4, only where a hypothesis supports them (programme, Stage 4).
+
 ## 8. Discussion
 
 What the results say about why prices move:
@@ -546,10 +594,11 @@ Page ranges are cited from memory and not verified against the journals.
 - **Decisions:**
   - D-029 (horizons), D-031 (materiality), D-032 (G0);
   - D-033 to D-036 (Stage 2 and the G2 base measures);
-  - D-037 (Stage 3 choices and departures), D-038 (revision plan after referee v0.1), D-039 (autoregressive terms and the daily ranking), D-040 (after referee v0.2).
+  - D-037 (Stage 3 choices and departures), D-038 (revision plan after referee v0.1), D-039 (autoregressive terms and the daily ranking), D-040 (after referee v0.2), D-041 to D-044 (G3), D-045 (segmentation results, DataIQ).
 - **Trials (`research/TRIALS.md`):**
   - E-247 to E-481: the first run, superseded; its outputs were overwritten.
   - E-482 to E-810: the current run, 329 statistics (E-803 to E-810 are the D-040 checks).
+  - E-811 to E-942: the segmentation addendum (`segmentation.py`, `segmentation_facts.json`).
 
 ## Appendix B. Reproducibility
 - **Shared code:** `src/panel.py`, `src/targets.py`, `src/signals.py`, `src/seats.py`, `src/inference.py`.

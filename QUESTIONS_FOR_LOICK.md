@@ -93,6 +93,20 @@ Why it matters: the research target is the change in the median ask (D-030), whi
 Default meanwhile: report both the median-ask and the cheapest-ask change for every forecast signal.
 Related: D-030, D-039
 
+### Q-012 | 2026-12-04 | DataIQ (Automatiq) as a new data source
+Question: Loick has a new provider in view, DataIQ by Automatiq (API key to come). Before buying or pulling, the provider should answer:
+1. history depth;
+2. whether rows get revised;
+3. coverage, including Canada;
+4. rate limits and quota;
+5. price and tier;
+6. whether the terms allow internal research and a private ranking;
+7. where event status appears;
+8. whether any AQ price history exists.
+Why it matters: it could lengthen the price history and add time-stamped sales, and it gives live AQ section prices for the daily ranking. Its value depends on the answers. See `docs/handoff/2026-12-04-dataiq-assessment.md`.
+Default meanwhile: no calls. When the key arrives, a one-off read-only sample of a few events, with no paid calls without the owner's approval.
+Related: D-045
+
 ## Constitution proposals
 
 None yet.

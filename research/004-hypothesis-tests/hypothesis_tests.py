@@ -58,14 +58,15 @@ def weeks90(weeks: pd.Series) -> int:
     return int((c < 0.9).sum() + 1)
 
 
-def one_test(M: pd.DataFrame, sig: str, h: int, sample: str, variant: str, ycol: str = "y") -> dict | None:
+def one_test(M: pd.DataFrame, sig: str, h: int, sample: str, variant: str, ycol: str = "y",
+             add_controls: tuple = (), min_artists: int = 30) -> dict | None:
     d = M[(M["h"] == h) & M["sample"].isin(["X", "K"] if sample == "X+K" else [sample])]
     if variant == "live":
         d = d[d["mode"] == "live"]
     if variant in ("common", "common_cheapest"):
         d = d.dropna(subset=["S19", "S19_skip"])
     extra = ["S18"] if variant == "s18ctrl" else []
-    controls = ["bucket", "tier", "month"]
+    controls = ["bucket", "tier", "month", *add_controls]
     if sig == "S09":
         d = d.assign(small=(d["tier"] == "small").astype(float), medium=(d["tier"] == "medium").astype(float),
                      unknown=(d["tier"] == "unknown").astype(float))
@@ -73,7 +74,7 @@ def one_test(M: pd.DataFrame, sig: str, h: int, sample: str, variant: str, ycol:
     else:
         x = [sig]
     d = d.dropna(subset=[ycol, *x, *extra]).copy()
-    short = d["performer_id"].nunique() < 30 or d["week"].nunique() < 4
+    short = d["performer_id"].nunique() < min_artists or d["week"].nunique() < 4
     if short and (variant != "live" or len(d) < 100 or d["performer_id"].nunique() < 10):
         return {"status": "cant_tell", "n": len(d), "artists": int(d["performer_id"].nunique()), "weeks": int(d["week"].nunique())}
     raw = variant == "raw"
