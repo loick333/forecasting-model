@@ -403,3 +403,14 @@ Decision: with the key in `.env` (never printed or committed), 11 read-only call
 Evidence: `data/raw/dataiq-sample-2026-12-04/calls.json` (not committed).
 Reversible: n/a.
 Loick review: recommended
+
+### D-047 | 2026-12-04 | 005-features / Stage 4 choices (before any result; Loick asked to proceed without decisions from him)
+Decision:
+1. **Normalize within days-to-show bucket × origin date**, not calendar week: a weekly cell uses later days of the same week for daily origins (look-ahead). This departs from the programme's wording.
+2. **Neutralize by a cross-sectional regression at each origin date** on bucket and tier dummies. The per-date intercept absorbs the market factor, and only same-date data is used.
+3. **The default feature set for Stage 5 is fixed by rule** in `research/005-features/PLAN.md`: the neutralized base measures plus the S18 autoregressive set (D-039) and S02 × small venue (H6). Variants are robustness only.
+4. **The S02 × artist-size interaction** is labelled data-informed (from D-045). It is a flagged candidate only.
+5. **The point-in-time test is a truncation test** on raw tables cut at three dates. Static tables are a documented exception.
+Evidence: `research/005-features/PLAN.md`.
+Reversible: yes.
+Loick review: recommended (after the fact; G4 is unattended)
