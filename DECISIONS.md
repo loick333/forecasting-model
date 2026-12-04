@@ -477,3 +477,31 @@ Decision: at Loick's request, the working papers are replaced by **one report**,
 Evidence: Loick's messages of 2026-12-04.
 Reversible: yes.
 Loick review: given (the request); the report itself at v1.0
+
+### D-053 | 2026-12-05 | DataIQ bulk pull: scope, rules and cap (Loick)
+Decision: Loick approved a **capped bulk pull of DataIQ, up to 3,000 read calls**, to be run overnight on 2026-12-05 to 2026-12-06. The pull has three parts:
+1. **The Eagles, P!NK and Ella Langley first** (events, history, sales, live listings), because tickets drop for them this week.
+2. **The event catalogue** for concerts in the US and Canada dated after 2026-11-30, then **history and sales for as many long-dated shows as the cap allows**, shows we track first.
+3. **Rules:** read-only calls only; the PUT "dump" endpoints are not used (size and metering unknown); at least 3.1 seconds between calls (the terms ban refreshing more than once per 3 seconds); an honest client name; every call logged (path, parameters, status, seconds, rows) without the key; stop on any 402, 403, 429 or a run of 5xx errors; resumable; raw pages saved unchanged under `data/raw/dataiq-2026-12-05/` (never edited, never on GitHub).
+- **Why a cap:** DataIQ's price, rate limits and terms are still unknown (Q-012). The constitution (section 6) says to stop before any paid call; Loick's approval covers calls up to the cap.
+- **Sharing:** the terms ban reselling the data. Sharing the folder with the team is Loick's call; whether internal sharing is allowed is part of Q-012 item 6.
+Evidence: Loick's answer of 2026-12-05.
+Reversible: yes (stop the job; nothing is written outside `data/`).
+Loick review: given
+
+### D-054 | 2026-12-05 | The holdout stays locked; the three artists are a forward test (Loick)
+Decision: **HO-001 stays as registered** (origins after 2026-11-29). The rerun of Stages 1 to 4 uses only data up to and including 2026-11-29, now with the longer DataIQ history and the AQ tables. Formulas for the Eagles, P!NK and Ella Langley are applied to them as a **forward test**: predictions committed before the outcome, scored later on live prices.
+- **Why:** this week's drops fall after the cutoff. Developing formulas on them would burn the only clean exam.
+- **Limit:** three artists are too few for artist-level signals (Spotify, Wikipedia) to be estimated on them alone. Their formulas can use only show-level signals, or the coefficients from the all-artist panel.
+Evidence: Loick's answer of 2026-12-05; `docs/HOLDOUT_LEDGER.md`; constitution 4.3.
+Reversible: yes, by a new entry that supersedes it.
+Loick review: given
+
+### D-055 | 2026-12-05 | Selling price: the ask is not a sale (Loick, a co-worker's idea)
+Decision: record, as a **question to settle in the Stage 2 rewrite**, that the price panel holds **asks**, not sales or bids. A co-worker's proposal: buy at the ask; value the later sale by applying the change in the median ask across the same tickets to the price we paid.
+- **What is true in our data:** the panel is asks only; there are no bids; 45,386 completed Vivid and StubHub sales exist (9 Oct to 29 Nov); the median sale is 0.67 times the median ask and 1.41 times the cheapest ask (Section 2.D).
+- **What the rewrite will test:** on shows with enough sales, does the change in the median ask, the 25th-percentile ask or the cheapest ask best track the change in the median sale price? Variants are labelled provisional until Loick chooses the mark (Q-015).
+- **Fees as stated by Loick (2026-12-05):** AQ about 6.5% plus 1% interest, about 7.5% as the minimum hurdle. Exact break-even: a 6.5% fee on the sale price needs a 6.95% rise, about 8% with 1% interest (Q-014).
+Evidence: Loick's message of 2026-12-05; report Section 2.D.
+Reversible: yes.
+Loick review: required (the mark price and the fee basis)
