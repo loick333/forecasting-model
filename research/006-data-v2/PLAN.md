@@ -31,10 +31,21 @@ Pre-specified here in full, before it runs.
 ## Part B. Stage 1 rerun (data)
 New sources, with quality checks: DataIQ events, daily history (SeatGeek, TicketNetwork, "td"), sales; the AQ listing tables. Checks: linking rate of DataIQ shows to ours (name, city, local date); currency labels (CAD rows, Q-014); point-in-time use of DataIQ sales via `inserted_at`; history depth; rows after 2026-11-29 removed.
 
-## Part C. Stage 2 rerun (identification, X only)
-- The registered signals recomputed where the longer DataIQ history adds weeks.
-- **Data-found candidates** (tested later on K only, |t| at least 3): the cross-marketplace gap (SeatGeek or TicketNetwork cheapest ask relative to Vivid's), DataIQ sales volume, the AQ-to-Vivid gap.
-- The exact specifications are written into this plan, and committed, before Stage 3 runs.
+## Part C. New candidate signals from DataIQ (specified 2026-12-05, before any DataIQ relationship is computed)
+**Why the registered signals are not simply rerun:** their inputs (Ticker prices, Spotify, Wikipedia, Ticker sales) are unchanged by the new pull, so Stage 3 would return identical numbers. The new data enters through new candidates. They were suggested in the DataIQ assessment (D-045) but are not in the G0 register, so they are held to the **data-found standard**: explored on X (Stage 2), then tested once on K only, passing at |t| at least 3 with the expected sign and the materiality bar.
+
+Rows: the Stage 3 frame (`build` in `004-hypothesis-tests`), restricted to shows linked to DataIQ (`scripts/dataiq_link.py`). DataIQ data enter only through `src/dataiq.py`, which removes rows after 2026-11-29. Point in time: DataIQ daily rows are used **one day late** (row dated t - 1 for origin t), because the hour of the daily reading is unknown (Q-012, item 2); sales count only once inserted (`inserted_at` before 00:00 Toronto on day t).
+
+| ID | Signal | Formula at origin t | Expected sign | Mechanism |
+|---|---|---|---|---|
+| N1 | SeatGeek gap | log(SeatGeek cheapest ask, row t - 1) minus log(Vivid cheapest ask, day t - 1) | + | When other marketplaces ask more, Vivid's cheap listings sell first and sellers there reprice up |
+| N2 | TicketNetwork gap | the same with TicketNetwork | + | Same |
+| N3 | DataIQ sales pace | log(1 + DataIQ sales of the show, all marketplaces, inserted in the 7 days before day t) | + | Demand: fast selling drains listings and lifts asks |
+
+- **AQ-to-Vivid gap: not estimable,** as at Stage 3 (S21): AQ prices start on 2026-11-17, too short for a one-week test.
+- **Stage 2 (X):** mean weekly IC of N1 to N3 at 1, 7 and 14 days, with t-ratios, as in 003.
+- **Stage 3 (K):** `one_test` headline at 1, 7 and 14 days (trial IDs logged), the 7-day result is the decision; the "raw" variant as robustness. The Benjamini-Hochberg family of Stage 3 grows by these 9 tests and is recomputed.
+- **Stage 4:** a candidate that passes becomes a feature under the 005 rules; otherwise the default feature set is unchanged.
 
 ## Part D. Stage 3 and Stage 4 reruns
 Same rules as 004 and 005: one pre-committed test per signal, Benjamini-Hochberg over the enlarged family, the same materiality bars; features point in time, embargo, VIF at most 10, truncation test. Results on my default choices are labelled provisional until Loick's morning decisions.
