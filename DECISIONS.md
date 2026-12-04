@@ -253,3 +253,153 @@ Decision:
 Evidence: `research/003-signal-identification/outputs/2026-11-29/explore_facts.json`; `papers/WP-1-data/referee-v0.5.md`.
 Reversible: yes.
 Loick review: recommended (item 2 sets how G3 reads materiality)
+
+### D-037 | 2026-12-04 | 004-hypothesis-tests / Stage 3 choices and departures
+Decision:
+1. **Design as pre-registered** in `research/004-hypothesis-tests/PLAN.md` (commit `01f6168`, before any result): one regression per signal × horizon × track on X+K (S26 on K only); controls for days-to-show bucket, venue tier and month; winsorized change and signal, the signal standardized; three SEs (artist, two-way artist and week, Driscoll-Kraay), the largest is the headline; Benjamini-Hochberg at q = 0.10 over the pre-specified family.
+2. **Family size is 55, not the 56 planned.** S15 (front-row premium) has 27 artists, under the plan's 30-artist coverage rule, so it is "can't tell" and leaves the family. The first run applied the rule to S14 only, a coding error against the plan; it is fixed and the first run is logged as superseded (TRIALS).
+3. **Added after the first run, robustness only, outside the family:** S14 on GA sales that are not floor or pit standing (`S14_nonfloor`). Reason: 75% of the GA sales in the S14 test are floor or pit sections, so S14 mostly measures location near the stage rather than the registered mechanism (GA tickets trade more easily).
+4. **Shared code, no change in results:**
+   - seat parsing moved from `explore.py` to `src/seats.py`, and the one-day-earlier variants of S18 and S19 to `src/signals.py` (`skip_variants`);
+   - the S20/S26 sales window in `signal_frame` is now joined day by day instead of joining all of a show's sales and then filtering (the X+K run took 40 minutes);
+   - `explore.py` rerun after each change: `explore_facts.json` byte-identical.
+5. **Time profile disclosed:** origins run from 2025-10-27 to 2026-11-28, but about 90% of the rows date from September to November 2026, and about 83% come from backfilled rather than live collection. Mode wasn't a pre-specified robustness split.
+6. **Verdicts are mechanical, from the headline test only.** Robustness results don't change a verdict. Where they disagree, the paper flags the signal and the G3 recommendation says so.
+Evidence: `research/004-hypothesis-tests/outputs/2026-11-29/tests_facts.json`, `test_table.csv`.
+Reversible: yes.
+Loick review: required at G3 (items 3 and 6 feed the sign-off)
+
+### D-038 | 2026-12-04 | 004-hypothesis-tests / revision plan after referee report v0.1 (committed before the revised results)
+Decision:
+1. **The headline tests and verdicts don't change.** Everything below is robustness or disclosure, outside the BH family, and every new statistic is a trial.
+2. **New robustness checks**, decided after the referee report and before running them:
+   - **Degrees of freedom:** for each family test, also a p-value with df = (number of origin weeks holding 90% of the test's rows) − 1, and BH over the family on those p-values. A pass that fails under it is flagged "knife-edge".
+   - **Cheapest-ask target:** the forecast passers (S19, S18, S02, S20) against the change in the cheapest ask (`y_floor`), the price nearer to what a buyer pays.
+   - **Origin-date fixed effects** in place of the month control, for every passing signal.
+   - **Live collection only** at 1 day for the passers, reported even under the 4-week coverage rule (live rows start on 2026-11-18), labelled "thin".
+   - **X only**, for every passing signal (the referee asked for it on dS02).
+   - **S19:** with S19 and S19_skip on common rows; with S18 as an added control; and with the target measured from t + 1 (h = 7 and 14), so the target never starts at the day-t median.
+   - **S20** at 2 weeks with sales in (t − 8, t − 1] (the value at origin t − 1).
+   - **Driscoll-Kraay with 5 lags** at 1 day for the passers.
+   - **S14:** floor GA against reserved floor seats, within the event-day.
+3. **Drop rule, committed before seeing the results.** A signal that passes the headline rule is recommended for dropping at G3 if, in any of K only, the fair check or untrimmed, its estimate at the passing horizon has the opposite sign or is below one third of the headline. Applied to every passing signal alike. Loick decides.
+4. **Prior-run label, rule stated.** A signal is "in development only, confirmation only in time" if the register lists `prior-run` as its source, or it is the driver version of such a signal. So S02, S03, S04, S06, S10, S13_us, S18 and the drivers dS02, dS03, dS04 and dS06. This adds dS02, dS03 and dS04 to the label (previously only dS06). K is not called "unseen" for them.
+5. **Trial IDs.** The first run keeps E-247 to E-481. The current run is renumbered from E-482. Its outputs were overwritten, which is now stated in TRIALS.
+6. **Corrections without new tests:**
+   - the dS06 cheapest-ask sentence is removed: the cheapest ask is the price most exposed to a mechanical channel (D-034 item 4);
+   - S14's mechanism is "not separable from location" rather than "not supported";
+   - the pass count follows the mechanical rule, with recommendations given separately;
+   - the break-even model results are reported for all 55 tests;
+   - premia are given as ratios (43.4 log points is 54%);
+   - break-even shares are on all rows;
+   - backfill shares are given at every horizon.
+7. **Stage 2 rerun record (referee question 6):** `explore_facts.json` SHA-256 after the code moves of D-037 item 4: recorded with the revised results.
+8. **Environment:** `linearmodels` 7.1 installed (free, open source) for a Driscoll-Kraay reference test; `requirements.txt` regenerated from the environment (it lacked scipy, statsmodels and pytest).
+Evidence: `papers/WP-2-tests/referee-v0.1.md`.
+Reversible: yes.
+Loick review: recommended (item 3 shapes the G3 recommendations)
+
+### D-039 | 2026-12-04 | Autoregressive terms and the daily ranking (Loick)
+Decision:
+1. **Autoregressive benchmark in Stage 6:** forecast-track models must also beat a model of each show's own past median changes (1, 7 and 14 days) with the lifecycle buckets, on the same rows. This is a benchmark, not a hypothesis, so it doesn't enter any BH family.
+2. **Autoregressive variants of S18 in Stage 4,** only if S18 passes G3: the 1-, 7- and 14-day own changes together, and the level against the trailing 4-week average. Each variant counts as a trial. Because the prior run saw price momentum, any gain from them can only be confirmed in time (HO-001 or the forward test).
+3. **The operational goal is a daily ranking:** each morning, after the data delivery from the owner's agent, score every live show with the frozen model and commit the ranking before outcomes are known. It is the Stage 7 forward test, run daily, in shadow mode until G7.
+4. **The ranking's target is still open (Q-011):** the median ask (D-030) is not what a buyer pays.
+Evidence: Loick's request of 2026-12-04; Stage 3 robustness (S19 predicts the median down but the cheapest ask up).
+Reversible: yes.
+Loick review: given (items 1 to 3); item 4 open
+
+### D-040 | 2026-12-04 | 004-hypothesis-tests / after referee report v0.2 (departures from D-038, logged before running)
+Decision:
+1. **Two more robustness checks, not in D-038:** the cheapest-ask reading of S19 gets the same shared-price checks as the median reading:
+   - S19 and S19_skip against the cheapest-ask change on common rows;
+   - the cheapest-ask change measured from t + 1 (h = 7 and 14).
+   Until they're in, the cheapest-ask result is provisional.
+2. **Logged after the fact:** S18 with the target from t + 1 was run in the D-038 revision but wasn't listed in D-038. It is a trial (E-482 onward) and is now recorded here.
+3. **Trial IDs:** an intermediate run reused E-482 to E-802 with identical statistics except an empty df-sensitivity column. It stays counted. The order of runs against commits isn't provable from git: the D-038 commit time (15:48) and the run logs are the only record.
+4. **S14 wording:** "passes the registered test; mechanism unresolved". The location reading is put to Loick as a question at G3, not adopted.
+5. **Wording fixes:**
+   - "live only" means the last 11 days of origins (2026-11-18 to 2026-11-28): backfill and live are split by date, so the Stage 7 collection-mode split stays confounded with time;
+   - the knife-edge df is min(weeks holding 90% of rows, artists) − 1.
+Evidence: `papers/WP-2-tests/referee-v0.2.md`.
+Reversible: yes.
+Loick review: no
+
+### D-041 | 2026-12-04 | Gate G3, decision 1 of 4: the passing list (Loick), and a segmentation addendum
+Decision:
+1. **Signals that go forward to Stage 4** (Loick, at G3):
+   - S19 (cheapest-to-median gap, forecast);
+   - S02 (Spotify listener growth, forecast; provisional, prior-run);
+   - dS06 (listing change, driver; provisional);
+   - S18 (last week's move, forecast; provisional and knife-edge);
+   - dS03 (follower change, driver; provisional and knife-edge);
+   - S20 (completed-sales volume, forecast, 2 weeks only; inconsistent across the halves).
+
+   Loick chose to keep S20, against the recommendation to leave it out.
+2. **Segmentation addendum (Loick's request: genre subgroups, with Simpson's paradox in mind),** set before any segmented result is computed:
+   - **Genre** from `performers.category` (one per artist), grouped so that each group has enough artists:
+     - Rock (Rock, Metal, Alternative, Folk);
+     - Country (Country, Rodeo);
+     - Hip-Hop/R&B;
+     - Pop/Dance (Pop, Dance/Electronic);
+     - Other (every other value, including Undefined and missing).
+   - **Artist size** as a second split: terciles of Spotify monthly listeners in `performer_tiers` (a snapshot value; used only to group artists, never as a signal).
+   - **For each passing signal**, at its passing horizons:
+     - (a) the headline regression with genre fixed effects added;
+     - (b) the same regression within each group;
+     - (c) a heterogeneity test across groups (Cochran's Q on the group estimates).
+   - **A Simpson's-paradox flag:** the pooled sign differs from the sign in most groups holding most of the rows, or the genre-effects estimate reverses the pooled sign.
+   - **Rules:** robustness only, outside the BH family, every statistic a trial. Groups with fewer than 15 artists are reported as "can't tell".
+Evidence: WP-2 v0.3; Loick's answer at G3.
+Reversible: yes.
+Loick review: given (item 1); item 2 at Loick's request
+
+### D-042 | 2026-12-04 | Gate G3, decision 2 of 4: dS02 dropped (Loick)
+Decision: dS02 (Spotify listener change over the same window, driver) is **rejected at G3** under the drop rule of D-038: K only +0.04 (t 0.2) and one weight per artist −0.06 (t −0.2), against +0.37 on the headline. S02 (Spotify growth as a forecast) is unaffected.
+Evidence: `research/004-hypothesis-tests/outputs/2026-11-29/tests_facts.json` key `d038_flags`.
+Reversible: yes (it can be re-tested in time, at Stage 6).
+Loick review: given
+
+### D-043 | 2026-12-04 | Gate G3, decision 3 of 4: S14 carried, mechanism open (Loick)
+Decision: S14 (GA vs reserved, within the event-day, completed sales) **passes G3 as registered, with its mechanism open.** Location near the stage (75% of the GA sales are floor or pit) and the registered mechanism (GA trades more easily) can't be separated on current data. Re-test when seat-level data arrives (Q-009). It is a level (hedonic) result, so it enters Stage 4 only for price-level models, not for price-change forecasts.
+Evidence: WP-2 v0.3, section 7 (GA).
+Reversible: yes.
+Loick review: given
+
+### D-044 | 2026-12-04 | Gate G3, decision 4 of 4: seat-premium bar, and G3 passed (Loick)
+Decision:
+1. **Materiality for seat premia** (price differences between seats of the same show): **1%** (1 point), the same 1-point figure as D-031. It changes no current verdict.
+2. **Gate G3 passed** (Loick, 2026-12-04), with D-041 to D-044:
+   - **pass:** S19, S02, dS06, S18, dS03, S20 (2 weeks only) and S14 (level; mechanism open);
+   - **rejected at G3:** dS02 (drop rule), and the signals rejected by the pre-registered rule: S03, S04_1w, S04_4w, S05, S06, S07, S09, S10, S13_us, S23, dS04 and S26;
+   - **can't tell:** S15;
+   - **not estimable yet:** S11, S12, S21, S24, S25, S27.
+
+   Prior-run signals (S02, S18, dS06, dS03) stay provisional until confirmed in time.
+3. **Before Stage 4:** the segmentation addendum (D-041 item 2) runs on the passing signals.
+Evidence: WP-2 v0.3; `research/004-hypothesis-tests/REPORT.md`.
+Reversible: yes.
+Loick review: given
+
+### D-045 | 2026-12-04 | Segmentation results, and DataIQ assessed
+Decision:
+1. **Segmentation (D-041 item 2) changes no G3 verdict:**
+   - no Simpson's-paradox flag;
+   - genre fixed effects leave every passing signal's estimate essentially unchanged.
+   - **Heterogeneity across genres:** S19 at 1 week (p 0.031) and dS03 (p 0.011), out of 24 Q tests.
+   - **S02** is clearest for small and medium artists.
+
+   Any genre or size interaction enters Stage 4 only with a written hypothesis (programme, Stage 4). WP-2 goes to v0.4 with section 7b.
+2. **DataIQ (Automatiq)** was assessed from public pages only (`docs/handoff/2026-12-04-dataiq-assessment.md`):
+   - **What it offers:** section-level live get-in across AQ and three retail exchanges, daily historical get-in per event (no AQ or Vivid history), and time-stamped broker sales by section.
+   - **Unknowns:** rate limits, price and history depth.
+   - **Rules until the provider answers Q-012:** no calls. When the key arrives, a one-off read-only sample before any bulk pull, and no paid calls without the owner's approval.
+Evidence: `research/004-hypothesis-tests/outputs/2026-11-29/segmentation_facts.json`; the DataIQ OpenAPI spec (public).
+Reversible: yes.
+Loick review: recommended (item 2)
+
+### D-046 | 2026-12-04 | DataIQ sample pull (Loick's request)
+Decision: with the key in `.env` (never printed or committed), 11 read-only calls were made to see the data's shape: no bulk export, 3 seconds apart, an honest client name. A first attempt to fetch the public spec with a browser-like client name was blocked by the session's safety check and dropped; every call since identifies itself as a research script. The findings are in `docs/handoff/2026-12-04-dataiq-assessment.md` ("Sample pull"). No DataIQ data enters any analysis until the provider answers Q-012 (history depth, limits, terms) and a linking method to our shows is validated.
+Evidence: `data/raw/dataiq-sample-2026-12-04/calls.json` (not committed).
+Reversible: n/a.
+Loick review: recommended

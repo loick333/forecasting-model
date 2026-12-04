@@ -100,8 +100,9 @@ def signal_frame(raw: Path, panel: pd.DataFrame, ev: pd.DataFrame, origins: pd.D
     sa = pd.read_parquet(raw / "ticker_sales.parquet", columns=["event_id", "sold_at", "listed_at", "quantity"])
     sa["d"] = sa["sold_at"].dt.tz_convert("America/Toronto").dt.tz_localize(None).dt.normalize()
     sa["hrs"] = (sa["sold_at"] - sa["listed_at"]).dt.total_seconds() / 3600
-    win = O[["event_id", "day"]].merge(sa, on="event_id")
-    win = win[(win["d"] <= win["day"]) & (win["d"] > win["day"] - pd.Timedelta(days=7))]
+    keys = O[["event_id", "day"]].drop_duplicates()
+    win = pd.concat([keys.assign(d=keys["day"] - pd.Timedelta(days=k)).merge(sa, on=["event_id", "d"]) for k in range(7)],
+                    ignore_index=True)  # sales dated in (t - 7, t], joined day by day instead of all sales then filtered
     agg = win.groupby(["event_id", "day"]).agg(n_sales=("d", "size"), hrs=("hrs", "median")).reset_index()
     O = O.merge(agg, on=["event_id", "day"], how="left")
     has_sales_data = O["event_id"].isin(sa["event_id"])
@@ -148,3 +149,16 @@ def driver_changes(raw: Path, T: pd.DataFrame, ev: pd.DataFrame) -> pd.DataFrame
         g["dS04"] = chg(wiki, "wiki7")
         out.append(g)
     return pd.concat(out, ignore_index=True).drop(columns="performer_id").replace([np.inf, -np.inf], np.nan)
+
+
+def skip_variants(panel: pd.DataFrame, Sg: pd.DataFrame) -> pd.DataFrame:
+    """One-day-earlier variants of S18 and S19 (D-034 item 3), so the signal and the target
+    don't share the day-t price. Same source only. Adds S18_skip and S19_skip to Sg."""
+    prev = panel[["event_id", "day", "median", "floor", "origin"]]
+    p1 = prev.assign(day=prev["day"] + pd.Timedelta(days=1)).rename(columns={"median": "m1", "floor": "f1", "origin": "o1"})
+    p8 = prev.assign(day=prev["day"] + pd.Timedelta(days=8)).rename(columns={"median": "m8", "origin": "o8"})[["event_id", "day", "m8", "o8"]]
+    S = Sg.merge(p1, on=["event_id", "day"], how="left").merge(p8, on=["event_id", "day"], how="left")
+    ok = (S["o1"] == S["origin"]) & (S["o8"] == S["origin"])
+    S["S18_skip"] = np.where(ok, np.log(S["m1"] / S["m8"]), np.nan)
+    S["S19_skip"] = np.where(S["o1"] == S["origin"], np.log(S["m1"] / S["f1"]), np.nan)
+    return S.drop(columns=["m1", "f1", "o1", "m8", "o8"])

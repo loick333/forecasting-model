@@ -59,3 +59,14 @@ def test_asof_lag_is_enforced_leaky_fixture_must_differ():
     left = pd.DataFrame({"performer_id": [1], "metric": ["m"], "day": [pd.Timestamp("2026-11-20")]})
     leaky, safe = _asof(daily, left, 0).iloc[0], _asof(daily, left, 7).iloc[0]
     assert leaky == 19.0 and safe == 12.0
+
+
+def test_skip_variants_use_only_the_day_before():
+    from src.signals import skip_variants
+    P = toy_panel()
+    S = skip_variants(P, P[["event_id", "day", "origin"]])
+    r = S[S["day"] == pd.Timestamp("2026-11-09")].iloc[0]  # i = 8, all series
+    assert np.isclose(r["S18_skip"], np.log((100 + 7) / (100 + 0)))
+    assert np.isclose(r["S19_skip"], np.log((100 + 7) / (60 + 7)))
+    first_snap = S[S["day"] == pd.Timestamp("2026-11-11")].iloc[0]  # day before is snapshot, but 8 days before is series
+    assert np.isnan(first_snap["S18_skip"])

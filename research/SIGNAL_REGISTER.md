@@ -90,3 +90,29 @@ H18 to H27 are new hypotheses proposed with this register. H1 to H17 are as in `
 | S26 | Median hours to sell, last 7 days | to-test (data-found standard) | K |
 | S27 | Share of listings cut, last 7 days | not estimable yet (4 days of AQ changes) | K |
 | S08, S16, S17, S22 | | parked | |
+
+## Stage 3 results (2026-12-04; D-037, D-038). **G3 passed (Loick, D-041 to D-044)**
+
+**G3 statuses:**
+- **passed G3:** S19, S02 (provisional), S18 (provisional, knife-edge), S20 (2 weeks only), dS06 (driver, provisional), dS03 (driver, provisional, knife-edge), S14 (level, mechanism open);
+- **rejected at G3:** dS02 (drop rule), S03, S04_1w, S04_4w, S05, S06, S07, S09, S10, S13_us, S23, dS04, S26;
+- **can't tell:** S15.
+
+The status column of the main table is superseded by this list from G3 on.
+
+Effects are points of price change per standard deviation at 1 week (headline), from `research/004-hypothesis-tests/outputs/2026-11-29/tests_facts.json`. "Knife-edge": fails BH under the stricter df (D-038).
+
+| Signal | Track | Verdict (pre-registered rule) | 1-week effect (t) | Notes | Recommendation |
+|---|---|---|---|---|---|
+| S19 | forecast | passes | −2.06 (−6.6) | robust everywhere; cheapest ask +1.22 (gap closes from both ends) | pass |
+| S02 | forecast | passes; prior-run | +0.53 (+3.4) | survives stricter df; cheapest ask +0.54 | pass, provisional |
+| S18 | forecast | passes; prior-run | −0.66 (−2.3) | knife-edge; no effect on the cheapest ask; weak from t + 1 | pass, provisional and knife-edge (basis for Stage 4 AR variants, D-039) |
+| S20 | forecast | passes at 2 weeks only | 2 weeks +1.04 (+3.2) | K +1.54 but X +0.18; all backfilled | weak |
+| dS06 | driver | passes; prior-run | −2.76 (−5.8) | robust; mechanics not separable | pass as a driver, provisional |
+| dS03 | driver | passes; prior-run | +0.53 (+2.4) | knife-edge | pass, provisional and knife-edge |
+| dS02 | driver | passes; prior-run | +0.37 (+2.9) | drop rule triggered: K +0.04, one-per-artist −0.06 | drop |
+| S14 | level | passes | +43.4 log points (ratio +54%) | location (floor, pit) not separable from the registered mechanism | passes the registered test; mechanism unresolved (question at G3) |
+| S15 | level | can't tell (27 artists) | +7.2 log points | | can't tell |
+| S03, S04_1w, S04_4w, S05, S06, S07, S09, S10, S13_us, S23 | forecast | rejected | | S06 significant at 1 day but below the 0.25-point bar | |
+| dS04 | driver | rejected | | | |
+| S26 | forecast (K) | rejected | +0.07 (+0.2) | | |

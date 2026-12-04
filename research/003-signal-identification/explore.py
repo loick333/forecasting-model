@@ -16,7 +16,8 @@ from scipy.stats import t as tdist
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from src.panel import vivid_daily  # noqa: E402
-from src.signals import FOLLOWERS, _daily, _growth, _mean2, _wiki_sums, driver_changes, signal_frame  # noqa: E402
+from src.seats import load_sales, seat_frame  # noqa: E402
+from src.signals import FOLLOWERS, _daily, _growth, _mean2, _wiki_sums, driver_changes, signal_frame, skip_variants  # noqa: E402
 from src.targets import DTS_BUCKETS, DTS_LABELS, event_frame, targets  # noqa: E402
 
 HORIZONS = (1, 7, 14)
@@ -159,9 +160,7 @@ def main(date: str) -> None:
     F["volatility"] = {f"{b}/{o}": {"sd": float(r["sd"]), "zero_share": float(r["zero_share"]), "n": int(r["n"])} for (b, o), r in vol.iterrows()}
 
     # ---------- Stylized fact 3: asks vs completed sales (Vivid, same event-day, priced sales only) ----------
-    sa = pd.read_parquet(raw / "ticker_sales.parquet", columns=["event_id", "marketplace", "sold_at", "price", "section", "row", "quantity"])
-    sa = sa[sa["event_id"].isin(X) & sa["price"].notna()].copy()
-    sa["day"] = sa["sold_at"].dt.tz_convert("America/Toronto").dt.tz_localize(None).dt.normalize()
+    sa = load_sales(raw, X)
     vs_sales = sa[sa["marketplace"] == "vs"].groupby(["event_id", "day"]).agg(sale_med=("price", "median"), n=("price", "size")).reset_index()
     g = vs_sales[vs_sales["n"] >= 3].merge(P[["event_id", "day", "median", "floor", "dts"]], on=["event_id", "day"])
     g["ratio_median"] = g["sale_med"] / g["median"]
@@ -177,14 +176,8 @@ def main(date: str) -> None:
 
     # ---------- Signals at origin (incl. one-day-earlier S18/S19), driver changes ----------
     Sg = signal_frame(raw, P, ev, T[["event_id", "day"]])
-    prev = P[["event_id", "day", "median", "floor", "origin"]]
-    p1 = prev.assign(day=prev["day"] + pd.Timedelta(days=1)).rename(columns={"median": "m1", "floor": "f1", "origin": "o1"})
-    p8 = prev.assign(day=prev["day"] + pd.Timedelta(days=8)).rename(columns={"median": "m8", "origin": "o8"})[["event_id", "day", "m8", "o8"]]
-    Sg = Sg.merge(p1, on=["event_id", "day"], how="left").merge(p8, on=["event_id", "day"], how="left")
-    ok = (Sg["o1"] == Sg["origin"]) & (Sg["o8"] == Sg["origin"])
-    Sg["S18_skip"] = np.where(ok, np.log(Sg["m1"] / Sg["m8"]), np.nan)
-    Sg["S19_skip"] = np.where(Sg["o1"] == Sg["origin"], np.log(Sg["m1"] / Sg["f1"]), np.nan)
-    M = T.merge(Sg.drop(columns=["performer_id", "dts", "tier", "origin", "m1", "f1", "o1", "m8", "o8"]), on=["event_id", "day"], how="left")
+    Sg = skip_variants(P, Sg)
+    M = T.merge(Sg.drop(columns=["performer_id", "dts", "tier", "origin"]), on=["event_id", "day"], how="left")
     M = M.merge(driver_changes(raw, T, ev).drop(columns=["dS06"]), on=["event_id", "day", "h"], how="left")
     M["dS06"] = M["dlistings"]
     M = M.replace([np.inf, -np.inf], np.nan)
@@ -257,14 +250,8 @@ def main(date: str) -> None:
                        "rho_spotify_followers_youtube_subscribers": round(float(grow["spotify_followers"].corr(grow["youtube_subscribers"], method="spearman")), 2)}
 
     # ---------- Seat quality on completed sales (X), within section and within event-day ----------
-    sa["n_day"] = sa.groupby(["event_id", "day"])["price"].transform("size")
-    s3 = sa[sa["n_day"] >= 5].copy()
-    s3["rel_day"] = np.log(s3["price"]) - np.log(s3.groupby(["event_id", "day"])["price"].transform("median"))
-    s3["n_sec"] = s3.groupby(["event_id", "day", "section"])["price"].transform("size")
-    s3["rel_section"] = np.where(s3["n_sec"] >= 3, np.log(s3["price"]) - np.log(s3.groupby(["event_id", "day", "section"])["price"].transform("median")), np.nan)
-    rown = pd.to_numeric(s3["row"].where(s3["row"].fillna("").str.fullmatch(r"\d{1,3}")), errors="coerce")
-    s3["row_bucket"] = pd.cut(rown, [0, 5, 10, 20, 1000], labels=["1-5", "6-10", "11-20", "21+"])
-    s3["ga"] = s3["section"].fillna("").str.upper().str.contains(r"\bGA\b|GENERAL", regex=True) | s3["row"].fillna("").str.upper().eq("GA")
+    s3 = seat_frame(sa)
+    rown = s3["rown"]
     sales_dts = (s3["event_id"].map(ev.set_index("event_id")["local_date"]) - s3["day"]).dt.days
     within = s3.dropna(subset=["rel_section", "row_bucket"])
     rng = np.random.default_rng(20261201)

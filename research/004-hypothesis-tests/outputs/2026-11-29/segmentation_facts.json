@@ -1,0 +1,779 @@
+{
+  "snapshot": "2026-11-29",
+  "genre_groups": {
+    "Country": 34,
+    "Hip-Hop/R&B": 43,
+    "Other": 59,
+    "Pop/Dance": 41,
+    "Rock": 67
+  },
+  "size_groups": {
+    "large": 44,
+    "medium": 43,
+    "small": 44,
+    "unknown": 113
+  },
+  "size_cutoffs_listeners": [
+    2362806,
+    9711690
+  ],
+  "results": {
+    "forecast/S19/h1": {
+      "pooled": -0.509,
+      "pooled_t": -6.24,
+      "genre_fe": -0.524,
+      "genre_fe_t": -6.86,
+      "genre": {
+        "groups": {
+          "Country": {
+            "effect": -0.567,
+            "t": -2.63
+          },
+          "Hip-Hop/R&B": {
+            "effect": -0.692,
+            "t": -4.55
+          },
+          "Other": {
+            "effect": -0.574,
+            "t": -5.37
+          },
+          "Pop/Dance": {
+            "effect": -0.29,
+            "t": -2.49
+          },
+          "Rock": {
+            "effect": -0.593,
+            "t": -5.22
+          }
+        },
+        "heterogeneity": {
+          "q": 5.866,
+          "df": 4,
+          "p": 0.2093
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "size": {
+        "groups": {
+          "large": {
+            "effect": -0.452,
+            "t": -2.81
+          },
+          "medium": {
+            "effect": -0.464,
+            "t": -4.48
+          },
+          "small": {
+            "effect": -0.499,
+            "t": -3.76
+          },
+          "unknown": {
+            "effect": -0.693,
+            "t": -4.12
+          }
+        },
+        "heterogeneity": {
+          "q": 1.512,
+          "df": 3,
+          "p": 0.6794
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "simpson_flag": false
+    },
+    "forecast/S19/h7": {
+      "pooled": -2.058,
+      "pooled_t": -6.57,
+      "genre_fe": -2.108,
+      "genre_fe_t": -6.67,
+      "genre": {
+        "groups": {
+          "Country": {
+            "effect": -2.532,
+            "t": -1.52
+          },
+          "Hip-Hop/R&B": {
+            "effect": -3.523,
+            "t": -5.69
+          },
+          "Other": {
+            "effect": -2.317,
+            "t": -3.74
+          },
+          "Pop/Dance": {
+            "effect": -1.24,
+            "t": -3.25
+          },
+          "Rock": {
+            "effect": -2.239,
+            "t": -5.31
+          }
+        },
+        "heterogeneity": {
+          "q": 10.631,
+          "df": 4,
+          "p": 0.031
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "size": {
+        "groups": {
+          "large": {
+            "effect": -1.629,
+            "t": -4.17
+          },
+          "medium": {
+            "effect": -2.928,
+            "t": -3.76
+          },
+          "small": {
+            "effect": -1.669,
+            "t": -2.62
+          },
+          "unknown": {
+            "effect": -2.758,
+            "t": -3.52
+          }
+        },
+        "heterogeneity": {
+          "q": 3.51,
+          "df": 3,
+          "p": 0.3195
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "simpson_flag": false
+    },
+    "forecast/S19/h14": {
+      "pooled": -3.452,
+      "pooled_t": -6.88,
+      "genre_fe": -3.515,
+      "genre_fe_t": -6.88,
+      "genre": {
+        "groups": {
+          "Country": {
+            "effect": -4.531,
+            "t": -1.8
+          },
+          "Hip-Hop/R&B": {
+            "effect": -5.617,
+            "t": -5.26
+          },
+          "Other": {
+            "effect": -4.308,
+            "t": -3.99
+          },
+          "Pop/Dance": {
+            "effect": -2.227,
+            "t": -2.98
+          },
+          "Rock": {
+            "effect": -3.552,
+            "t": -4.96
+          }
+        },
+        "heterogeneity": {
+          "q": 7.518,
+          "df": 4,
+          "p": 0.1109
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "size": {
+        "groups": {
+          "large": {
+            "effect": -3.156,
+            "t": -4.25
+          },
+          "medium": {
+            "effect": -4.497,
+            "t": -3.61
+          },
+          "small": {
+            "effect": -2.893,
+            "t": -2.52
+          },
+          "unknown": {
+            "effect": -4.516,
+            "t": -4.22
+          }
+        },
+        "heterogeneity": {
+          "q": 1.989,
+          "df": 3,
+          "p": 0.5748
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "simpson_flag": false
+    },
+    "forecast/S02/h7": {
+      "pooled": 0.527,
+      "pooled_t": 3.41,
+      "genre_fe": 0.527,
+      "genre_fe_t": 3.35,
+      "genre": {
+        "groups": {
+          "Country": {
+            "effect": 2.754,
+            "t": 1.43
+          },
+          "Hip-Hop/R&B": {
+            "effect": 0.636,
+            "t": 1.33
+          },
+          "Other": {
+            "effect": -0.053,
+            "t": -0.17
+          },
+          "Pop/Dance": {
+            "effect": 0.267,
+            "t": 0.87
+          },
+          "Rock": {
+            "effect": 0.751,
+            "t": 2.3
+          }
+        },
+        "heterogeneity": {
+          "q": 5.215,
+          "df": 4,
+          "p": 0.2659
+        },
+        "row_share_same_sign_as_pooled": 0.854
+      },
+      "size": {
+        "groups": {
+          "large": {
+            "effect": 0.247,
+            "t": 1.2
+          },
+          "medium": {
+            "effect": 1.348,
+            "t": 2.74
+          },
+          "small": {
+            "effect": 0.784,
+            "t": 2.41
+          },
+          "unknown": {
+            "effect": 0.463,
+            "t": 0.62
+          }
+        },
+        "heterogeneity": {
+          "q": 5.235,
+          "df": 3,
+          "p": 0.1554
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "simpson_flag": false
+    },
+    "forecast/S02/h14": {
+      "pooled": 1.255,
+      "pooled_t": 2.99,
+      "genre_fe": 1.191,
+      "genre_fe_t": 2.65,
+      "genre": {
+        "groups": {
+          "Country": {
+            "effect": 8.303,
+            "t": 1.85
+          },
+          "Hip-Hop/R&B": {
+            "effect": 1.619,
+            "t": 1.38
+          },
+          "Other": {
+            "effect": 0.017,
+            "t": 0.02
+          },
+          "Pop/Dance": {
+            "effect": 0.961,
+            "t": 1.53
+          },
+          "Rock": {
+            "effect": 1.335,
+            "t": 1.6
+          }
+        },
+        "heterogeneity": {
+          "q": 4.125,
+          "df": 4,
+          "p": 0.3894
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "size": {
+        "groups": {
+          "large": {
+            "effect": 0.571,
+            "t": 1.32
+          },
+          "medium": {
+            "effect": 2.905,
+            "t": 3.04
+          },
+          "unknown": {
+            "effect": 0.823,
+            "t": 0.76
+          }
+        },
+        "heterogeneity": {
+          "q": 4.975,
+          "df": 2,
+          "p": 0.0831
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "simpson_flag": false
+    },
+    "forecast/S18/h7": {
+      "pooled": -0.661,
+      "pooled_t": -2.31,
+      "genre_fe": -0.666,
+      "genre_fe_t": -2.33,
+      "genre": {
+        "groups": {
+          "Country": {
+            "effect": 0.122,
+            "t": 0.11
+          },
+          "Hip-Hop/R&B": {
+            "effect": -2.184,
+            "t": -3.06
+          },
+          "Other": {
+            "effect": -0.446,
+            "t": -1.04
+          },
+          "Pop/Dance": {
+            "effect": -0.205,
+            "t": -0.5
+          },
+          "Rock": {
+            "effect": -0.874,
+            "t": -2.88
+          }
+        },
+        "heterogeneity": {
+          "q": 7.076,
+          "df": 4,
+          "p": 0.1319
+        },
+        "row_share_same_sign_as_pooled": 0.897
+      },
+      "size": {
+        "groups": {
+          "large": {
+            "effect": -0.903,
+            "t": -1.87
+          },
+          "medium": {
+            "effect": -0.06,
+            "t": -0.11
+          },
+          "small": {
+            "effect": -1.306,
+            "t": -2.6
+          },
+          "unknown": {
+            "effect": -0.744,
+            "t": -2.07
+          }
+        },
+        "heterogeneity": {
+          "q": 2.967,
+          "df": 3,
+          "p": 0.3967
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "simpson_flag": false
+    },
+    "forecast/S18/h14": {
+      "pooled": -1.082,
+      "pooled_t": -2.28,
+      "genre_fe": -1.1,
+      "genre_fe_t": -2.41,
+      "genre": {
+        "groups": {
+          "Country": {
+            "effect": 0.166,
+            "t": 0.13
+          },
+          "Hip-Hop/R&B": {
+            "effect": -2.465,
+            "t": -2.8
+          },
+          "Other": {
+            "effect": -0.621,
+            "t": -0.87
+          },
+          "Pop/Dance": {
+            "effect": -0.532,
+            "t": -0.97
+          },
+          "Rock": {
+            "effect": -1.685,
+            "t": -3.77
+          }
+        },
+        "heterogeneity": {
+          "q": 6.446,
+          "df": 4,
+          "p": 0.1682
+        },
+        "row_share_same_sign_as_pooled": 0.901
+      },
+      "size": {
+        "groups": {
+          "large": {
+            "effect": -0.891,
+            "t": -1.94
+          },
+          "medium": {
+            "effect": -0.559,
+            "t": -0.73
+          },
+          "small": {
+            "effect": -2.669,
+            "t": -3.0
+          },
+          "unknown": {
+            "effect": -0.938,
+            "t": -1.77
+          }
+        },
+        "heterogeneity": {
+          "q": 3.891,
+          "df": 3,
+          "p": 0.2735
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "simpson_flag": false
+    },
+    "forecast/S20/h14": {
+      "pooled": 1.042,
+      "pooled_t": 3.24,
+      "genre_fe": 1.063,
+      "genre_fe_t": 3.37,
+      "genre": {
+        "groups": {
+          "Country": {
+            "effect": 0.034,
+            "t": 0.04
+          },
+          "Hip-Hop/R&B": {
+            "effect": 1.536,
+            "t": 2.52
+          },
+          "Other": {
+            "effect": -0.613,
+            "t": -0.63
+          },
+          "Pop/Dance": {
+            "effect": 1.646,
+            "t": 2.34
+          },
+          "Rock": {
+            "effect": 0.733,
+            "t": 0.96
+          }
+        },
+        "heterogeneity": {
+          "q": 5.619,
+          "df": 4,
+          "p": 0.2294
+        },
+        "row_share_same_sign_as_pooled": 0.807
+      },
+      "size": {
+        "groups": {
+          "large": {
+            "effect": 1.557,
+            "t": 3.56
+          },
+          "medium": {
+            "effect": -0.468,
+            "t": -0.63
+          },
+          "small": {
+            "effect": 0.792,
+            "t": 0.62
+          },
+          "unknown": {
+            "effect": 1.51,
+            "t": 2.63
+          }
+        },
+        "heterogeneity": {
+          "q": 6.167,
+          "df": 3,
+          "p": 0.1038
+        },
+        "row_share_same_sign_as_pooled": 0.725
+      },
+      "simpson_flag": false
+    },
+    "driver/dS06/h1": {
+      "pooled": -0.856,
+      "pooled_t": -8.2,
+      "genre_fe": -0.856,
+      "genre_fe_t": -8.13,
+      "genre": {
+        "groups": {
+          "Country": {
+            "effect": -1.384,
+            "t": -5.43
+          },
+          "Hip-Hop/R&B": {
+            "effect": -1.261,
+            "t": -3.89
+          },
+          "Other": {
+            "effect": -0.69,
+            "t": -4.7
+          },
+          "Pop/Dance": {
+            "effect": -0.88,
+            "t": -3.19
+          },
+          "Rock": {
+            "effect": -0.648,
+            "t": -4.99
+          }
+        },
+        "heterogeneity": {
+          "q": 9.298,
+          "df": 4,
+          "p": 0.0541
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "size": {
+        "groups": {
+          "large": {
+            "effect": -0.921,
+            "t": -4.94
+          },
+          "medium": {
+            "effect": -0.723,
+            "t": -3.42
+          },
+          "small": {
+            "effect": -1.039,
+            "t": -6.28
+          },
+          "unknown": {
+            "effect": -0.742,
+            "t": -4.36
+          }
+        },
+        "heterogeneity": {
+          "q": 2.167,
+          "df": 3,
+          "p": 0.5384
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "simpson_flag": false
+    },
+    "driver/dS06/h7": {
+      "pooled": -2.762,
+      "pooled_t": -5.81,
+      "genre_fe": -2.765,
+      "genre_fe_t": -5.77,
+      "genre": {
+        "groups": {
+          "Country": {
+            "effect": -6.582,
+            "t": -3.85
+          },
+          "Hip-Hop/R&B": {
+            "effect": -2.713,
+            "t": -2.44
+          },
+          "Other": {
+            "effect": -2.049,
+            "t": -2.29
+          },
+          "Pop/Dance": {
+            "effect": -3.156,
+            "t": -4.62
+          },
+          "Rock": {
+            "effect": -1.843,
+            "t": -3.12
+          }
+        },
+        "heterogeneity": {
+          "q": 8.111,
+          "df": 4,
+          "p": 0.0876
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "size": {
+        "groups": {
+          "large": {
+            "effect": -2.394,
+            "t": -5.22
+          },
+          "medium": {
+            "effect": -2.6,
+            "t": -2.03
+          },
+          "small": {
+            "effect": -2.921,
+            "t": -4.4
+          },
+          "unknown": {
+            "effect": -3.135,
+            "t": -3.89
+          }
+        },
+        "heterogeneity": {
+          "q": 0.841,
+          "df": 3,
+          "p": 0.8397
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "simpson_flag": false
+    },
+    "driver/dS06/h14": {
+      "pooled": -3.375,
+      "pooled_t": -3.76,
+      "genre_fe": -3.384,
+      "genre_fe_t": -3.75,
+      "genre": {
+        "groups": {
+          "Country": {
+            "effect": -6.974,
+            "t": -2.24
+          },
+          "Hip-Hop/R&B": {
+            "effect": -2.345,
+            "t": -1.41
+          },
+          "Other": {
+            "effect": -1.661,
+            "t": -1.07
+          },
+          "Pop/Dance": {
+            "effect": -5.364,
+            "t": -6.31
+          },
+          "Rock": {
+            "effect": -2.295,
+            "t": -2.09
+          }
+        },
+        "heterogeneity": {
+          "q": 8.967,
+          "df": 4,
+          "p": 0.0619
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "size": {
+        "groups": {
+          "large": {
+            "effect": -3.393,
+            "t": -3.7
+          },
+          "medium": {
+            "effect": -3.016,
+            "t": -1.58
+          },
+          "small": {
+            "effect": -4.033,
+            "t": -5.02
+          },
+          "unknown": {
+            "effect": -2.665,
+            "t": -1.98
+          }
+        },
+        "heterogeneity": {
+          "q": 0.899,
+          "df": 3,
+          "p": 0.8256
+        },
+        "row_share_same_sign_as_pooled": 1.0
+      },
+      "simpson_flag": false
+    },
+    "driver/dS03/h7": {
+      "pooled": 0.527,
+      "pooled_t": 2.35,
+      "genre_fe": 0.535,
+      "genre_fe_t": 2.41,
+      "genre": {
+        "groups": {
+          "Country": {
+            "effect": 0.943,
+            "t": 2.04
+          },
+          "Hip-Hop/R&B": {
+            "effect": 0.883,
+            "t": 1.51
+          },
+          "Other": {
+            "effect": -0.236,
+            "t": -1.19
+          },
+          "Pop/Dance": {
+            "effect": 0.729,
+            "t": 2.06
+          },
+          "Rock": {
+            "effect": 0.892,
+            "t": 1.9
+          }
+        },
+        "heterogeneity": {
+          "q": 13.046,
+          "df": 4,
+          "p": 0.0111
+        },
+        "row_share_same_sign_as_pooled": 0.842
+      },
+      "size": {
+        "groups": {
+          "large": {
+            "effect": 0.586,
+            "t": 1.89
+          },
+          "medium": {
+            "effect": 0.561,
+            "t": 1.4
+          },
+          "small": {
+            "effect": -0.336,
+            "t": -0.27
+          },
+          "unknown": {
+            "effect": 0.594,
+            "t": 1.53
+          }
+        },
+        "heterogeneity": {
+          "q": 0.539,
+          "df": 3,
+          "p": 0.9102
+        },
+        "row_share_same_sign_as_pooled": 0.831
+      },
+      "simpson_flag": false
+    }
+  },
+  "trials": {
+    "first": "E-811",
+    "last": "E-942",
+    "count": 132
+  }
+}
