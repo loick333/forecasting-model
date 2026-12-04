@@ -9,10 +9,10 @@ What data signals are statistically relevant to be turned into explainable mathe
 
 | Stage | Item | Status | Gate | Blocked by |
 |---|---|---|---|---|
-| 0 Framing and pre-registration | 001-framing | **In progress:** draft register (S01 to S24, H18 to H24 new) | G0: Loick approves the register, expected signs, base measures and materiality threshold | Loick's review |
+| 0 Framing and pre-registration | 001-framing | **Done; G0 passed** (2026-11-29): 27 signals locked, materiality 0.25 points, horizons 1 day and 1 week plus 2 weeks secondary | G0 | |
 | 1 Data pull and quality control | 002-data-pull | **Done; G1 passed.** Snapshot 2026-11-29, split drawn, WP-1 v0.1 | G1 | (Ran before G0, since Stage 1 tests nothing) |
-| 2 Signal identification (X) | 003-signal-identification | Not started | G2 | G0 (Q-006); ideally the 212-concert history first (Q-003) |
-| 3 Hypothesis testing | 004-hypothesis-tests | Not started | G3 | Stage 2 |
+| 2 Signal identification (X) | 003-signal-identification | **Done; G2 passed** (2026-11-30): stylized facts and exploration on X, WP-1 v0.4 Part B | G2 | |
+| 3 Hypothesis testing | 004-hypothesis-tests | **Ready to start** | G3 (Loick) | Ideally the 212-concert history first (Q-003) |
 | 4 Feature engineering | 005-features | Not started | G4 | Stage 3 |
 | 5 In-sample modelling | 006-in-sample | Not started | G5 | Stage 4 |
 | 6 Out-of-sample testing | 007-out-of-sample | Not started | G6 (Loick opens HO-001) | Stage 5, enough data after cutoff C |
@@ -21,7 +21,7 @@ What data signals are statistically relevant to be turned into explainable mathe
 ## Papers
 | Paper | Status |
 |---|---|
-| WP-1 Data and stylized facts | **v0.3 draft** (data part, with memo to the PI). Referee v0.1: major revision; v0.2: minor revision; both answered (`response-v0.1.md`, `response-v0.2.md`) |
+| WP-1 Data and stylized facts | **v0.4 draft** (adds the primer and Part B, Stage 2). Earlier: v0.3 (data part, with memo to the PI). Referee v0.1: major revision; v0.2: minor revision; both answered (`response-v0.1.md`, `response-v0.2.md`) |
 | WP-2 Hypothesis tests | Not started |
 | WP-3 Models in and out of sample | Not started |
 | WP-4 Robustness and forward test | Not started |

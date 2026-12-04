@@ -2,11 +2,11 @@
 
 **Applies to:** every agent (Claude Code session, subagent or reviewer) that does research in this repository.
 **Owner:** Loick. Only he amends this file (section 13).
-**Version:** 1.5, 2026-11-29.
+**Version:** 1.6, 2026-11-29.
 
 This repository is Loick's own research on resale ticket prices for Recherche Bas-Canada, a ticket-resale business run by a friend. It has two goals:
 
-1. **Forecast** how resale prices move at 1 week and 1 month ahead, and above all find out what to buy.
+1. **Forecast** how resale prices move 1 day and 1 week ahead (2 weeks as a secondary check), and above all find out what to buy.
 2. **Measure the risk** of the ticket book the company holds (portfolio VaR and ES).
 
 It continues the work that the company's own agent ran on 2026-11-22 (`docs/context/prior-run-2026-11-22/`). Read `docs/STATUS.md` to see where the research stands.
@@ -297,7 +297,7 @@ These come from the owner and from the prior run. Treat them as defaults, and lo
 - **Costs:** a 6.8% seller fee on the resale price. Financing is a $200,000 margin loan at 1% a month on the amount drawn, with a $50,000 minimum charge. Interest starts at payment to the seller.
 - **Break-even rise:** about 7.3% for an immediate sale, 7.5% at 1 week and 8.4% at 1 month.
 - **Sell rule:** 1.25 × cost (a 20% margin on the sale price). Use 1.333 × cost as a robustness check.
-- **Horizons:** forecasts at 1 week (headline) and 1 month. Risk at 1 day (headline) and 1 week. Don't add horizons without Loick.
+- **Horizons:** forecasts at 1 day and 1 week (both headline), with 2 weeks as a secondary check. 1 month is dropped (D-029). Risk at 1 day (headline) and 1 week. Don't add horizons without Loick.
 - **Venue tiers:** small (under 5,000 seats), medium (5,000 to 20,000), large (over 20,000), plus "unknown" as its own tier (never imputed).
 - **Price target:** the Vivid Seats median listed price before fees, at event level, until listing-level data allows the hedonic index (brief Model A0).
 - **Asks overstate exits:** completed sales clear at about 0.66 × the median ask.
@@ -323,3 +323,4 @@ Only Loick changes this file. If you think a rule is wrong or missing, add a pro
 | 1.3 | 2026-11-29 | The research programme (`RESEARCH_PROGRAMME.md`) joins the order of authority; principle 3 distinguishes the driver and forecast tracks; working papers, referee reports, the signal register and the trials ledger are added. |
 | 1.4 | 2026-11-29 | The primary data source is a read-only database connection over Meshnet, with pull rules in 8.2; stop condition 2 narrowed to match; the inbox stays as a second channel. |
 | 1.5 | 2026-11-29 | The connection runs through a Cloudflare Access tunnel instead of Meshnet (Meshnet couldn't connect). The pull rules are unchanged. |
+| 1.6 | 2026-11-29 | Horizons: 1 day and 1 week (headline), 2 weeks secondary, 1 month dropped (Loick, D-029). |

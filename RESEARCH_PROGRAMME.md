@@ -173,7 +173,7 @@ Every stage has the same parts: **inputs → work → outputs → gate**. At a g
 | Standard errors | Cluster by artist; two-way by artist and week, or Driscoll-Kraay; the most conservative is the headline | Cameron, Gelbach and Miller (2011); Driscoll and Kraay (1998) |
 | Multiple testing, pre-specified family | Benjamini-Hochberg FDR, q = 0.10 | Benjamini and Hochberg (1995) |
 | Multiple testing, data-found signals | \|t\| ≥ 3.0, and replicated on K | Harvey, Liu and Zhu (2016) |
-| Materiality | A one-standard-deviation move in the signal shifts the expected 1-week log change by at least 0.5 percentage points (about 1/15 of the break-even hurdle), or the probability of clearing break-even by at least 2 points | Programme default; Loick can change it at G0 |
+| Materiality | A one-standard-deviation move in the signal shifts the expected log price change by at least 0.25 percentage points (about 1/30 of the break-even hurdle), or the probability of clearing break-even by at least 1 point. The same bar applies at 1 day, 1 week and 2 weeks | Loick, at G0 (D-031) |
 | Model comparison vs benchmark | Diebold-Mariano with HAC variance; Hansen's SPA test when there are more than 3 models | Diebold and Mariano (1995); Hansen (2005) |
 | Economic-test performance after many trials | Report the number of trials; deflate the reported performance for it | Bailey and López de Prado (2014) |
 | Coefficient stability | Same sign in at least 80% of estimation windows | Programme default |

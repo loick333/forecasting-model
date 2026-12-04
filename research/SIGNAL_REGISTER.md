@@ -10,7 +10,7 @@ The programme's master list of candidate signals (`RESEARCH_PROGRAMME.md`, Stage
 - `prior-run`: found or tested in the run of 2026-11-22. Those results are contaminated for K and can only be confirmed in time (programme, section 3);
 - `data-found`: found in Stage 2 on X, or proposed after the data arrived. Tested on K at |t| ≥ 3.
 
-**Draft, awaiting G0.** The expected signs and base measures below are proposals for Loick to approve or change.
+**Approved at G0 by Loick on 2026-11-29 (D-032).** The signals, expected signs and base measures below are locked. Changing one now needs a logged decision and counts as a departure from pre-registration.
 
 **G1 availability** is from snapshot 2026-11-29, revised after the referee report (D-027; `research/002-data-pull/outputs/2026-11-29/qc_facts.json`):
 - "Priced performers" means the 256 performers with a price in the Vivid panel (`src/panel.py`);
@@ -45,15 +45,15 @@ The programme's master list of candidate signals (`RESEARCH_PROGRAMME.md`, Stage
 | S23 | City-month competition | Competition | new (H23) | Other shows in the same city and month compete for the same buyers | - | Count of other tracked shows in the same city and month | theory (brief 9.5.1) | events, venues | **available** |
 | S24 | Calendar month and holidays | Calendar | new (H24) | Seasonal demand and buyers' budgets | ? | Month dummies; holiday-week flag | theory | events | **partial**: dense history covers about 3 months, so month effects are confounded with the market of autumn 2026 |
 
-## Proposed additions (2026-11-29, for G0; classified data-found, D-027)
+## Additions approved at G0 (2026-11-29; held to the data-found standard, D-027 and D-032)
 
 Proposed from the table structures seen in Stage 1. No price relationship had been looked at, but they were written after the data arrived, so they are held to the data-found standard (tested on K only, |t| ≥ 3).
 
 | ID | Signal | Family | Hypothesis | Mechanism | Exp. sign | Proposed base measure | Source | Data | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| S25 | Spotify listeners in the show's city | Audience (local) | new (H25) | Demand is local: fans near the venue matter more than global listeners | + | Share of the artist's listeners in the show's metro, and its 4-week change | data-found (structure) | signals (`spotify_city_listeners`, 556 cities, 16 dates from 2026-10-12 to 2026-11-24; possibly paused, Q-007) | proposed; **partial**: 200 of 256 |
-| S26 | Time to sell | Market (liquidity) | new (H26) | Listings that sell fast signal demand above the ask; slow sales signal the opposite | - (slower sales, lower prices) | Median hours from listing to sale over the last 7 days | data-found (structure) | ticker_sales (`listed_at` on 52%) | proposed; **partial** |
-| S27 | Price-cut intensity | Market (seller pressure) | new (H27) | Sellers cutting their asks reveals pressure before the median moves | - | Share of listings with a price cut in the last 7 days; average cut size | data-found (structure) | aq_listing_changes (from 2026-11-26; 162,914 price changes); ticker_sales `price_changes` | proposed; **partial** |
+| S25 | Spotify listeners in the show's city | Audience (local) | new (H25) | Demand is local: fans near the venue matter more than global listeners | + | Share of the artist's listeners in the show's metro, and its 4-week change | data-found (structure) | signals (`spotify_city_listeners`, 556 cities, 16 dates from 2026-10-12 to 2026-11-24; possibly paused, Q-007) | approved (data-found standard); **partial**: 200 of 256 |
+| S26 | Time to sell | Market (liquidity) | new (H26) | Listings that sell fast signal demand above the ask; slow sales signal the opposite | - (slower sales, lower prices) | Median hours from listing to sale over the last 7 days | data-found (structure) | ticker_sales (`listed_at` on 52%) | approved (data-found standard); **partial** |
+| S27 | Price-cut intensity | Market (seller pressure) | new (H27) | Sellers cutting their asks reveals pressure before the median moves | - | Share of listings with a price cut in the last 7 days; average cut size | data-found (structure) | aq_listing_changes (from 2026-11-26; 162,914 price changes); ticker_sales `price_changes` | approved (data-found standard); **partial** |
 
 H18 to H27 are new hypotheses proposed with this register. H1 to H17 are as in `docs/context/prior-run-2026-11-22/01_hypotheses.md`.
 
@@ -61,3 +61,32 @@ H18 to H27 are new hypotheses proposed with this register. H1 to H17 are as in `
 - **Available:** 7 (S01, S06, S10, S13, S18, S19, S23).
 - **Partial:** 13 (S02, S03, S04, S05, S07, S09, S11, S12, S14, S15, S20, S21, S24), plus the 3 proposed additions.
 - **Unavailable or parked:** 4 (S08, S16, S17, S22).
+
+## Stage 3 list (G2, 2026-12-01; D-033, D-034, D-036)
+
+| Signal | Base measure | Stage 3 status | Sample |
+|---|---|---|---|
+| S01 | Days-to-show buckets | control in every model | X+K |
+| S02 | Spotify listener 4-week log growth, lag 7 | to-test (prior-run signal: time-based confirmation only) | X+K |
+| S03 | Mean 4-week growth of 4 follower series, at least 2 of 4, lag 7 | to-test | X+K |
+| S04 | 1-week AND 4-week growth of 7-day Wikipedia sums, lag 7 (both registered at G0; both in the BH family, D-036) | to-test | X+K |
+| S05 | Google Trends national index, 4-week % change, lag 7 | to-test (Aug 20 to Nov 15 only) | X+K |
+| S06 | 7-day log change in listings (same source) | to-test (prior-run signal) | X+K |
+| S07 | Listings / venue capacity | to-test (45% coverage) | X+K |
+| S09 | Venue tier dummies, unknown kept | to-test | X+K |
+| S10 | Friday/Saturday dummy | to-test | X+K |
+| S11 | Status change in the last 7 days | not estimable yet (history from Nov 12) | |
+| S12 | Log Ticketmaster minimum face value | not estimable yet (2.1% of priced events) | |
+| S13 | US dummy | to-test (Canada thin) | X+K |
+| S14 | GA vs reserved price premium within the event-day (completed sales) | to-test on sales only (near-show), premium against zero | X+K |
+| S15 | Within-section, same-day row-bucket premium on completed sales | to-test on sales only (near-show), premium against zero, event-clustered | X+K |
+| S18 | 7-day log change in median (same source) | to-test (prior-run signal). Fair check within artist. The one-day-earlier variant is robustness only | X+K |
+| S19 | log(median / cheapest) | to-test. Fair check within artist. The one-day-earlier variant is robustness only | X+K |
+| S20 | 7-day completed sales / listings | to-test (break on Nov 6) | X+K |
+| S21 | log(AQ get-in / Vivid median) | not estimable yet (AQ from Nov 17) | |
+| S23 | Other shows, same city and month | to-test | X+K |
+| S24 | Month-of-show dummies | not estimable yet (about 3 months of data) | |
+| S25 | Local Spotify listener share | not estimable yet (city mapping needed) | K |
+| S26 | Median hours to sell, last 7 days | to-test (data-found standard) | K |
+| S27 | Share of listings cut, last 7 days | not estimable yet (4 days of AQ changes) | K |
+| S08, S16, S17, S22 | | parked | |

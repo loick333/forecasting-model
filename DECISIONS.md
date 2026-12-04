@@ -141,3 +141,115 @@ Decision:
 Evidence: `research/002-data-pull/outputs/2026-11-29/qc_facts.json`; `papers/WP-1-data/referee-v0.2.md`.
 Reversible: yes.
 Loick review: required (item 1: the 1-month forecast track can't be tested in development)
+
+### D-029 | 2026-11-29 | Horizons (Loick; constitution v1.6)
+Decision: the forecasting horizons become **1 day and 1 week (both headline), with 2 weeks as a secondary check**. The 1-month horizon is dropped. This supersedes the horizon rule in constitution section 11 and brief section 3.3, and makes D-028 item 1 moot for 1 month.
+Why: Loick's call, after seeing the fair-test evidence by horizon on snapshot 2026-11-29 (Monday origins for 1 week and longer, daily origins for 1 day; same-source pairs only). Dense origin weeks and embargo-testable weeks:
+- 1 day: 34 and 29;
+- 1 week: 15 and 10;
+- 2 weeks: 13 and 7;
+- 1 month: 11 and 2.
+
+These week counts use calendar weeks, so they differ by one from D-028's Monday-week counts (11 and 3).
+Caveats:
+- At 1 day, many prices don't move (14% to 50% of daily changes are zero, depending on source), and the break-even hurdle (about 7.3%) is rarely reachable in a day. So the 1-day horizon serves mainly the driver track, and week-ahead is closer to a trading decision.
+- The 2-week results will rest on the fewest test weeks and are reported as secondary.
+Reversible: yes.
+Loick review: n/a (Loick's decision)
+
+### D-030 | 2026-11-29 | Price target confirmed (Loick)
+Decision: Loick accepts D-027 items 1 to 3. The daily Vivid price splices the end-of-day series with the intraday snapshots (series first). Every row is tagged with its source; no price change is computed across a source switch; results are reported by source.
+Why: it keeps all 2,028 priced shows without mixing two measurements in one change.
+Reversible: yes. Revisit if the owner or Ticker explains how each product computes its median (Q-007).
+Loick review: n/a (Loick's decision)
+
+### D-031 | 2026-11-29 | G0 part a: materiality threshold (Loick)
+Decision: a signal is material if a one-standard-deviation move shifts the expected log price change by **at least 0.25 percentage points**, or the probability of clearing break-even by at least 1 point. The same bar applies at 1 day, 1 week and 2 weeks. This replaces the proposed 0.5 points and 2 points (`RESEARCH_PROGRAMME.md`, section 5).
+Why: Loick chose a looser bar, to favour understanding what moves prices. The probability bar was halved with it to stay consistent. Loick can restore 2 points if he prefers.
+Reversible: yes, until Stage 3 results are seen. After that, only with a logged reason.
+Loick review: n/a (Loick's decision)
+
+### D-032 | 2026-11-29 | Gate G0 passed (Loick)
+Decision: G0 is passed.
+- **(b)** The 24 registered signals (S01 to S24), with their expected signs and base measures, are approved as listed and locked.
+- **(c)** S25 (Spotify listeners in the show's city), S26 (time to sell) and S27 (seller price cuts) are added under the data-found standard: tested on K only, at |t| ≥ 3, and replicated.
+- **(a)** The materiality bar is set by D-031.
+- Horizons: 1 day and 1 week, with 2 weeks secondary (D-029).
+
+Why: Loick reviewed each part in turn (4a, 4b, 4c) on 2026-11-29.
+Impact: Stage 2 can start on the exploration set X. From here on, changing a registered signal or its base measure is a logged departure from pre-registration.
+Reversible: only with a logged decision.
+Loick review: n/a (Loick's decision)
+
+### D-033 | 2026-11-30 | 003-signal-identification / Stage 2 choices
+Decision:
+1. **Sample:** Stage 2 ran on X only. 1,138 priced events and 132 artists; the 7 priced add-on events in X were excluded (D-028).
+2. **Shared code:** targets and signals now live in shared code, covered by 5 leakage tests (`src/targets.py`, `src/signals.py`, `tests/`).
+3. **Lifecycle adjustment:** each price change has the X mean subtracted for its horizon × days-to-show bucket × venue tier. For the venue-tier comparison itself, the adjustment uses days to show only.
+4. **Correlations** between signals are reported only for pairs with at least 30 shared rows. The first run showed S21 at ±1.0 with S06 and S18 on 7 shared rows: an artefact, because AQ prices exist only from Nov 17.
+5. **Driver-track caveat for listings (dS06):** the listings change in the same window is strongly negative against the median change (IC −0.13 to −0.23). It may be partly mechanical: new or removed listings shift the median (a composition effect). Stage 3 must report it separately from forecast results, and test it on the cheapest ask as well.
+6. **Not run in Stage 2:**
+   - S11 (status changes) and S21 (AQ discount): fewer than 3 usable weeks.
+   - S25: needs a city mapping.
+   - S27: 4 days of data.
+
+   All four are reported as "not yet estimable".
+7. **Count:** 78 exploration statistics are logged in `research/TRIALS.md`. 14 of the 54 with a t-ratio reach |t| ≥ 2, against about 3 expected by chance.
+8. **G2:** no new data-found candidate is added. Every signal going to Stage 3 is already registered, with its mechanism, expected sign and base measure (D-032).
+
+Evidence: `research/003-signal-identification/outputs/2026-11-29/explore_facts.json`.
+Reversible: yes.
+Loick review: recommended (item 5)
+
+### D-034 | 2026-12-01 | 003-signal-identification / revisions after referee report v0.4 (refines D-033)
+Decision:
+1. **Artist dependence.** Every IC is also reported on artist-level cross-sections: one row per artist per date, at least 20 artists. This is now the more conservative reading, because the median artist has several events per cross-section. At 2 weeks, a Newey-West t (1 lag) is reported for the overlap of Monday origins.
+2. **Effect size.** Each statistic reports the change, in points, per one-standard-deviation move of the signal, for comparison with the materiality bar of 0.25 points (D-031).
+3. **One-day-earlier variants of S18 and S19** (`S18_skip`, `S19_skip`), so that the signal and the target don't share the day-t price.
+4. **Listings driver.** dS06 is also tested against the change in the cheapest ask. Its IC is about as strong (−0.17 to −0.18), so the cheapest ask doesn't isolate the mechanical part. The remedy for Stage 3 is a listing-level split of AQ listing changes into new, removed and repriced, once enough AQ history exists. Until then dS06 is reported as "driver, possibly mechanical". This supersedes D-033 item 5's remedy.
+5. **Lifecycle reference** is the day nearest 30, preferring 30 itself (401 of 424 events). The plateau's explanation is corrected: 12% to 22% of events sit exactly at the reference price on any given day between 19 and 43 days, with rises and falls balanced around them.
+6. **Seat quality.** Rows are compared within the same section and day, as well as within the event-day.
+7. **Ask-to-trade.** The ratio counts priced sales only, and it is read as **mostly selection** (which tickets sell), not as a discount on a given listing.
+8. **Base measures fixed for G2** (completing D-032):
+   - **S04:** the 4-week growth of 7-day Wikipedia sums. The 1-week version is a secondary variant only, and decay uses S04 4-week.
+   - **S03:** the mean of the 4-week growths of Spotify followers, Instagram followers, YouTube subscribers and TikTok followers, requiring at least 2 of the 4. Spotify followers and YouTube subscribers correlate at 0.69. That gets checked before Stage 3 builds the index.
+   - **S12:** the log of the Ticketmaster minimum face value.
+   - **S13:** a US dummy.
+   - **S14:** the GA share of the event-day's completed sales.
+   - **S15:** the within-section row premium on completed sales.
+   - **S24:** month-of-show dummies.
+9. **Stage 3 list.** The register now carries `to-test` or `not estimable yet` for every signal (`research/SIGNAL_REGISTER.md`, "Stage 3 list").
+10. **K handling, stated exactly.** K rows are read from disk with the full tables and dropped before any computation. The code asserts that the targets contain only X events. No K row enters any statistic.
+11. **Trials.** 72 ledger rows (52 of them also with a raw-change IC) plus 12 extra decay statistics. The first run behind D-033 item 4 is logged as superseded: the only statistics that changed were the S21 correlations.
+12. **Known limits, stated in the paper:**
+    - S20, S26, S11 and S21 use everything dated on Toronto day t, which can overlap the 1-day target window;
+    - S23 counts every event in the snapshot, including ones announced after the origin;
+    - S20 has a structural break on Nov 6, when StubHub sales start.
+Evidence: `research/003-signal-identification/outputs/2026-11-29/explore_facts.json`; `papers/WP-1-data/referee-v0.4.md`.
+Reversible: yes.
+Loick review: recommended
+
+### D-035 | 2026-12-01 | Correction to D-034 item 5
+Decision: the share of events sitting exactly at the reference price between 43 and 19 days before the show (day 30 excluded) is **12% to 37%**, not 12% to 22%. The median is exactly zero on every day from 43 to 12 days except 17, 18 and 21.
+Evidence: `research/003-signal-identification/outputs/2026-11-29/lifecycle.csv`.
+Reversible: n/a.
+Loick review: no
+
+### D-036 | 2026-12-01 | 003-signal-identification / revisions after referee report v0.5
+Decision:
+1. **Fair checks by signal level.** Show-level signals (S06, S07, S10, S13, S18 to S20, S23, S26) are checked **within artist**: signal and change demeaned within each artist that has at least 2 events on the date. Artist-level signals (S02 to S05) are checked at **artist level**.
+   - S18 within artist: IC −0.139 (t −4.3) at 1 week, and −0.114 (t −3.1) measured a day earlier. That reverses D-034's reading that S18 "doesn't survive": the artist-level average removes the show-to-show variation S18 measures.
+2. **Effect size for G3.** Materiality is judged on the **winsorized** effect: the signal z-score and the change are clipped at their 1st and 99th percentiles within each cross-section. It applies only where the effect's sign agrees with the IC. The raw effect is still reported.
+3. **S04 enters Stage 3 with both registered measures** (1-week and 4-week), both in the Benjamini-Hochberg family. D-034 item 8 picked 4-week after seeing both on X, which is a selection, so this supersedes it. The 4-week measure stays the one used for decay.
+4. **The S18 and S19 one-day-earlier variants** are robustness checks only, outside the multiple-testing family.
+5. **Stage 3 tests for S14 and S15** (completed sales, near the show only):
+   - **S15:** the within-section, same-day row-bucket premium, against zero, with event-clustered inference.
+   - **S14:** the GA vs reserved premium within the event-day, against zero.
+6. **Smaller changes:**
+   - the dS06 vs cheapest-ask check uses the lifecycle-adjusted cheapest-ask change;
+   - the sample check now compares artists against the split file;
+   - the share of events at the lifecycle reference excludes events whose reference is that day (12% to 35%);
+   - the front-row premium gets a 95% event-bootstrap interval (+3.9% to +13.8%).
+Evidence: `research/003-signal-identification/outputs/2026-11-29/explore_facts.json`; `papers/WP-1-data/referee-v0.5.md`.
+Reversible: yes.
+Loick review: recommended (item 2 sets how G3 reads materiality)
