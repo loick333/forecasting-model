@@ -308,3 +308,19 @@ Decision:
 Evidence: Loick's request of 2026-12-04; Stage 3 robustness (S19 predicts the median down but the cheapest ask up).
 Reversible: yes.
 Loick review: given (items 1 to 3); item 4 open
+
+### D-040 | 2026-12-04 | 004-hypothesis-tests / after referee report v0.2 (departures from D-038, logged before running)
+Decision:
+1. **Two more robustness checks, not in D-038:** the cheapest-ask reading of S19 gets the same shared-price checks as the median reading:
+   - S19 and S19_skip against the cheapest-ask change on common rows;
+   - the cheapest-ask change measured from t + 1 (h = 7 and 14).
+   Until they're in, the cheapest-ask result is provisional.
+2. **Logged after the fact:** S18 with the target from t + 1 was run in the D-038 revision but wasn't listed in D-038. It is a trial (E-482 onward) and is now recorded here.
+3. **Trial IDs:** an intermediate run reused E-482 to E-802 with identical statistics except an empty df-sensitivity column. It stays counted. The order of runs against commits isn't provable from git: the D-038 commit time (15:48) and the run logs are the only record.
+4. **S14 wording:** "passes the registered test; mechanism unresolved". The location reading is put to Loick as a question at G3, not adopted.
+5. **Wording fixes:**
+   - "live only" means the last 11 days of origins (2026-11-18 to 2026-11-28): backfill and live are split by date, so the Stage 7 collection-mode split stays confounded with time;
+   - the knife-edge df is min(weeks holding 90% of rows, artists) − 1.
+Evidence: `papers/WP-2-tests/referee-v0.2.md`.
+Reversible: yes.
+Loick review: no

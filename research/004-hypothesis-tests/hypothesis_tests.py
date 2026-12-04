@@ -62,7 +62,7 @@ def one_test(M: pd.DataFrame, sig: str, h: int, sample: str, variant: str, ycol:
     d = M[(M["h"] == h) & M["sample"].isin(["X", "K"] if sample == "X+K" else [sample])]
     if variant == "live":
         d = d[d["mode"] == "live"]
-    if variant == "common":
+    if variant in ("common", "common_cheapest"):
         d = d.dropna(subset=["S19", "S19_skip"])
     extra = ["S18"] if variant == "s18ctrl" else []
     controls = ["bucket", "tier", "month"]
@@ -178,10 +178,12 @@ def build(raw: Path):
     T["week"] = T["day"].dt.to_period("W-SUN").astype(str)
 
     # D-038 item 2: target measured from t + 1 (same source), for h >= 7
-    nx = P[["event_id", "day", "median", "origin"]].assign(day=lambda q: q["day"] - pd.Timedelta(days=1)).rename(
-        columns={"median": "m_next", "origin": "o_next"})
+    nx = P[["event_id", "day", "median", "floor", "origin"]].assign(day=lambda q: q["day"] - pd.Timedelta(days=1)).rename(
+        columns={"median": "m_next", "floor": "f_next", "origin": "o_next"})
     T = T.merge(nx, on=["event_id", "day"], how="left")
-    T["y_next"] = np.where((T["o_next"] == T["origin"]) & (T["h"] > 1), np.log(T["median_t"] / T["m_next"]), np.nan)
+    nxt = (T["o_next"] == T["origin"]) & (T["h"] > 1)
+    T["y_next"] = np.where(nxt, np.log(T["median_t"] / T["m_next"]), np.nan)
+    T["y_floor_next"] = np.where(nxt, np.log(T["floor_t"] / T["f_next"]), np.nan)  # D-040
     Sg = skip_variants(P, signal_frame(raw, P, ev, T[["event_id", "day"]]))
     # D-038 item 2: S20 with sales in (t - 8, t - 1], i.e. its value at origin t - 1, for the 2-week rows
     o14 = T.loc[T["h"] == 14, ["event_id", "day"]].drop_duplicates()
@@ -251,6 +253,12 @@ def main(date: str) -> None:
             for sig in ("S19", "S18"):
                 add(sig, h, "forecast", "X+K", "from_t1", "robustness", ycol="y_next")
     add("S20_prev", 14, "forecast", "X+K", "headline", "robustness")
+    # D-040: shared-price checks for the cheapest-ask reading of S19
+    for h in HORIZONS:
+        for sig in ("S19", "S19_skip"):
+            add(sig, h, "forecast", "X+K", "common_cheapest", "robustness", ycol="y_floor")
+        if h > 1:
+            add("S19", h, "forecast", "X+K", "from_t1_cheapest", "robustness", ycol="y_floor_next")
     for sample, fam in (("X+K", "prespecified"), ("K", "robustness")):
         seats = seat_tests(raw, ev, keep, sample)
         F.setdefault("ga_floor_pit_share", {})[sample] = seats.pop("_ga_floor_pit_share")
