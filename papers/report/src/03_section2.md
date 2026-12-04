@@ -70,7 +70,7 @@ Mean weekly IC with the lifecycle-adjusted change, with the t-ratio in brackets.
   The day-earlier version of S19 vanishes at 1 day.
 - **S02 (Spotify listener growth)** keeps its size at artist level at 1 week (0.088), but its artist-level t stays below 2.
 - **Wikipedia (S04) and Google searches (S05)** lose their sign when each artist counts once.
-- **Effect sizes are fragile** for several signals (S06, S26, S20), whose effect disagrees in sign with their IC even after winsorizing. G3 therefore judges size on the winsorized effect, and only where its sign agrees with the IC (D-036).
+- **Effect sizes are fragile** for several signals (S06, S26, S20, and S18 measured a day earlier), whose effect disagrees in sign with their IC even after winsorizing. G3 therefore judges size on the winsorized effect, and only where its sign agrees with the IC (D-036).
 - **Driver track** (a signal's change over the same window as the price change):
   - **listing growth (dS06)** is the strongest pattern: IC −0.13, −0.22 and −0.23 at the three horizons (t −9.3, −8.3, −6.5), and as strong within artist;
   - **follower growth (dS03)** is weaker: +0.08 at 1 week.

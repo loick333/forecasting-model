@@ -186,5 +186,164 @@
       "median",
       "listings"
     ]
+  },
+  "event_performers": {
+    "title": "event_performers: every artist on a show's bill, with billing position",
+    "rows_in_table": 47537,
+    "columns_in_table": 3,
+    "columns_shown": [
+      "event_id",
+      "performer_id",
+      "position"
+    ]
+  },
+  "section_sales_daily": {
+    "title": "section_sales_daily: completed sales summarized by show, marketplace, section and day",
+    "rows_in_table": 25014,
+    "columns_in_table": 14,
+    "columns_shown": [
+      "day",
+      "event_id",
+      "marketplace",
+      "section",
+      "sales",
+      "tickets",
+      "price_min",
+      "price_median",
+      "price_max",
+      "currency"
+    ]
+  },
+  "aq_listing_daily": {
+    "title": "aq_listing_daily: the daily state of each AQ listing, prices in cents (listing id not shown)",
+    "rows_in_table": 421996,
+    "columns_in_table": 7,
+    "columns_shown": [
+      "snapshot_date",
+      "observed_at",
+      "event_id",
+      "price",
+      "retail_price",
+      "quantity"
+    ]
+  },
+  "aq_tracked": {
+    "title": "aq_tracked: which shows are matched to AQ and tracked",
+    "rows_in_table": 1874,
+    "columns_in_table": 11,
+    "columns_shown": [
+      "event_id",
+      "active",
+      "added_at",
+      "deactivated_at",
+      "match_status",
+      "confidence",
+      "listings"
+    ]
+  },
+  "ticker_tracked": {
+    "title": "ticker_tracked: which shows are matched to Ticker and tracked (from 2026-11-17)",
+    "rows_in_table": 2373,
+    "columns_in_table": 11,
+    "columns_shown": [
+      "event_id",
+      "active",
+      "added_at",
+      "deactivated_at",
+      "match_status",
+      "match_method",
+      "confidence",
+      "last_sales_at"
+    ]
+  },
+  "section_universe": {
+    "title": "section_universe: the shows whose section-level asks are collected (owner flags not shown)",
+    "rows_in_table": 1632,
+    "columns_in_table": 13,
+    "columns_shown": [
+      "event_id",
+      "name",
+      "starts_at",
+      "country",
+      "active",
+      "added_at"
+    ]
+  },
+  "signal_momentum": {
+    "title": "signal_momentum: 1-, 7- and 28-day changes of each audience signal (platform-computed)",
+    "rows_in_table": 8919,
+    "columns_in_table": 11,
+    "columns_shown": [
+      "source",
+      "entity_id",
+      "metric",
+      "as_of",
+      "value",
+      "chg_1d_pct",
+      "chg_7d_pct",
+      "chg_28d_pct"
+    ]
+  },
+  "favorite_artists": {
+    "title": "favorite_artists: the owner's watched artists",
+    "rows_in_table": 2,
+    "columns_in_table": 2,
+    "columns_shown": [
+      "performer_id",
+      "created_at"
+    ]
+  },
+  "monitor_overrides": {
+    "title": "monitor_overrides: manual additions or removals from the watch list",
+    "rows_in_table": 10,
+    "columns_in_table": 3,
+    "columns_shown": [
+      "performer_id",
+      "action",
+      "updated_at"
+    ]
+  },
+  "venue_cal_venues": {
+    "title": "venue_cal_venues: buildings watched by the venue calendar",
+    "rows_in_table": 10,
+    "columns_in_table": 23,
+    "columns_shown": [
+      "group_id",
+      "name",
+      "city",
+      "region",
+      "country",
+      "timezone",
+      "capacity",
+      "in_scope"
+    ]
+  },
+  "venue_cal_events": {
+    "title": "venue_cal_events: every listing at a watched building (URLs and seller fields not shown)",
+    "rows_in_table": 1469,
+    "columns_in_table": 22,
+    "columns_shown": [
+      "group_id",
+      "source",
+      "local_date",
+      "local_time",
+      "name",
+      "category",
+      "status",
+      "kind"
+    ]
+  },
+  "venue_cal_spotted": {
+    "title": "venue_cal_spotted: added dates spotted before they are announced (links not shown)",
+    "rows_in_table": 1,
+    "columns_in_table": 18,
+    "columns_shown": [
+      "group_id",
+      "artist",
+      "local_date",
+      "first_seen",
+      "strength",
+      "listings"
+    ]
   }
 }

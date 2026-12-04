@@ -3,14 +3,14 @@
 # Section 5. Conclusions and next steps
 
 **Where the answer stands.** Against the problem statement (Section 0.A):
-1. **Statistically relevant signals.** One market-structure signal is robust: the gap between the median and the cheapest ask, which predicts that the gap closes. Spotify listener growth, short-term reversal and same-week listing growth pass but await confirmation in time. Most attention, calendar and venue signals are not relevant to price *changes*.
+1. **Statistically relevant signals.** One market-structure signal is robust: the gap between the median and the cheapest ask, which predicts that the gap closes. Spotify listener growth, short-term reversal, same-week listing growth and same-week follower growth pass but await confirmation in time (reversal and follower growth are also borderline). Most attention, calendar and venue signals are not relevant to price *changes*.
 2. **Explainable models.** The eight inputs are ready. No model exists yet.
 3. **Underlying reasons.**
-   - **The clearest mechanism** is how sellers adjust an over-stretched ask distribution as the show approaches.
+   - **The likeliest mechanism** is that sellers adjust an over-stretched ask distribution as the show approaches. The data fits it but doesn't observe it directly.
    - **Demand (audience growth)** and **supply (new listings)** leave smaller or same-week traces.
    - **Seat location** matters for price levels.
 
-**What it means for the business today.** Nothing clears the 7.5% break-even on its own: the largest effect is about 2% a week for a typical difference between shows. A buyer should read the gap result as "the entry price tends to rise", and a seller as "an ask far above the cheapest ticket tends not to hold". Whether combining the signals clears break-even for the best-ranked shows is the question for Stages 5 to 7.
+**What it means for the business today.** Nothing clears the 7.5% break-even on its own: the largest forecasting effect is about 2% a week for a typical difference between shows. A seller should read the gap result as "an ask far above the cheapest ticket tends not to hold". For a buyer there is weaker evidence that the entry price tends to rise when the gap is wide, which still needs confirming. Whether combining the signals clears break-even for the best-ranked shows is the question for Stages 5 to 7.
 
 **Next steps, in order:**
 1. **Stage 5, in-sample models.** The smallest explainable model on the default features:

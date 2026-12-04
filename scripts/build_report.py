@@ -14,6 +14,10 @@ OUT = Path("papers/report/report.md")
 PAT = re.compile(r"^\{\{(TABLE|FIGURE) (.+?) \| (.+?)\}\}\s*$")
 
 
+FIX = {"Section 4.1": "Section 1.D", "Section 4.2": "Section 1.E", "Section 4.4": "Section 1.F"}  # WP-1 numbering -> this report
+CELL = re.compile("(?<!" + re.escape(chr(92)) + ")" + re.escape("|"))
+
+
 def table(path: str, marker: str) -> list[str]:
     lines = Path(path).read_text(encoding="utf-8").split("\n")
     i = next(k for k, l in enumerate(lines) if marker in l)
@@ -21,7 +25,12 @@ def table(path: str, marker: str) -> list[str]:
     b = a
     while b < len(lines) and lines[b].lstrip().startswith("|"):
         b += 1
-    return [l.strip() for l in lines[a:b]]
+    rows = [l.strip() for l in lines[a:b]]
+    for k, v in FIX.items():
+        rows = [r.replace(k, v) for r in rows]
+    widths = {len(CELL.findall(r)) for r in rows}
+    assert len(widths) == 1, f"table at '{marker}' in {path} has rows with different numbers of cells: {sorted(widths)}"
+    return rows
 
 
 def main() -> None:

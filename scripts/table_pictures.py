@@ -26,8 +26,12 @@ def fmt(v):
         return ""
     if isinstance(v, pd.Timestamp):
         return v.strftime("%Y-%m-%d %H:%M") if (v.hour or v.minute) else v.strftime("%Y-%m-%d")
+    if isinstance(v, bool):
+        return str(v)
+    if isinstance(v, int):
+        return str(v)
     if isinstance(v, float):
-        return f"{v:,.2f}" if abs(v) < 1e6 else f"{v:,.0f}"
+        return f"{v:.0f}" if v.is_integer() and abs(v) < 1e5 else (f"{v:,.2f}" if abs(v) < 1e6 else f"{v:,.0f}")
     s = str(v)
     return s if len(s) <= 34 else s[:31] + "..."
 
@@ -63,7 +67,8 @@ def main(date: str) -> None:
     perf_id = int(ev.loc[ev["id"] == EVENT, "performer_id"].iloc[0])
     venue_id = int(ev.loc[ev["id"] == EVENT, "venue_id"].iloc[0])
     specs = {}
-    specs["events"] = (ev[ev["performer_id"] == perf_id][["id", "name", "event_date", "venue_id", "performer_id", "status", "timezone"]].head(5),
+    evs = ev[ev["performer_id"] == perf_id]
+    specs["events"] = (pd.concat([evs[evs["id"] == EVENT], evs[evs["id"] != EVENT].head(4)])[["id", "name", "event_date", "venue_id", "performer_id", "status", "timezone"]],
                        "events: one row per show (Ticketmaster-sourced)")
     vn = r("venues")
     specs["venues"] = (pd.concat([vn[vn["id"] == venue_id], vn[vn["capacity"].notna()].head(4)])[["id", "name", "city", "region", "country", "capacity", "metro_area"]],
@@ -108,6 +113,26 @@ def main(date: str) -> None:
     P = vivid_daily(raw)
     specs["price_panel"] = (P[P["event_id"] == EVENT].sort_values("day")[["event_id", "day", "origin", "mode", "floor", "median", "listings"]].iloc[[0, 1, -3, -2, -1]],
                             "The price panel built from the two Ticker products (src/panel.py): origin = series or snapshot")
+    # The remaining non-empty tables (owner flags, URLs, seller fields and notes are not shown)
+    more = {
+        "event_performers": (["event_id", "performer_id", "position"], "event_performers: every artist on a show's bill, with billing position"),
+        "section_sales_daily": (["day", "event_id", "marketplace", "section", "sales", "tickets", "price_min", "price_median", "price_max", "currency"], "section_sales_daily: completed sales summarized by show, marketplace, section and day"),
+        "aq_listing_daily": (["snapshot_date", "observed_at", "event_id", "price", "retail_price", "quantity"], "aq_listing_daily: the daily state of each AQ listing, prices in cents (listing id not shown)"),
+        "aq_tracked": (["event_id", "active", "added_at", "deactivated_at", "match_status", "confidence", "listings"], "aq_tracked: which shows are matched to AQ and tracked"),
+        "ticker_tracked": (["event_id", "active", "added_at", "deactivated_at", "match_status", "match_method", "confidence", "last_sales_at"], "ticker_tracked: which shows are matched to Ticker and tracked (from 2026-11-17)"),
+        "section_universe": (["event_id", "name", "starts_at", "country", "active", "added_at"], "section_universe: the shows whose section-level asks are collected (owner flags not shown)"),
+        "signal_momentum": (["source", "entity_id", "metric", "as_of", "value", "chg_1d_pct", "chg_7d_pct", "chg_28d_pct"], "signal_momentum: 1-, 7- and 28-day changes of each audience signal (platform-computed)"),
+        "favorite_artists": (["performer_id", "created_at"], "favorite_artists: the owner's watched artists"),
+        "monitor_overrides": (["performer_id", "action", "updated_at"], "monitor_overrides: manual additions or removals from the watch list"),
+        "venue_cal_venues": (["group_id", "name", "city", "region", "country", "timezone", "capacity", "in_scope"], "venue_cal_venues: buildings watched by the venue calendar"),
+        "venue_cal_events": (["group_id", "source", "local_date", "local_time", "name", "category", "status", "kind"], "venue_cal_events: every listing at a watched building (URLs and seller fields not shown)"),
+        "venue_cal_spotted": (["group_id", "artist", "local_date", "first_seen", "strength", "listings"], "venue_cal_spotted: added dates spotted before they are announced (links not shown)"),
+    }
+    for name, (cols, title) in more.items():
+        d = r(name, cols)
+        if "event_id" in cols and (d["event_id"] == EVENT).any():
+            d = pd.concat([d[d["event_id"] == EVENT], d[d["event_id"] != EVENT]])
+        specs[name] = (d.head(5), title)
     index = {}
     for name, (df, title) in specs.items():
         picture(df, name, title)

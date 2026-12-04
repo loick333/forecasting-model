@@ -8,7 +8,7 @@
 - **the correction:** Benjamini-Hochberg across 55 tests at q = 0.10.
 
 Sixteen tests are significant.
-- **The robust result:** the cheapest-to-median gap (S19). A gap one standard deviation wider than usual comes before a median ask 2.1 points lower one week later, and a cheapest ask about 1.2 points *higher*. The gap closes from both ends. It holds on the confirmation half, within artist, untrimmed, with date fixed effects and under a stricter count of independent weeks.
+- **The robust result:** the cheapest-to-median gap (S19). A gap one standard deviation wider than usual comes before a median ask 2.1 points lower one week later. It holds on the confirmation half, within artist, untrimmed, with date fixed effects and under a stricter count of independent weeks. The cheapest ask also tends to be about 1 point *higher* (so the gap would close from both ends), but that half is weaker (t of 2 to 3) and is an uncorrected robustness result, outside the 55-test family.
 - **Pass but provisional** (the earlier run had seen them):
   - Spotify listener growth (+0.5 points a week);
   - last week's price move (−0.7, borderline);
@@ -16,7 +16,7 @@ Sixteen tests are significant.
   - follower growth in the same week (a driver, borderline).
 - **Seats:** the GA premium passes, with its mechanism unresolved.
 - **Rejected:** completed-sales volume (after a correction found in Stage 4), and most attention, calendar and venue signals.
-- **Segmentation:** by genre and by artist size, no Simpson's paradox: no signal reverses within subgroups.
+- **Segmentation:** by genre and by artist size, no Simpson's paradox is flagged: adding genre effects changes no estimate's sign. Some subgroups do show opposite-sign estimates (Section 3.D), so the pattern isn't uniform.
 
 ## 3.A Design
 
@@ -77,7 +77,7 @@ Each cell shows the effect in points per standard deviation (or the group gap fo
 
 {{TABLE papers/WP-2-tests/paper.md | **Table 4.}}
 
-{{FIGURE figures/stage3_effects_1w.png | Figure 4. Stage 3: one-week effect of each pre-registered signal, with 95% intervals. Dotted lines mark the 0.25-point materiality bar}}
+{{FIGURE figures/stage3_effects_1w.png | Figure 4. Stage 3: one-week effect of each pre-registered signal, with unadjusted 95% intervals (they do not include the correction for testing 55 hypotheses). Dotted lines mark the 0.25-point materiality bar}}
 
 **In plain English:**
 - **S19:** a cheapest-to-median gap one standard deviation wider than usual comes before a median ask about 2.1% lower one week later, against similar shows at the same point in their countdown.
@@ -115,7 +115,7 @@ Each cell shows the effect in points per standard deviation (or the group gap fo
 {{TABLE papers/WP-2-tests/paper.md | **Table 8.}}
 
 **What the robustness says, signal by signal:**
-- **S19 (the gap)** survives every variant. Part of its headline is short-lived noise shared with the day-t price: measured a day earlier, with last week's move as a control, or with the target starting the next day, it shrinks to about −1.3 to −1.6 points (t of −6.5 or beyond). **Against the cheapest ask the sign flips:** +1.22 at one week (t 2.6), and about +1.0 to +1.1 after the same shared-price checks. So a wide gap predicts the typical asking price falling *and* the entry price rising.
+- **S19 (the gap)** survives every variant. Part of its headline is short-lived noise shared with the day-t price: measured a day earlier, with last week's move as a control, or with the target starting the next day, it shrinks to about −1.3 to −1.6 points (t of −6.5 or beyond). **Against the cheapest ask the sign flips:** +1.22 at one week (t 2.6), and +0.97 to +1.16 after the same shared-price checks. So a wide gap predicts the typical asking price falling and, with weaker evidence, the entry price rising. That half rests on t-ratios of 2 to 3 against 6 to 7 on the median side, is outside the corrected family, and at 2 weeks reaches p 0.079 when the gap is measured a day earlier. In the live-collection-only check (11 days) the median result is too thin to tell (p 0.165).
 - **S18 (last week's move)** is knife-edge (adjusted p 0.146 under the stricter count), stronger on K than on X, and has no effect on the cheapest ask at 1 or 2 weeks. That reads more like temporary composition moves in the median than an overreaction a buyer could exploit.
 - **S02 (Spotify growth)** survives the stricter count (adjusted p 0.035), origin-date effects, both halves at one week, and raises the cheapest ask too. It weakens at 2 weeks on K.
 - **dS06 (listing growth, same week)** holds everywhere. It is at least as strong on the cheapest ask, the price most exposed to mechanics (new listings can undercut it), so supply and mechanics can't yet be told apart.
@@ -146,8 +146,8 @@ At G3 the principal investigator asked whether the relationships hold within gen
 
 ## 3.E Discussion: what the results say about why prices move
 
-1. **The ask distribution corrects itself.** A median far above the cheapest ask means many listings priced well above what has to clear. As the show nears, those are cut or withdrawn (Sweeting 2012), while the cheapest tickets sell and the next-cheapest becomes the new floor. The effect grows with the horizon on both prices. This is the clearest mechanism in the data, but it is internal to the market: it says how prices adjust, not why demand is high or low.
-2. **Short-term moves in the median partly reverse,** but much of that is the shared day-t price, and the cheapest ask doesn't reverse. That is consistent with the composition effect.
+1. **The ask distribution corrects itself.** A median far above the cheapest ask means many listings priced well above what has to clear. The likely mechanism is that, as the show nears, those listings are cut or withdrawn (Sweeting 2012), while the cheapest tickets sell and the next-cheapest becomes the new floor. The effect grows with the horizon on both prices, which fits that story, but the data doesn't observe the cutting directly: that needs AQ's listing-level changes over a longer period. And it is internal to the market: it says how prices adjust, not why demand is high or low.
+2. **Short-term moves in the median partly reverse,** but the result is borderline, much of it is the shared day-t price (it is not significant at one week when the target starts the next day: −0.37, t −1.4), and the cheapest ask doesn't reverse. That is more consistent with the composition effect than with an overreaction a buyer could use.
 3. **Supply moves prices at the same time.** More listings, lower prices, in the same week; not tradable, and not yet separable from mechanics.
 4. **Audience growth matters a little.** Lagged Spotify growth predicts both prices; the same-week follower change moves with them. The two patterns don't fit one simple story, and both are provisional.
 5. **Attention, calendar and venue size** don't predict mean price changes once the countdown is controlled for, though US shows and shows with large supply relative to the room see big rises less often.

@@ -29,13 +29,15 @@ Page ranges are cited from memory and not verified against the journals.
 |---|---|
 | AQ (Automatiq) | A wholesale, broker-to-broker ticket marketplace, where the owner buys. Its listing tables store prices in cents |
 | Ask | The price a seller asks on a listing |
+| Busy week | A forecast Monday with at least 100 scoreable forecasts (Section 1.E) |
 | Backfill | History fetched after the fact (most of it on 2026-11-17), as opposed to collected day by day ("live", from 2026-11-18) |
 | Benjamini-Hochberg (BH) | A correction for testing many hypotheses at once. Among results called significant, on average at most q (here 10%) are false alarms |
 | Break-even | The price rise needed to cover the 6.8% seller fee: about 7.3% for an immediate resale, about 7.5% with a week of financing |
 | Cheapest ask | The lowest asking price for a show at a moment ("floor" or "get-in" in Ticker's terms) |
 | Composition effect | A median that moves because the mix of listings changed, not because any seller changed a price |
 | Driver vs forecast | A driver moves in the same window as the price (explains, not tradable); a forecast is known before the price change |
-| Embargo | In a fair forecast test, training uses only outcomes already known at the forecast date |
+| Embargo | In a fair forecast test, a model is fitted only on past examples whose answer was already known at the forecast date |
+| Embargo-testable | A busy Monday with at least 4 earlier busy Mondays whose answers were known by then |
 | Exploration (X) / confirmation (K) | The two random halves of the artists: X to look for patterns, K kept aside to check them |
 | Feature | A signal turned into a model input, with an exact formula and a rule on which data it may use |
 | Gate (G0 to G7) | The check that closes each stage; supervised gates are signed by the principal investigator |
@@ -43,6 +45,7 @@ Page ranges are cited from memory and not verified against the journals.
 | Holdout (HO-001) | All data after 2026-11-29, locked until Stage 6 and opened once |
 | IC (information coefficient) | The weekly rank correlation between a signal and the later price change, averaged over weeks |
 | Knife-edge | A result that passes the multiple-testing correction normally but fails when only the weeks holding most of the data are counted as independent |
+| Forecast origin | The day a forecast is made from. For 1-week and 2-week horizons, one origin a week (Mondays) keeps each week's forecasts separate |
 | Lifecycle | A show's price path from on-sale to show day, measured by days to show |
 | Listing | One seller's offer of one or more tickets |
 | Log change | The change in the logarithm of a price; 0.05 is about a 5% change |
@@ -52,6 +55,7 @@ Page ranges are cited from memory and not verified against the journals.
 | Point in time | A value at date t uses only data dated on or before t |
 | Points | Percentage points of price change |
 | Prior-run signal | A signal the owner's earlier analysis (2026-11-22) had already examined; it can only be confirmed on later data |
+| Scoreable | A forecast whose outcome can be checked: a same-source price exists one horizon later (a day either side accepted) |
 | Section / row | Where a seat is: an area of the venue, then a line of seats within it |
 | Snapshot (data) | An immutable, hashed copy of the database at one moment (here 2026-11-29 18:02 UTC) |
 | Snapshot vs series (Ticker) | Ticker's intraday reading vs its end-of-day daily series; they round differently and are never mixed in one price change |

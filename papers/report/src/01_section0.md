@@ -63,9 +63,9 @@ At every stage, an independent referee (an agent that did not do the work) check
 | 6 Out-of-sample | Score the model once on the locked holdout | G6, the PI only | Beats the benchmarks (forecast) or holds (driver) | Not started |
 | 7 Robustness and forward test | Decay, stability, tradability; commit forecasts before outcomes arrive | G7, supervised | Synthesis approved | Not started |
 
-## 0.D Sample design and the fair test
+## 0.D How the data is split, and the fair test (the "sample design")
 
-Exploring data to find signals and then testing them on the same data guarantees false discoveries. So the data is split once, before any relationship is computed (`research/SAMPLE_SPLIT.md`):
+This is not sampling to save effort: all the data is used. It is a **split**, to keep the data that is used to find patterns apart from the data used to check them. Exploring data to find signals and then testing them on the same data guarantees false discoveries: with enough ideas tried, some will fit by luck. So the data is split once, before any relationship is computed (`research/SAMPLE_SPLIT.md`):
 1. **By artist, into two halves,** stratified by venue size and country, because shows by the same artist share demand shocks:
    - the **exploration half (X)**, used in Stage 2 to look for patterns;
    - the **confirmation half (K)**, kept aside.

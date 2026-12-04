@@ -487,7 +487,7 @@ All 132 statistics are trials (E-811 to E-942), outside the BH family.
 **Table 9. Segmentation by genre and artist size (D-041; effect in points per standard deviation, (t); robustness only).**
 
 | Signal, horizon | Pooled | With genre effects | Rock | Country | Hip-Hop/R&B | Pop/Dance | Other | Genre heterogeneity p | Size: small | Size: medium | Size: large | Size: unknown | Size heterogeneity p | Simpson flag |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | S19, 1 days | -0.51 (-6.2) | -0.52 (-6.9) | -0.59 (-5.2) | -0.57 (-2.6) | -0.69 (-4.5) | -0.29 (-2.5) | -0.57 (-5.4) | 0.209 | -0.52 (-3.5) | -0.46 (-4.8) | -0.45 (-2.8) | -0.69 (-4.1) | 0.663 | no |
 | S19, 7 days | -2.06 (-6.6) | -2.11 (-6.7) | -2.24 (-5.3) | -2.53 (-1.5) | -3.52 (-5.7) | -1.24 (-3.2) | -2.32 (-3.7) | 0.031 | -1.75 (-2.5) | -2.85 (-4.0) | -1.62 (-4.2) | -2.76 (-3.5) | 0.334 | no |
 | S19, 14 days | -3.45 (-6.9) | -3.52 (-6.9) | -3.55 (-5.0) | -4.53 (-1.8) | -5.62 (-5.3) | -2.23 (-3.0) | -4.31 (-4.0) | 0.111 | -3.03 (-2.4) | -4.35 (-3.8) | -3.10 (-4.3) | -4.52 (-4.2) | 0.605 | no |

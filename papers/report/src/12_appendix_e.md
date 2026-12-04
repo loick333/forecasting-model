@@ -37,7 +37,7 @@
 | D-048 | 2026-12-04 | 005-features / the combine rule fired |
 | D-049 | 2026-12-04 | Look-ahead found by the G4 truncation test: S20 coverage and artist-size cutoffs (fix before rerunning) |
 | D-050 | 2026-12-04 | S20 rejected at G3 after the look-ahead fix (Loick) |
-| D-051 | 2026-12-04 | 005-features / revisions after referee report v0.1 (WP-3 Part A) |
+| D-051 | 2026-12-04 | 005-features / revisions after referee report v0.1 (Stage 4) |
 
 **Trials.** Every statistic computed, including failures and superseded runs, is counted in `research/TRIALS.md` (the basis for multiple-testing corrections):
 

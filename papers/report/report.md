@@ -21,10 +21,10 @@ We ask which data signals explain or predict changes in the resale prices of con
 - front rows sell about 8.5% above their section.
 
 **Stage 3** tests the registered signals formally on both halves, with panel regressions, three kinds of clustered standard errors and a correction for testing 55 hypotheses at once. Sixteen tests are significant.
-- **The robust result:** a wide gap between the median and the cheapest ask predicts that the gap closes. The median falls by about 2 points per standard deviation over a week, while the cheapest ask rises by about 1.
+- **The robust result:** a wide gap between the median and the cheapest ask predicts that the median falls, by about 2 points per standard deviation over a week. The cheapest ask also rises, by about 1 point, but that half of the result is weaker: it is an uncorrected robustness result, outside the 55-test family.
 - **Provisional results** (the programme's earlier run had already seen them):
   - Spotify listener growth predicts slightly higher prices;
-  - recent price rises partly reverse;
+  - recent price rises partly reverse (borderline: it fails a stricter count of independent weeks, and it does not show up in the cheapest ask);
   - more listings move together with lower prices in the same week.
 - **What fails:** most attention, calendar and venue signals.
 
@@ -41,15 +41,15 @@ Nothing yet shows that these signals beat a "no change" forecast on unseen data.
   - **Prices:** daily asking prices on Vivid Seats for about 2,000 concerts from about 250 artists, mostly from September to November 2026, plus completed sales and seat locations.
   - **Artists' audiences:** Spotify, Instagram, YouTube, TikTok, Wikipedia and Google searches.
 - **What we found so far.**
-  1. **The clearest pattern is inside the market itself.** When a show's typical asking price sits far above its cheapest ticket, the two tend to come back together over the next days and weeks: the typical asking price drops, and the cheapest ticket gets dearer.
+  1. **The clearest pattern is inside the market itself.** When a show's typical asking price sits far above its cheapest ticket, the typical asking price tends to drop over the next days and weeks. There is also some evidence, weaker and less certain, that the cheapest ticket gets dearer.
   2. **Artists gaining Spotify listeners** see their shows' prices rise a little more than others.
-  3. **Shows whose price just jumped** tend to give some of it back.
+  3. **Shows whose price just jumped** tend to give some of it back in the typical asking price. This result is borderline, and it doesn't appear in the cheapest ticket's price, so it may be a shift in which listings are on offer rather than a reversal anyone could use.
   4. **When more tickets are listed for a show, its price drops** in the same week. That explains moves but comes too late to act on.
-  5. **Seat location matters:** front rows and floor standing sell for more than the rest of their show.
+  5. **Seat location matters, but the evidence is thin.** Within the same section on the same day, front rows sold for about 8.5% more than the section's typical sale (compared across sections, about 3%). Floor standing (general admission) sold for much more than the day's typical sale, but whether that is the location or the ticket type can't be told yet. Both seat results rest on few artists.
   6. **Most other ideas didn't hold:** Wikipedia views, Google searches, follower counts, venue size, weekend shows and competing shows in the same city.
-- **What it means for buying and selling.** Nothing yet that clears the roughly 7.5% needed to break even on a quick resale; the biggest single effect is about 2% a week for a typical difference between shows. The value will come from combining signals in a model, and that model must first prove itself on data it hasn't seen.
+- **What it means for buying and selling.** Nothing yet that clears the roughly 7.5% needed to break even on a quick resale; the largest forecasting effect is about 2% a week for a typical difference between shows (one same-week effect, which can't be traded, is larger). The value will come from combining signals in a model, and that model must first prove itself on data it hasn't seen.
 - **How sure we are.**
-  - Point 1 holds in every check we ran.
+  - The median half of point 1 holds in every check we ran; the cheapest-ticket half is weaker, and in the live-collection-only check (11 days) the median result is too thin to tell.
   - Points 2 to 4 were also seen by an earlier analysis, so only new data (after 29 November 2026) can confirm them.
   - Most of the data covers one autumn.
 - **What's next.** Build the smallest model that explains price changes (Stage 5), then test it once on data collected after 29 November (Stage 6). The end goal is a daily ranking of shows by expected price change.
@@ -59,9 +59,9 @@ Nothing yet shows that these signals beat a "no change" forecast on unseen data.
 ## Contents
 
 - **Section 0. Introduction and pre-registration (Stage 0)**
-  - 0.A The question; 0.B The business setting; 0.C The research programme; 0.D Sample design and the fair test; 0.E The signal register; 0.F Related literature
+  - 0.A The question; 0.B The business setting; 0.C The research programme; 0.D How the data is split, and the fair test; 0.E The signal register; 0.F Related literature
 - **Section 1. The data (Stage 1)**
-  - 1.A Data sources; 1.B The database and the snapshot; 1.C The tables; 1.D Building the daily price panel; 1.E Depth of the history; 1.F Seat-level, wholesale and sales data; 1.G Audience and attention data; 1.H Venues and size tiers; 1.I Data traps and handling rules; 1.J The sample split; 1.K What the data can support, and its limits
+  - 1.A Data sources; 1.B The database and the snapshot; 1.C The tables; 1.D Building the daily price panel; 1.E Depth of the history; 1.F Seat-level, wholesale and sales data; 1.G Audience and attention data; 1.H Venues and size tiers; 1.I Data traps and handling rules; 1.J The exploration/confirmation split; 1.K What the data can support, and its limits
 - **Section 2. How prices behave, and a first look at the signals (Stage 2)**
   - 2.A Design; 2.B The lifecycle of a price; 2.C How much prices move; 2.D Asks and completed sales; 2.E The signals, explored; 2.F Seat quality; 2.G What went to Stage 3; 2.H Limitations
 - **Section 3. Hypothesis tests (Stage 3)**
@@ -78,7 +78,7 @@ Nothing yet shows that these signals beat a "no change" forecast on unseen data.
 - Figure 2. Spread of daily price moves (Section 2.C)
 - Figure 3. Exploration: rank correlation of each signal at one week (Section 2.E)
 - Figure 4. Stage 3: one-week effect of each signal (Section 3.B)
-- Figures B1 to B13. What each data table looks like (Appendix B)
+- Figures B1 to B25. What each data table looks like (Appendix B)
 
 ---
 
@@ -88,7 +88,9 @@ Nothing yet shows that these signals beat a "no change" forecast on unseen data.
 - **Terms** are defined the first time they are used, and again in the glossary (Appendix A). If you are new to ticket resale, read Section 0.B first.
 - **Points** means percentage points of price change. "−2 points" means the price ends about 2% lower than it otherwise would.
 - **Signal codes** (S02, S19, ...) refer to the signal register (Section 0.E, Appendix D).
-- **Decision numbers** (D-027, ...) refer to the decision log, `DECISIONS.md` (Appendix E).
+- **Decision numbers** (D-027, ...) refer to the decision log, `DECISIONS.md` (Appendix E). D-001 to D-017 belong to the owner's earlier analysis (D-007 is its rule to lag audience data 7 days); the log here starts at D-018.
+- **Question numbers** (Q-003, ...) refer to the open questions for the principal investigator in `QUESTIONS_FOR_LOICK.md`.
+- **The constitution** is `CONSTITUTION.md`, the rulebook for the research agents (what counts as a fair test, how data may be accessed, when to stop and ask). **The brief** is the owner's earlier price-modelling brief (`docs/context/`).
 - **Corrections are shown, not hidden.** Where a later stage found an error in an earlier one, the earlier section says so in a dated note.
 
 
@@ -157,9 +159,9 @@ At every stage, an independent referee (an agent that did not do the work) check
 | 6 Out-of-sample | Score the model once on the locked holdout | G6, the PI only | Beats the benchmarks (forecast) or holds (driver) | Not started |
 | 7 Robustness and forward test | Decay, stability, tradability; commit forecasts before outcomes arrive | G7, supervised | Synthesis approved | Not started |
 
-## 0.D Sample design and the fair test
+## 0.D How the data is split, and the fair test (the "sample design")
 
-Exploring data to find signals and then testing them on the same data guarantees false discoveries. So the data is split once, before any relationship is computed (`research/SAMPLE_SPLIT.md`):
+This is not sampling to save effort: all the data is used. It is a **split**, to keep the data that is used to find patterns apart from the data used to check them. Exploring data to find signals and then testing them on the same data guarantees false discoveries: with enough ideas tried, some will fit by luck. So the data is split once, before any relationship is computed (`research/SAMPLE_SPLIT.md`):
 1. **By artist, into two halves,** stratified by venue size and country, because shows by the same artist share demand shocks:
    - the **exploration half (X)**, used in Stage 2 to look for patterns;
    - the **confirmation half (K)**, kept aside.
@@ -214,21 +216,23 @@ The section ends with the random split of artists, the data traps and their hand
 
 ## 1.A Data sources
 
-The owner's platform calls about ten outside services on a schedule and stores the answers in one PostgreSQL database. Five of them feed this research.
+The owner's platform calls about ten outside services on a schedule and stores the answers in one PostgreSQL database. Services in five groups feed this research.
 
 **1. Ticker (findticker.com): the resale market.**
 - **What it is:** a data vendor. It sells no tickets; it watches the resale marketplaces and sells their data through a paid API (300,000 units per 30 days on the owner's plan).
+- **Both price products come from Ticker,** not from AQ: the end-of-day daily series (the "series") and the intraday reading (the "snapshot") are two endpoints of the same vendor. Ticker watches Vivid Seats, StubHub, SeatGeek, Gametime, Ticketmaster resale, Go Tickets **and AQ**, so AQ appears in Ticker's data as one marketplace among others (the `aq_get_in` column of the snapshot), while the platform's own AQ listing tables (below) are a separate source.
 - **What we use** (Appendix B, Figures B5 to B9):
-  - **The daily series** (`ticker_series_daily`): one row per show, marketplace and day, with the cheapest ask, the median, the quartiles, the all-in versions of each (fees included), and the number of listings and tickets. It reaches **at most 60 days back** from the day it is fetched. That's why a single fetch on 2026-11-17 (the backfill) produced most of the history.
+  - **The daily series** (`ticker_series_daily`): one row per show, marketplace and day, with the cheapest ask, the median, the quartiles, the all-in versions of each (fees included), and the number of listings and tickets. It reaches **at most 60 days back** from the day it is fetched. That's why a bulk fetch on 2026-11-17 (the backfill) produced most of the history: 63% of the Vivid rows dated before that day were fetched on it, and the rest were fetched or re-fetched between 2026-11-18 and 2026-11-29.
   - **The intraday snapshot** (`ticker_snapshots`): a reading of many marketplaces at once (Vivid Seats, StubHub, SeatGeek, Gametime, Ticketmaster resale, Go Tickets and AQ), each with its own as-of time. Collected daily from 2026-11-17.
-  - **Completed sales** (`ticker_sales`): each sale with its marketplace, time, section, row, quantity, price and, where known, the time it was listed. Vivid Seats from 2026-10-08, StubHub from 2026-11-06.
+  - **Completed sales** (`ticker_sales`): each sale with its marketplace, time, section, row, quantity, price and, where known, the time it was listed. Vivid Seats from 2026-10-09 (UTC; the first sale is 2026-10-08 in Toronto), StubHub from 2026-11-06.
   - **Section-level asks** (`section_snapshots`): the cheapest, median and highest ask per section, from 2026-11-26. The row field is always empty.
   - **The pre-show archive:** about two days before each show, the platform stores its full price history. It started with shows dated 2026-11-23.
 - **The marketplace we model** is Vivid Seats (vividseats.com), one of the largest US and Canadian retail resale sites. All prices are in the show's own currency (US or Canadian dollars) and never converted.
 
 **2. AQ (Automatiq): the wholesale market.**
 - **What it is:** a broker-to-broker marketplace, where the owner buys.
-- **What we use:** the platform reads AQ's listings and stores:
+- **How the platform gets it:** the owner's endpoint list of 2026-11-20 doesn't cover these tables, which began on 2026-11-26. The collection route is a question for the owner (Q-013).
+- **What we use:** the platform stores:
   - each listing's section, row, quantity, price and "retail price" (`aq_listings`);
   - its daily state (`aq_listing_daily`);
   - every observed change: new, repriced, removed or back (`aq_listing_changes`).
@@ -259,7 +263,7 @@ The owner's platform calls about ten outside services on a schedule and stores t
 
 ## 1.B The database and the snapshot
 
-**Access.** A read-only database role (`research_loick_ro`), reached through a Cloudflare Access tunnel. Grants are column by column, so the owner's private tables and columns are not readable.
+**Access.** A read-only database role, reached through a Cloudflare Access tunnel. Grants are column by column, so the owner's private tables and columns are not readable.
 
 **The pull** (`src/pull.py`; manifest `docs/snapshots/2026-11-29.md`):
 - one read-only transaction at repeatable-read isolation, so every table reflects the same moment: **2026-11-29 18:02 UTC** (13:02 Toronto);
@@ -347,12 +351,18 @@ Figure B13 shows a few panel rows.
 
 **The 212-concert history** that the earlier run used is not in the database (Q-003).
 
-**Can each horizon be tested fairly?**
-- **The definitions:**
-  - a **forecast origin** is a Monday on which a show has a price;
-  - an origin is **scoreable** if a same-source price exists within a day of the target date;
-  - an **embargo-testable** week has at least 4 earlier dense weeks whose outcomes were known by then.
-- **The thresholds:** "at least 100 pairs a week" is a programme choice; the verdict holds at 50 or 150.
+**Can each horizon be tested fairly?** Three ideas, with an example.
+- **Forecast origin:** the "today" of a forecast, the day it is made from.
+  - **Why Mondays:** a 1-week forecast started every day would overlap its neighbours (Monday to Monday and Tuesday to Tuesday share six of seven days), counting nearly the same evidence seven times. One start day a week keeps each week's forecasts separate. Monday is arbitrary.
+  - **What this does not mean:** every day's price is still used, to build the signals, to measure outcomes, and for the 1-day horizon (every day is an origin, since 1-day windows don't overlap). Only the starting points of the weekly forecasts are Mondays. A daily ranking in real use would forecast every morning.
+- **Scoreable:** a forecast counts only if we can see how it turned out. The show must still have a price one week later (a day either side is accepted), **from the same Ticker product**. *Example:* a forecast from Monday 2 November for a show on 5 November is not scoreable at 1 week, since the show is over by 9 November. Neither is one whose 2 November price came from the daily series while the 9 November price exists only in a snapshot.
+- **Embargo:** when a model is fitted in order to forecast at date T, it may learn only from past examples **whose answer is already known at T**.
+  - **For a 1-week forecast:** an example made on day d has its answer on day d + 7, so it can be used at T only if d + 7 is on or before T. In other words, the *outcomes* the model learns from must be at least one week old. (The signal values of an example can be as recent as the day it was made; what has to be old enough is the outcome.)
+  - **Example:** at Monday 16 November, a 1-week example made on 9 November has its answer on 16 November, so it is usable. One made on 12 November has its answer on 19 November, so it isn't.
+  - **For 1-month forecasts:** the outcomes must be a month old, so only examples made by mid-October can be used.
+  - **Why it exists:** without it, a model would be "trained" on answers it couldn't have had yet, and would look better than it could be in real use.
+- **Busy week:** a forecast Monday on which at least **100 scoreable forecasts** exist across shows. That is roughly what a weekly cross-section needs to estimate a handful of coefficients, and it is a judgment call made at Stage 1 (D-027), not a derived number. Counting weeks with at least 50, 100 or 150 forecasts gives 26, 15 and 10 busy weeks at 1 week, so the verdict doesn't hinge on the 100.
+- **Embargo-testable:** a busy Monday is embargo-testable if **at least 4 earlier busy Mondays have answers known by then**. The 4 is also a judgment call: the least training history we judged a first fit would need. I haven't tested how the 1-month verdict changes if the rule were 2 or 3 instead.
 
 | Horizon | Country | Events | Origin pairs | Weeks spanned by realized targets | Weeks with ≥ 100 pairs | Share of pairs in those weeks | Embargo-testable dense weeks | Literal rule | Effective |
 |---|---|---|---|---|---|---|---|---|---|
@@ -363,8 +373,8 @@ Figure B13 shows a few panel rows.
 | 1 month | US | 1,076 | 6,324 | 56 | 11 | 85.1% | 3 | estimable | thin; not testable |
 | 1 month | CA | 71 | 397 | 56 | 0 | 0% | 0 | thin | very thin |
 
-- **One month:** with only 3 embargo-testable weeks, the forecast track can't be judged out of sample, which is why G0 dropped this horizon (D-029).
-- **One week:** testable but thin.
+- **One month:** each outcome takes a month to arrive, so the usable history lags too far behind: only 3 embargo-testable weeks remain, too few to judge, which is why G0 dropped this horizon (D-029).
+- **One week:** 11 testable weeks, so testable but thin.
 - **Canada:** very thin at every horizon (167 shows).
 
 ## 1.F Seat-level, wholesale and sales data
@@ -376,9 +386,9 @@ Figure B13 shows a few panel rows.
 - median section median: Vivid $155.50, AQ $180.25.
 
 **AQ wholesale** (Figures B10 and B11):
-- **Listings:** `aq_listings` holds 153,063 listings, with section and row on every one and seller notes on 96%; 0.03% are the owner's own.
+- **Listings:** `aq_listings` holds 153,063 listings, with section and row on every one and seller notes on 96%.
 - **Daily state:** `aq_listing_daily` holds 421,996 listing-days on 1,532 shows.
-- **Changes in four days:** `aq_listing_changes` logs 257,068 of them: 162,914 price changes, 68 quantity changes, 48,581 removals, 45,366 new listings and 184 returns.
+- **Changes in four days:** `aq_listing_changes` logs 257,068 of them: 162,937 repricings or other changes (162,914 of them price changes and 68 quantity changes), 48,581 removals, 45,366 new listings and 184 returns.
 - **Unit check:** the cheapest daily AQ price divided by Ticker's AQ get-in has a median of 100.0, confirming that the listing tables are in cents.
 
 **Completed sales** (`ticker_sales`, Figure B7):
@@ -430,18 +440,20 @@ Coverage of the 256 priced headliners (`signals`, Figure B9):
 
 | Issue | Evidence | Rule |
 |---|---|---|
-| Two price sources, measured differently | Section 4.1 | Splice with a source tag; never difference across sources; report by source |
+| Two price sources, measured differently | Section 1.D | Splice with a source tag; never difference across sources; report by source |
 | Stale event status | 6,781 started events still "onsale" | Past or future comes from `event_date` in venue local time, never from `status` |
 | Duplicate events | 524 groups (1,066 rows) share artist, venue and start time. 439 groups contain an add-on name. 120 contain a priced event, and 8 have more than one priced event | Keep every priced event. Exclude add-on products (package, hotel, VIP, parking, upgrade, suite, reservation, "day pass", "N-day ticket", "N-day pass", add-on) from the main sample, with a robustness check that includes them. This flags 8 priced events: a 2-day pass, 6 suite reservations and a 3-day ticket |
-| Units | Section 4.4 | Divide by 100 only for the AQ listing-table price columns listed there |
-| Archive rewrites | Section 4.2 | Stored values aren't first-seen values. Collection mode is date-based |
+| Units | Section 1.F | Divide by 100 only for the AQ listing-table price columns listed there |
+| Archive rewrites | Section 1.E | Stored values aren't first-seen values. Collection mode is date-based |
 | Face value mostly missing | Ticketmaster range on 24.5% of all events but 2.1% of priced events | S12 is thin; never imputed |
 | `events.currency` is the face-value currency | Null on 76% | Use the venue's country and the currency of the price series |
 | Asks vs trades | | Exits are judged on trades where possible (`ticker_sales`) |
 
 **Added at Stage 4 (D-049):** a show's completed-sales signal exists only from its first recorded sale. The earlier rule used whether the show *ever* had a sale, which looked ahead (Section 4.D).
 
-## 1.J The sample split
+## 1.J The exploration/confirmation split (the "sample design")
+
+This is a split of the data we have, not a sample taken from it to save effort. Section 0.D explains why.
 
 **The draw** (`research/SAMPLE_SPLIT.md`) was made before any price relationship was computed. The unit is the headlining artist, stratified by the artist's most common venue tier × country, in two append-only steps:
 - **draw 1** (seed 20261129) assigned the 205 performers priced in the daily series;
@@ -576,7 +588,7 @@ Mean weekly IC with the lifecycle-adjusted change, with the t-ratio in brackets.
   The day-earlier version of S19 vanishes at 1 day.
 - **S02 (Spotify listener growth)** keeps its size at artist level at 1 week (0.088), but its artist-level t stays below 2.
 - **Wikipedia (S04) and Google searches (S05)** lose their sign when each artist counts once.
-- **Effect sizes are fragile** for several signals (S06, S26, S20), whose effect disagrees in sign with their IC even after winsorizing. G3 therefore judges size on the winsorized effect, and only where its sign agrees with the IC (D-036).
+- **Effect sizes are fragile** for several signals (S06, S26, S20, and S18 measured a day earlier), whose effect disagrees in sign with their IC even after winsorizing. G3 therefore judges size on the winsorized effect, and only where its sign agrees with the IC (D-036).
 - **Driver track** (a signal's change over the same window as the price change):
   - **listing growth (dS06)** is the strongest pattern: IC −0.13, −0.22 and −0.23 at the three horizons (t −9.3, −8.3, −6.5), and as strong within artist;
   - **follower growth (dS03)** is weaker: +0.08 at 1 week.
@@ -642,7 +654,7 @@ Mean weekly IC with the lifecycle-adjusted change, with the t-ratio in brackets.
 - **the correction:** Benjamini-Hochberg across 55 tests at q = 0.10.
 
 Sixteen tests are significant.
-- **The robust result:** the cheapest-to-median gap (S19). A gap one standard deviation wider than usual comes before a median ask 2.1 points lower one week later, and a cheapest ask about 1.2 points *higher*. The gap closes from both ends. It holds on the confirmation half, within artist, untrimmed, with date fixed effects and under a stricter count of independent weeks.
+- **The robust result:** the cheapest-to-median gap (S19). A gap one standard deviation wider than usual comes before a median ask 2.1 points lower one week later. It holds on the confirmation half, within artist, untrimmed, with date fixed effects and under a stricter count of independent weeks. The cheapest ask also tends to be about 1 point *higher* (so the gap would close from both ends), but that half is weaker (t of 2 to 3) and is an uncorrected robustness result, outside the 55-test family.
 - **Pass but provisional** (the earlier run had seen them):
   - Spotify listener growth (+0.5 points a week);
   - last week's price move (−0.7, borderline);
@@ -650,7 +662,7 @@ Sixteen tests are significant.
   - follower growth in the same week (a driver, borderline).
 - **Seats:** the GA premium passes, with its mechanism unresolved.
 - **Rejected:** completed-sales volume (after a correction found in Stage 4), and most attention, calendar and venue signals.
-- **Segmentation:** by genre and by artist size, no Simpson's paradox: no signal reverses within subgroups.
+- **Segmentation:** by genre and by artist size, no Simpson's paradox is flagged: adding genre effects changes no estimate's sign. Some subgroups do show opposite-sign estimates (Section 3.D), so the pattern isn't uniform.
 
 ## 3.A Design
 
@@ -740,9 +752,9 @@ Each cell shows the effect in points per standard deviation (or the group gap fo
 | S15: rows 1 to 5 vs the section-day median (X+K) | +7.2 (ratio +7.4%) | 3.87 | not in family | 209 | 27 | 49 | can't tell (under 30 artists) |
 | S15 on K | +5.7 | 4.01 | unadjusted 0.002 | 99 | 13 | 23 | can't tell |
 
-![Figure 4. Stage 3: one-week effect of each pre-registered signal, with 95% intervals. Dotted lines mark the 0.25-point materiality bar](figures/stage3_effects_1w.png)
+![Figure 4. Stage 3: one-week effect of each pre-registered signal, with unadjusted 95% intervals (they do not include the correction for testing 55 hypotheses). Dotted lines mark the 0.25-point materiality bar](figures/stage3_effects_1w.png)
 
-*Figure 4. Stage 3: one-week effect of each pre-registered signal, with 95% intervals. Dotted lines mark the 0.25-point materiality bar*
+*Figure 4. Stage 3: one-week effect of each pre-registered signal, with unadjusted 95% intervals (they do not include the correction for testing 55 hypotheses). Dotted lines mark the 0.25-point materiality bar*
 
 **In plain English:**
 - **S19:** a cheapest-to-median gap one standard deviation wider than usual comes before a median ask about 2.1% lower one week later, against similar shows at the same point in their countdown.
@@ -872,7 +884,7 @@ Each cell shows the effect in points per standard deviation (or the group gap fo
 | Cheapest-ask target from t+1 (D-040) | S19 | | +1.07 (+3.1) [0.004] | +1.76 (+2.2) [0.032] |
 
 **What the robustness says, signal by signal:**
-- **S19 (the gap)** survives every variant. Part of its headline is short-lived noise shared with the day-t price: measured a day earlier, with last week's move as a control, or with the target starting the next day, it shrinks to about −1.3 to −1.6 points (t of −6.5 or beyond). **Against the cheapest ask the sign flips:** +1.22 at one week (t 2.6), and about +1.0 to +1.1 after the same shared-price checks. So a wide gap predicts the typical asking price falling *and* the entry price rising.
+- **S19 (the gap)** survives every variant. Part of its headline is short-lived noise shared with the day-t price: measured a day earlier, with last week's move as a control, or with the target starting the next day, it shrinks to about −1.3 to −1.6 points (t of −6.5 or beyond). **Against the cheapest ask the sign flips:** +1.22 at one week (t 2.6), and +0.97 to +1.16 after the same shared-price checks. So a wide gap predicts the typical asking price falling and, with weaker evidence, the entry price rising. That half rests on t-ratios of 2 to 3 against 6 to 7 on the median side, is outside the corrected family, and at 2 weeks reaches p 0.079 when the gap is measured a day earlier. In the live-collection-only check (11 days) the median result is too thin to tell (p 0.165).
 - **S18 (last week's move)** is knife-edge (adjusted p 0.146 under the stricter count), stronger on K than on X, and has no effect on the cheapest ask at 1 or 2 weeks. That reads more like temporary composition moves in the median than an overreaction a buyer could exploit.
 - **S02 (Spotify growth)** survives the stricter count (adjusted p 0.035), origin-date effects, both halves at one week, and raises the cheapest ask too. It weakens at 2 weeks on K.
 - **dS06 (listing growth, same week)** holds everywhere. It is at least as strong on the cheapest ask, the price most exposed to mechanics (new listings can undercut it), so supply and mechanics can't yet be told apart.
@@ -893,7 +905,7 @@ At G3 the principal investigator asked whether the relationships hold within gen
 **Table 3.9. Segmentation:** points per standard deviation (t), robustness only.
 
 | Signal, horizon | Pooled | With genre effects | Rock | Country | Hip-Hop/R&B | Pop/Dance | Other | Genre heterogeneity p | Size: small | Size: medium | Size: large | Size: unknown | Size heterogeneity p | Simpson flag |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | S19, 1 days | -0.51 (-6.2) | -0.52 (-6.9) | -0.59 (-5.2) | -0.57 (-2.6) | -0.69 (-4.5) | -0.29 (-2.5) | -0.57 (-5.4) | 0.209 | -0.52 (-3.5) | -0.46 (-4.8) | -0.45 (-2.8) | -0.69 (-4.1) | 0.663 | no |
 | S19, 7 days | -2.06 (-6.6) | -2.11 (-6.7) | -2.24 (-5.3) | -2.53 (-1.5) | -3.52 (-5.7) | -1.24 (-3.2) | -2.32 (-3.7) | 0.031 | -1.75 (-2.5) | -2.85 (-4.0) | -1.62 (-4.2) | -2.76 (-3.5) | 0.334 | no |
 | S19, 14 days | -3.45 (-6.9) | -3.52 (-6.9) | -3.55 (-5.0) | -4.53 (-1.8) | -5.62 (-5.3) | -2.23 (-3.0) | -4.31 (-4.0) | 0.111 | -3.03 (-2.4) | -4.35 (-3.8) | -3.10 (-4.3) | -4.52 (-4.2) | 0.605 | no |
@@ -916,8 +928,8 @@ At G3 the principal investigator asked whether the relationships hold within gen
 
 ## 3.E Discussion: what the results say about why prices move
 
-1. **The ask distribution corrects itself.** A median far above the cheapest ask means many listings priced well above what has to clear. As the show nears, those are cut or withdrawn (Sweeting 2012), while the cheapest tickets sell and the next-cheapest becomes the new floor. The effect grows with the horizon on both prices. This is the clearest mechanism in the data, but it is internal to the market: it says how prices adjust, not why demand is high or low.
-2. **Short-term moves in the median partly reverse,** but much of that is the shared day-t price, and the cheapest ask doesn't reverse. That is consistent with the composition effect.
+1. **The ask distribution corrects itself.** A median far above the cheapest ask means many listings priced well above what has to clear. The likely mechanism is that, as the show nears, those listings are cut or withdrawn (Sweeting 2012), while the cheapest tickets sell and the next-cheapest becomes the new floor. The effect grows with the horizon on both prices, which fits that story, but the data doesn't observe the cutting directly: that needs AQ's listing-level changes over a longer period. And it is internal to the market: it says how prices adjust, not why demand is high or low.
+2. **Short-term moves in the median partly reverse,** but the result is borderline, much of it is the shared day-t price (it is not significant at one week when the target starts the next day: −0.37, t −1.4), and the cheapest ask doesn't reverse. That is more consistent with the composition effect than with an overreaction a buyer could use.
 3. **Supply moves prices at the same time.** More listings, lower prices, in the same week; not tradable, and not yet separable from mechanics.
 4. **Audience growth matters a little.** Lagged Spotify growth predicts both prices; the same-week follower change moves with them. The two patterns don't fit one simple story, and both are provisional.
 5. **Attention, calendar and venue size** don't predict mean price changes once the countdown is controlled for, though US shows and shows with large supply relative to the room see big rises less often.
@@ -1069,14 +1081,14 @@ For each feature, Table 4.3 repeats Stage 3's regression: points of price change
 # Section 5. Conclusions and next steps
 
 **Where the answer stands.** Against the problem statement (Section 0.A):
-1. **Statistically relevant signals.** One market-structure signal is robust: the gap between the median and the cheapest ask, which predicts that the gap closes. Spotify listener growth, short-term reversal and same-week listing growth pass but await confirmation in time. Most attention, calendar and venue signals are not relevant to price *changes*.
+1. **Statistically relevant signals.** One market-structure signal is robust: the gap between the median and the cheapest ask, which predicts that the gap closes. Spotify listener growth, short-term reversal, same-week listing growth and same-week follower growth pass but await confirmation in time (reversal and follower growth are also borderline). Most attention, calendar and venue signals are not relevant to price *changes*.
 2. **Explainable models.** The eight inputs are ready. No model exists yet.
 3. **Underlying reasons.**
-   - **The clearest mechanism** is how sellers adjust an over-stretched ask distribution as the show approaches.
+   - **The likeliest mechanism** is that sellers adjust an over-stretched ask distribution as the show approaches. The data fits it but doesn't observe it directly.
    - **Demand (audience growth)** and **supply (new listings)** leave smaller or same-week traces.
    - **Seat location** matters for price levels.
 
-**What it means for the business today.** Nothing clears the 7.5% break-even on its own: the largest effect is about 2% a week for a typical difference between shows. A buyer should read the gap result as "the entry price tends to rise", and a seller as "an ask far above the cheapest ticket tends not to hold". Whether combining the signals clears break-even for the best-ranked shows is the question for Stages 5 to 7.
+**What it means for the business today.** Nothing clears the 7.5% break-even on its own: the largest forecasting effect is about 2% a week for a typical difference between shows. A seller should read the gap result as "an ask far above the cheapest ticket tends not to hold". For a buyer there is weaker evidence that the entry price tends to rise when the gap is wide, which still needs confirming. Whether combining the signals clears break-even for the best-ranked shows is the question for Stages 5 to 7.
 
 **Next steps, in order:**
 1. **Stage 5, in-sample models.** The smallest explainable model on the default features:
@@ -1125,13 +1137,15 @@ Page ranges are cited from memory and not verified against the journals.
 |---|---|
 | AQ (Automatiq) | A wholesale, broker-to-broker ticket marketplace, where the owner buys. Its listing tables store prices in cents |
 | Ask | The price a seller asks on a listing |
+| Busy week | A forecast Monday with at least 100 scoreable forecasts (Section 1.E) |
 | Backfill | History fetched after the fact (most of it on 2026-11-17), as opposed to collected day by day ("live", from 2026-11-18) |
 | Benjamini-Hochberg (BH) | A correction for testing many hypotheses at once. Among results called significant, on average at most q (here 10%) are false alarms |
 | Break-even | The price rise needed to cover the 6.8% seller fee: about 7.3% for an immediate resale, about 7.5% with a week of financing |
 | Cheapest ask | The lowest asking price for a show at a moment ("floor" or "get-in" in Ticker's terms) |
 | Composition effect | A median that moves because the mix of listings changed, not because any seller changed a price |
 | Driver vs forecast | A driver moves in the same window as the price (explains, not tradable); a forecast is known before the price change |
-| Embargo | In a fair forecast test, training uses only outcomes already known at the forecast date |
+| Embargo | In a fair forecast test, a model is fitted only on past examples whose answer was already known at the forecast date |
+| Embargo-testable | A busy Monday with at least 4 earlier busy Mondays whose answers were known by then |
 | Exploration (X) / confirmation (K) | The two random halves of the artists: X to look for patterns, K kept aside to check them |
 | Feature | A signal turned into a model input, with an exact formula and a rule on which data it may use |
 | Gate (G0 to G7) | The check that closes each stage; supervised gates are signed by the principal investigator |
@@ -1139,6 +1153,7 @@ Page ranges are cited from memory and not verified against the journals.
 | Holdout (HO-001) | All data after 2026-11-29, locked until Stage 6 and opened once |
 | IC (information coefficient) | The weekly rank correlation between a signal and the later price change, averaged over weeks |
 | Knife-edge | A result that passes the multiple-testing correction normally but fails when only the weeks holding most of the data are counted as independent |
+| Forecast origin | The day a forecast is made from. For 1-week and 2-week horizons, one origin a week (Mondays) keeps each week's forecasts separate |
 | Lifecycle | A show's price path from on-sale to show day, measured by days to show |
 | Listing | One seller's offer of one or more tickets |
 | Log change | The change in the logarithm of a price; 0.05 is about a 5% change |
@@ -1148,6 +1163,7 @@ Page ranges are cited from memory and not verified against the journals.
 | Point in time | A value at date t uses only data dated on or before t |
 | Points | Percentage points of price change |
 | Prior-run signal | A signal the owner's earlier analysis (2026-11-22) had already examined; it can only be confirmed on later data |
+| Scoreable | A forecast whose outcome can be checked: a same-source price exists one horizon later (a day either side accepted) |
 | Section / row | Where a seat is: an area of the venue, then a line of seats within it |
 | Snapshot (data) | An immutable, hashed copy of the database at one moment (here 2026-11-29 18:02 UTC) |
 | Snapshot vs series (Ticker) | Ticker's intraday reading vs its end-of-day daily series; they round differently and are never mixed in one price change |
@@ -1257,6 +1273,80 @@ Price changes are never computed across a change of `origin`.
 
 *Figure B13. The daily price panel*
 
+**Other tables.** The remaining non-empty tables, for completeness. `section_map`, the cross-source section mapping, is empty.
+
+**B14. Artists on each show.** One row per artist on a show's bill, with billing position.
+
+![Figure B14. event_performers](figures/tables/event_performers.png)
+
+*Figure B14. event_performers*
+
+**B15. Completed sales by section and day.** Sales summarized by show, marketplace, section and day, from 2026-10-08.
+
+![Figure B15. section_sales_daily](figures/tables/section_sales_daily.png)
+
+*Figure B15. section_sales_daily*
+
+**B16. AQ listings, daily state.** The daily state of each AQ listing, prices in cents (listing identifiers not shown).
+
+![Figure B16. aq_listing_daily](figures/tables/aq_listing_daily.png)
+
+*Figure B16. aq_listing_daily*
+
+**B17. Shows tracked on AQ.** Which shows are matched to AQ and collected.
+
+![Figure B17. aq_tracked](figures/tables/aq_tracked.png)
+
+*Figure B17. aq_tracked*
+
+**B18. Shows tracked on Ticker.** Which shows are matched to Ticker and collected (from 2026-11-17).
+
+![Figure B18. ticker_tracked](figures/tables/ticker_tracked.png)
+
+*Figure B18. ticker_tracked*
+
+**B19. Shows whose section-level asks are collected.** The universe for the section tables (owner flags not shown).
+
+![Figure B19. section_universe](figures/tables/section_universe.png)
+
+*Figure B19. section_universe*
+
+**B20. Audience momentum.** One-, 7- and 28-day changes of each audience signal, computed by the platform.
+
+![Figure B20. signal_momentum](figures/tables/signal_momentum.png)
+
+*Figure B20. signal_momentum*
+
+**B21. Watched artists.** The owner's favourite artists.
+
+![Figure B21. favorite_artists](figures/tables/favorite_artists.png)
+
+*Figure B21. favorite_artists*
+
+**B22. Watch-list overrides.** Manual additions or removals from the watch list.
+
+![Figure B22. monitor_overrides](figures/tables/monitor_overrides.png)
+
+*Figure B22. monitor_overrides*
+
+**B23. Watched venues.** Buildings covered by the venue calendar.
+
+![Figure B23. venue_cal_venues](figures/tables/venue_cal_venues.png)
+
+*Figure B23. venue_cal_venues*
+
+**B24. Venue calendar listings.** Every listing at a watched building (URLs and seller fields not shown).
+
+![Figure B24. venue_cal_events](figures/tables/venue_cal_events.png)
+
+*Figure B24. venue_cal_events*
+
+**B25. Spotted added dates.** Added dates seen before they are announced (links not shown). One row only so far.
+
+![Figure B25. venue_cal_spotted](figures/tables/venue_cal_spotted.png)
+
+*Figure B25. venue_cal_spotted*
+
 
 ## Appendix C. Table inventory
 
@@ -1294,6 +1384,8 @@ All 25 tables of the snapshot of 2026-11-29 (`docs/DATA_DICTIONARY.md` lists eve
 ## Appendix D. The signal register
 
 The full register, as approved at G0 (D-032), with each signal's availability at G1. **Statuses after G3 are in Section 3.F**; the register file (`research/SIGNAL_REGISTER.md`) records them too.
+
+**Terms in the register.** "Brief 3.3, 3.4, 9.5.1" cite the owner's earlier price-modelling brief (`docs/context/Price Modelling Brief.md`). "Model A0" is that brief's seat-price model (a hedonic model of seat premiums). "Prior-run D-012" is a decision of the owner's earlier analysis. "Rev. D-027" means the status was revised by decision D-027. H1 to H17 are the hypotheses of the earlier run (`docs/context/prior-run-2026-11-22/01_hypotheses.md`); H18 onward are new.
 
 | ID | Signal | Family | Hypothesis | Mechanism | Exp. sign | Proposed base measure | Source | Data (platform tables) | Status (G1, 2026-11-29, rev. D-027) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1370,7 +1462,7 @@ The full register, as approved at G0 (D-032), with each signal's availability at
 | D-048 | 2026-12-04 | 005-features / the combine rule fired |
 | D-049 | 2026-12-04 | Look-ahead found by the G4 truncation test: S20 coverage and artist-size cutoffs (fix before rerunning) |
 | D-050 | 2026-12-04 | S20 rejected at G3 after the look-ahead fix (Loick) |
-| D-051 | 2026-12-04 | 005-features / revisions after referee report v0.1 (WP-3 Part A) |
+| D-051 | 2026-12-04 | 005-features / revisions after referee report v0.1 (Stage 4) |
 
 **Trials.** Every statistic computed, including failures and superseded runs, is counted in `research/TRIALS.md` (the basis for multiple-testing corrections):
 
