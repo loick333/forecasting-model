@@ -1,8 +1,8 @@
 # WP-2: Which signals move resale ticket prices? Pre-registered hypothesis tests
 
-**Bas-Canada Research Unit, Working Paper 2** · Version 0.2 (draft, after referee report v0.1) · 2026-12-04
-**Principal investigator:** Loick · **Prepared by:** lead researcher (Claude Code) · **Referee report:** `referee-v0.1.md` (major revision), answered in `response-v0.1.md`
-**Data:** snapshot 2026-11-29 (manifest `docs/snapshots/2026-11-29.md`) · **Plan:** `research/004-hypothesis-tests/PLAN.md`, committed before any result (`01f6168`); revision plan D-038, committed before the revised results (`aee6720`) · **Rerun:** `.venv\Scripts\python -W ignore research\004-hypothesis-tests\hypothesis_tests.py 2026-11-29` (about 4 minutes)
+**Bas-Canada Research Unit, Working Paper 2** · Version 0.3 (draft, after referee reports v0.1 and v0.2) · 2026-12-04
+**Principal investigator:** Loick · **Prepared by:** lead researcher (Claude Code) · **Referee reports:** `referee-v0.1.md` (major revision) and `referee-v0.2.md` (minor revision), answered in `response-v0.1.md` and `response-v0.2.md`
+**Data:** snapshot 2026-11-29 (manifest `docs/snapshots/2026-11-29.md`) · **Plan:** `research/004-hypothesis-tests/PLAN.md`, committed before any result (`01f6168`); revision plans D-038 (`aee6720`) and D-040 (`717885e`), each committed before its results · **Rerun:** `.venv\Scripts\python -W ignore research\004-hypothesis-tests\hypothesis_tests.py 2026-11-29` (about 4 minutes)
 **Numbers:** every number below comes from `research/004-hypothesis-tests/outputs/2026-11-29/tests_facts.json` and `test_table.csv`.
 
 ---
@@ -17,19 +17,19 @@
 - **Last week's price move** partly reverses, but the result is borderline: it fails under a stricter count of how many independent weeks the data really has.
 - Most other signals fail.
 
-**Correction to v0.1.** My first draft said to avoid buying shows where the median sits far above the cheapest ticket. That was wrong for a buyer: a wide gap predicts the **cheapest ask goes up**, and that's the price a buyer pays. The referee caught it.
+**Correction to v0.1.** My first draft said to avoid buying shows where the median sits far above the cheapest ticket. That was wrong for a buyer: a wide gap predicts the **cheapest ask goes up**, and that's the price a buyer pays. The referee caught it. This cheapest-ask result is weaker than the median result (t about 2 to 3), but it survives the same checks for shared short-lived price noise.
 
 **What passes, by the rule we set in advance** (7 signals, plus 1 at 2 weeks only), and what I recommend for each:
 
 | Signal | Kind | Result (per typical difference, 1 week) | My recommendation |
 |---|---|---|---|
 | Cheapest-to-median gap (S19) | forecast | median −2.1%, cheapest ask +1.2% | **Pass.** Robust in every check |
-| Spotify listener growth (S02) | forecast | median +0.5%, cheapest ask +0.5% | **Pass, provisional** (seen by the earlier run) |
-| Last week's price move (S18) | forecast | median −0.7%; cheapest ask: no effect | **Pass, provisional and borderline** (fails the stricter week count) |
+| Spotify listener growth (S02) | forecast | median +0.5%; cheapest ask +0.5% (borderline, t 2.0) | **Pass, provisional** (seen by the earlier run) |
+| Last week's price move (S18) | forecast | median −0.7%; cheapest ask: none at 1 or 2 weeks | **Pass, provisional and borderline** (fails the stricter week count) |
 | Listings growing in the same week (dS06) | driver | median −2.8% | **Pass as a driver** (not tradable; maybe partly mechanical) |
 | Follower growth in the same week (dS03) | driver | median +0.5% | **Pass, borderline** (fails the stricter week count) |
 | Spotify growth in the same week (dS02) | driver | median +0.4% | **Drop.** Zero on the confirmation half; the drop rule we fixed in advance flags it |
-| GA vs reserved seats (S14) | seat level | GA sells 54% above the day's typical sale | **Pass as a location premium**, not as "GA trades easily" |
+| GA vs reserved seats (S14) | seat level | GA sells 54% above the day's typical sale | **Passes the registered test; mechanism unresolved.** Mostly floor and pit sales, so location and "GA trades easily" can't be told apart. A question for you |
 | Sales volume (S20) | forecast, 2 weeks only | median +1.0% at 2 weeks | **Weak.** Depends on trimming, and zero on the exploration half |
 
 **What fails:**
@@ -47,7 +47,7 @@
 **Decisions I need from you (G3), one at a time:**
 1. the passing list above;
 2. dropping dS02;
-3. reading GA as a location premium;
+3. how to read the GA result (location, or the registered "trades more easily"; the data can't tell yet);
 4. the bar for seat premia (1% by default).
 
 **What happens next.**
@@ -88,7 +88,7 @@ The market terms (marketplaces, listings, asks, the median ask, the two Ticker p
   - **Recent price rises** partly reverse, but that result is borderline.
   - Most audience, attention and calendar signals don't matter once the show's countdown is accounted for.
 - **For buying and selling** (implications, not yet tested as trades):
-  - A wide gap says the cheapest ticket is more likely to get dearer, not cheaper, so waiting for a lower entry price is unlikely to pay.
+  - On average, the cheapest ticket of a show with a wide gap tends to get dearer, not cheaper, so waiting for a lower entry price doesn't look promising. (This finding is weaker than the median result.)
   - A wide gap also says the typical listing price will come down, so asking far above the cheapest ticket is unlikely to hold.
   - None of these effects alone is near the 7.5% needed to break even on a quick resale. The largest is about 2% per week for a typical difference.
 - **How sure.** The main signal survives every check, including the half of the artists we never looked at and a stricter count of independent weeks. The others are thinner, borderline, or were seen before. The data is mostly autumn 2026.
@@ -100,7 +100,7 @@ The market terms (marketplaces, listings, asks, the median ask, the two Ticker p
 
 We run 20 pre-registered tests of 15 registered signals (and one data-found signal) on changes in the Vivid Seats median resale ask before fees. Horizons are 1, 7 and 14 days, on 244 artists and 1,952 events (snapshot of 2026-11-29). Each test is a panel regression with lifecycle, venue-tier and month controls. The headline standard error is the largest of three (artist-clustered, artist-and-week two-way, Driscoll-Kraay). Benjamini-Hochberg is applied at q = 0.10 over 55 tests, and 17 are significant.
 
-The log ratio of the median to the cheapest ask predicts a lower median: −2.06 points per standard deviation at 1 week (t −6.6). The effect holds on the confirmation half, within artist, untrimmed, with date fixed effects and under a stricter degrees-of-freedom count. It predicts a *higher* cheapest ask (+1.22, t 2.6), so the gap closes from both ends. Spotify listener growth (+0.53, t 3.4) and short-term reversal (−0.66, t −2.3) pass but are prior-run signals; reversal is knife-edge.
+The log ratio of the median to the cheapest ask predicts a lower median: −2.06 points per standard deviation at 1 week (t −6.6). The effect holds on the confirmation half, within artist, untrimmed, with date fixed effects and under a stricter degrees-of-freedom count. It predicts a *higher* cheapest ask (+1.22, t 2.6; about +1.0 to +1.1 once shared short-lived price noise is removed), so the gap closes from both ends. Spotify listener growth (+0.53, t 3.4) and short-term reversal (−0.66, t −2.3) pass but are prior-run signals; reversal is knife-edge.
 
 Most attention, audience-breadth and calendar signals fail. About 90% of observations date from September to November 2026, mostly backfilled.
 
@@ -210,7 +210,7 @@ Further rules:
 - **Coverage rule:** fewer than 30 artists or 4 origin weeks gives "can't tell".
 
 **Flags that don't change a verdict (D-038), but shape the G3 recommendation:**
-- **Knife-edge:** the BH-adjusted p recomputed with df = (number of origin weeks holding 90% of the test's rows) − 1. A pass that fails under it is flagged.
+- **Knife-edge:** the BH-adjusted p recomputed with df = min(number of origin weeks holding 90% of the test's rows, number of artists) − 1. A pass that fails under it is flagged.
 - **Drop rule**, committed before the revised results: a passing signal is recommended for dropping if, in K only, the fair check or untrimmed, its estimate at the passing horizon has the opposite sign or is below one third of the headline.
 
 **Robustness** (outside the family; each one a logged trial):
@@ -224,7 +224,7 @@ Further rules:
 **Added after the referee report and committed before running them (D-038)**, for the signals that passed:
 1. X only;
 2. origin-date fixed effects in place of the month control;
-3. live collection only at 1 day (two weeks of data, so labelled "thin");
+3. live collection only at 1 day (origins from 2026-11-18 to 2026-11-28, so labelled "thin");
 4. Driscoll-Kraay with 5 lags at 1 day;
 5. the change in the cheapest ask as the target;
 6. for S19: common rows with its day-earlier version, S18 as an added control, and the target measured from t + 1;
@@ -407,26 +407,35 @@ Robustness cells show the effect (t) [unadjusted p].
 | X only | dS06 | -0.84 (-6.4) [<0.001] | -3.71 (-5.3) [<0.001] | -4.52 (-3.9) [<0.001] |
 | X only | dS03 | +0.01 (+0.2) [0.874] | +0.53 (+1.6) [0.114] | +0.53 (+0.8) [0.447] |
 | X only | dS02 | +0.07 (+2.7) [0.011] | +0.55 (+3.2) [0.003] | +1.06 (+3.3) [0.002] |
-| Live collection only (2 weeks) | S19 | -0.50 (-3.8) [0.165] thin | | |
-| Live collection only (2 weeks) | S18 | -0.22 (-1.2) [0.453] thin | | |
-| Live collection only (2 weeks) | S02 | +0.10 (+1.7) [0.340] thin | | |
-| Live collection only (2 weeks) | dS06 | -1.31 (-2.6) [0.231] thin | | |
+| Live collection only (last 11 days) | S19 | -0.50 (-3.8) [0.165] thin | | |
+| Live collection only (last 11 days) | S18 | -0.22 (-1.2) [0.453] thin | | |
+| Live collection only (last 11 days) | S02 | +0.10 (+1.7) [0.340] thin | | |
+| Live collection only (last 11 days) | dS06 | -1.31 (-2.6) [0.231] thin | | |
 | Driscoll-Kraay, 5 lags | S18 | -0.11 (-2.1) [0.039] | | |
 | Driscoll-Kraay, 5 lags | dS03 | +0.02 (+0.7) [0.513] | | |
 | Sales in (t-8, t-1] | S20 | | | +0.94 (+2.6) [0.014] |
+| Cheapest-ask target, common rows (D-040) | S19 | +0.28 (+3.9) [<0.001] | +1.16 (+2.4) [0.018] | +1.78 (+2.0) [0.051] |
+| Cheapest-ask target, common rows, a day earlier (D-040) | S19_skip | +0.20 (+3.3) [0.002] | +0.97 (+2.1) [0.041] | +1.55 (+1.8) [0.079] |
+| Cheapest-ask target from t+1 (D-040) | S19 | | +1.07 (+3.1) [0.004] | +1.76 (+2.2) [0.032] |
 
 **Signal by signal:**
 - **S19 (the gap)** survives every variant:
   - on K, within artist, untrimmed, with origin-date effects, and with the stricter df;
-  - on live collection alone the size is the same (−0.50 vs −0.51), but two weeks of data are too few to test;
+  - on live collection alone (the last 11 days of origins) the size is the same (−0.50 vs −0.51), but that's too little data to test;
   - against the day-t median: on common rows, measuring S19 a day earlier shrinks the effect from −2.00 to −1.61 at 1 week; with S18 as a control it's −1.26; with the target measured from t + 1 it's −1.36.
 
-  So part of the headline effect is shared short-lived price noise. A robust core of about −1.3 to −1.6 points per standard deviation at 1 week remains (t −6.5 or beyond). Against the cheapest ask the sign flips (+1.22 at 1 week): the gap closes from both ends.
+  So part of the headline effect is shared short-lived price noise. A robust core of about −1.3 to −1.6 points per standard deviation at 1 week remains (t −6.5 or beyond).
+
+  **Against the cheapest ask the sign flips** (+1.22 at 1 week, t 2.6): the gap closes from both ends. The same shared-price checks (D-040) shrink it by about 15 to 20%:
+  - S19 measured a day earlier, on common rows: +0.97 (t 2.1);
+  - the target measured from t + 1: +1.07 (t 3.1).
+
+  It holds, but it rests on t-ratios of 2 to 3 against 6 to 7 on the median side, and it's an unadjusted robustness result, outside the BH family.
 - **S18 (last week's move)**:
   - **Knife-edge:** adjusted p 0.137 under the stricter df, at both 1 and 2 weeks.
   - **Mixed halves:** stronger on K (−0.84) than on X (−0.53, t −1.4).
-  - **Weaker from t + 1:** −0.37 (t −1.4) at 1 week, so much of the reversal comes in the first day.
-  - **No effect on the cheapest ask** at 1 or 2 weeks.
+  - **Weaker from t + 1:** −0.37 (t −1.4) at 1 week. The 1-day effect is only −0.11, so most of that drop comes from the target sharing the day-t median with the signal, not from a reversal on the first day.
+  - **On the cheapest ask:** no effect at 1 or 2 weeks; at 1 day it *raises* the cheapest ask (+0.14, t 4.4).
   - **Reading:** consistent with temporary moves in the median from the listing mix (WP-1's composition effect), more than with a reversal a buyer could use.
 - **S02 (Spotify growth)** holds with origin-date effects (+0.57, t 3.4), under the stricter df (adjusted p 0.032), on X and on K at 1 week (K +0.44, t 2.3), and on the cheapest ask (+0.54 at 1 week, +1.12 at 2 weeks). At 2 weeks it weakens on K (+0.69, t 1.0) and with one weight per artist (t 1.3). The live-only estimate has the same sign (+0.10, thin).
 - **S20 (sales volume, 2 weeks)**:
@@ -463,7 +472,7 @@ What the results say about why prices move:
    - **The likely mechanism:** listings far above the cheapest are cut or withdrawn as the show approaches (Sweeting 2012), while the cheapest tickets sell and the next-cheapest becomes the new floor.
    - **Why this reading fits:** the effect grows with the horizon on both prices.
    - **Limits:** it's a market-internal reason. It says *how* the ask distribution adjusts, not *why* demand is high or low. For a buyer, the useful half is the cheapest-ask result; for a seller, the median result.
-2. **Short-term moves in the median partly reverse (S18),** but mostly within a day, and not in the cheapest ask. That points to temporary composition moves in the median rather than to an overreaction a trader could exploit. It's the ticket analogue of short-horizon reversal in stocks (Jegadeesh 1990; Lehmann 1990), with the same caution: microstructure noise can produce it.
+2. **Short-term moves in the median partly reverse (S18),** but a good part of the measured 1-week reversal is the shared day-t price, and there's none in the cheapest ask at 1 or 2 weeks. That points to temporary composition moves in the median rather than to an overreaction a trader could exploit. It's the ticket analogue of short-horizon reversal in stocks (Jegadeesh 1990; Lehmann 1990), with the same caution: microstructure noise can produce it.
 3. **Supply moves prices at the same time (dS06).** More listings, lower prices, in the same week. That's consistent with a supply effect, but not tradable and not yet separable from mechanics.
 4. **Audience growth: two patterns that don't fit one simple story.**
    - **Spotify:** *lagged* listener growth predicts both prices (S02), while the *same-window* Spotify change isn't robust (dS02).
@@ -483,7 +492,7 @@ What the results say about why prices move:
 ## 9. Limitations
 
 1. **One season.** About 90% of the rows date from September to November 2026; every effect reflects that market. The prior-run signals (S02, S18, dS02, dS03, dS06) can only be confirmed on the holdout or in the forward test.
-2. **Mostly backfilled data.** 83% of 1-day, 90% of 1-week and 100% of 2-week rows are from backfilled collection. Live-only estimates exist only at 1 day, on two weeks of data (Table 8). A full split by collection mode is a Stage 7 check.
+2. **Mostly backfilled data.** 83% of 1-day, 90% of 1-week and 100% of 2-week rows are from backfilled collection. Backfill covers every row up to 2026-11-17 and live collection every row from 2026-11-18, so collection mode is confounded with time. Live-only estimates exist only at 1 day, on 11 days of origins (Table 8). The Stage 7 split by collection mode will stay confounded with time; a dummy for price changes that cross 2026-11-18 would show any jump at the switch.
 3. **Asks, not trades.** The target is the median ask, which moves with the listing mix (composition effect). The cheapest-ask results (Table 8) show that the two prices can move in opposite directions. Which price matters for the business is Q-011.
 4. **Few effective time clusters.** The window has up to 56 origin weeks per test (8 to 10 for Google Trends), but 90% of the rows sit in 6 to 18 of them. The headline uses the nominal count; the knife-edge flags use the stricter one.
 5. **Seat tests** use near-show completed sales (median about 15 days out, WP-1), and few artists.
@@ -505,7 +514,7 @@ What the results say about why prices move:
 3. **dS06** (listing change, driver): pass as a driver, possibly partly mechanical, provisional (prior-run).
 4. **S18** (last week's move, forecast): pass, provisional and knife-edge. It's the basis for the autoregressive variants of Stage 4 (D-039), so the Stage 6 test will decide it.
 5. **dS03** (follower change, driver): pass, provisional and knife-edge.
-6. **S14** (GA): pass as a location premium; the registered mechanism isn't separable.
+6. **S14** (GA): passes the registered test; mechanism unresolved (location near the stage and the registered mechanism can't be separated). Put to Loick as a question.
 7. **S20** (sales volume): pass at 2 weeks only, flagged as inconsistent across the halves.
 8. **dS02** (Spotify change, driver): drop, under the drop rule fixed in advance.
 
@@ -537,10 +546,10 @@ Page ranges are cited from memory and not verified against the journals.
 - **Decisions:**
   - D-029 (horizons), D-031 (materiality), D-032 (G0);
   - D-033 to D-036 (Stage 2 and the G2 base measures);
-  - D-037 (Stage 3 choices and departures), D-038 (revision plan after referee v0.1), D-039 (autoregressive terms and the daily ranking).
+  - D-037 (Stage 3 choices and departures), D-038 (revision plan after referee v0.1), D-039 (autoregressive terms and the daily ranking), D-040 (after referee v0.2).
 - **Trials (`research/TRIALS.md`):**
   - E-247 to E-481: the first run, superseded; its outputs were overwritten.
-  - E-482 to E-802: the current run, 321 statistics.
+  - E-482 to E-810: the current run, 329 statistics (E-803 to E-810 are the D-040 checks).
 
 ## Appendix B. Reproducibility
 - **Shared code:** `src/panel.py`, `src/targets.py`, `src/signals.py`, `src/seats.py`, `src/inference.py`.

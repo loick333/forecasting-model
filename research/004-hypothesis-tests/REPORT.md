@@ -17,7 +17,7 @@ Recommendations after the D-038 flags (WP-2 v0.2, section 10):
 - **pass:** S19, and S02 (provisional);
 - **driver:** dS06 (provisional);
 - **pass but knife-edge:** S18 and dS03;
-- **S14** as a location premium;
+- **S14:** passes the registered test; mechanism unresolved;
 - **S20:** weak;
 - **dS02:** drop (the drop rule triggered).
 
@@ -28,9 +28,9 @@ Recommendations after the D-038 flags (WP-2 v0.2, section 10):
 | Sample: pre-specified on X+K, data-found on K; add-ons excluded; no row after cutoff C | Pass: asserted in `hypothesis_tests.py` |
 | Leakage and inference tests | Pass: 15 of 15 (`tests/`) |
 | Deterministic rerun | Pass: byte-identical `tests_facts.json` and `test_table.csv` |
-| Every test counted, including failures | Pass: E-482 to E-802 in `research/TRIALS.md`; the superseded first run (E-247 to E-481) stays counted |
+| Every test counted, including failures | Pass: E-482 to E-810 in `research/TRIALS.md`; the superseded first run (E-247 to E-481) stays counted |
 | Departures from the plan logged | Pass: D-037 (family of 55 after the S15 coverage fix; S14 non-floor robustness added after seeing results); D-038 (revision plan and drop rule, committed before the revised results) |
-| Referee report | v0.1: major revision (`referee-v0.1.md`), answered in `response-v0.1.md` and WP-2 v0.2; round 2 to come |
+| Referee report | Pass: v0.1 major revision, v0.2 minor revision; both answered (`response-v0.1.md`, `response-v0.2.md`, WP-2 v0.3) |
 | Loick's sign-off on the passing list | Pending (Q-010) |
 
 ## Decisions requiring review

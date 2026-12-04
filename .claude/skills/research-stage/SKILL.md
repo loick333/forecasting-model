@@ -51,6 +51,10 @@ Read first, and only these: `RESEARCH_PROGRAMME.md` (the stage and its gate), `d
 - Generate the paper's tables from the output CSV with a short script, and check every headline cell of the paper against the CSV before committing. Never type numbers by hand.
 - Apply every plan rule (e.g. coverage minimums) to every test type, including the seat tests. Re-read the plan's "can't tell" rules against the code before the first run.
 - Before interpreting a significant result, look at what the variable really contains (e.g. "GA" was 75% floor and pit sections).
+- New robustness checks go at the END of the test loop, so earlier trial IDs keep their meaning. Log them in a decision and commit it before running them.
+- Any check that depends on a price at day t (signal) and a change starting at day t (target) needs the shared-price checks: the signal a day earlier on common rows, and the target from t + 1. Run them for every target used (median and cheapest ask).
+- Check every forecast signal against the price the business pays (cheapest ask), not only the research target (median ask): the sign can flip.
+- Never interpret a mechanism from a post-hoc split; state it as unresolved and put the reading to Loick.
 
 ## To save tokens
 - Print summaries (JSON keys, `head`), never whole frames.

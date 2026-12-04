@@ -78,7 +78,7 @@ Related: S14, S15, D-028
 Question: do you sign off the Stage 3 passing list (`research/004-hypothesis-tests/REPORT.md`, WP-2 memo)? Four parts, taken one at a time after the referee:
 1. the passing list;
 2. dS02 (Spotify change in the same window) passes the headline test but vanishes on K and with one weight per artist: drop it? (recommended: yes);
-3. S14 (GA) mostly measures a floor and pit premium, not the registered mechanism: carry it as a "location" signal, or not?
+3. S14 (GA): 75% of the GA sales are floor or pit, so location and the registered mechanism (GA trades more easily) can't be separated. Carry S14 as it stands, with the mechanism unresolved, or wait for seat-level data (Q-009)?
 4. the materiality bar for seat premia, 1 point by default (D-031 covers price changes only).
 Why it matters: Stage 4 builds features only from signals that pass G3.
 Default meanwhile: Stage 4 doesn't start.

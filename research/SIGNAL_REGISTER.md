@@ -104,7 +104,7 @@ Effects are points of price change per standard deviation at 1 week (headline), 
 | dS06 | driver | passes; prior-run | −2.76 (−5.8) | robust; mechanics not separable | pass as a driver, provisional |
 | dS03 | driver | passes; prior-run | +0.53 (+2.4) | knife-edge | pass, provisional and knife-edge |
 | dS02 | driver | passes; prior-run | +0.37 (+2.9) | drop rule triggered: K +0.04, one-per-artist −0.06 | drop |
-| S14 | level | passes | +43.4 log points (ratio +54%) | location (floor, pit) not separable from the registered mechanism | pass as a location premium |
+| S14 | level | passes | +43.4 log points (ratio +54%) | location (floor, pit) not separable from the registered mechanism | passes the registered test; mechanism unresolved (question at G3) |
 | S15 | level | can't tell (27 artists) | +7.2 log points | | can't tell |
 | S03, S04_1w, S04_4w, S05, S06, S07, S09, S10, S13_us, S23 | forecast | rejected | | S06 significant at 1 day but below the 0.25-point bar | |
 | dS04 | driver | rejected | | | |

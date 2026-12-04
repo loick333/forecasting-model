@@ -253,18 +253,18 @@ def main(date: str) -> None:
             for sig in ("S19", "S18"):
                 add(sig, h, "forecast", "X+K", "from_t1", "robustness", ycol="y_next")
     add("S20_prev", 14, "forecast", "X+K", "headline", "robustness")
-    # D-040: shared-price checks for the cheapest-ask reading of S19
-    for h in HORIZONS:
-        for sig in ("S19", "S19_skip"):
-            add(sig, h, "forecast", "X+K", "common_cheapest", "robustness", ycol="y_floor")
-        if h > 1:
-            add("S19", h, "forecast", "X+K", "from_t1_cheapest", "robustness", ycol="y_floor_next")
     for sample, fam in (("X+K", "prespecified"), ("K", "robustness")):
         seats = seat_tests(raw, ev, keep, sample)
         F.setdefault("ga_floor_pit_share", {})[sample] = seats.pop("_ga_floor_pit_share")
         for sig, r in seats.items():
             rows.append({"signal": sig, "h": None, "track": "level", "sample": sample, "variant": "headline",
                          "family": "robustness" if sig.startswith("S14_") else fam, **r})
+    # D-040 (appended last so earlier trial IDs stay stable): shared-price checks for the cheapest-ask reading of S19
+    for h in HORIZONS:
+        for sig in ("S19", "S19_skip"):
+            add(sig, h, "forecast", "X+K", "common_cheapest", "robustness", ycol="y_floor")
+        if h > 1:
+            add("S19", h, "forecast", "X+K", "from_t1_cheapest", "robustness", ycol="y_floor_next")
 
     R = pd.DataFrame(rows)
     R["expected"] = R["signal"].map(EXP)
