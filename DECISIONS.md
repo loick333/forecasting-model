@@ -414,3 +414,23 @@ Decision:
 Evidence: `research/005-features/PLAN.md`.
 Reversible: yes.
 Loick review: recommended (after the fact; G4 is unattended)
+
+### D-048 | 2026-12-04 | 005-features / the combine rule fired
+Decision: the plan's combine rule (|Spearman ρ| ≥ 0.7 between default features on the 1-week rows) fired for S18_r14_R and S18_lvl_R (ρ 0.842). They are replaced in the default forecast set by **S18_long_idx**, the mean of their z-scores within each origin date (point in time). No other pair reached 0.7. The VIF was already at most 7.97 before combining, so G4's VIF check passed either way; combining follows the rule, not a VIF failure.
+Evidence: `research/005-features/outputs/2026-11-29/features_facts.json` key `combine_rule`.
+Reversible: yes.
+Loick review: no
+
+### D-049 | 2026-12-04 | Look-ahead found by the G4 truncation test: S20 coverage and artist-size cutoffs (fix before rerunning)
+Decision:
+1. **S20 (completed-sales volume)** decided between 0 and missing by whether the event had **any** sale in the whole snapshot, including sales after the origin.
+   - **The flaw:** an event whose first sale came later was scored 0 instead of missing. This look-ahead was present in Stages 2 and 3 (and so in S20's G3 pass at 2 weeks).
+   - **The fix:** S20 exists from the event's first recorded sale on, using only sales dated on or before t.
+   - **Rejected alternative:** "0 for every event after the sales feed starts", because the tracking table only goes back to 2026-11-17, so whether an event's sales were collected earlier is unknowable.
+2. **Artist-size terciles** were computed over the artists in the sample, so they shifted with the sample.
+   - **The fix:** they are now computed over the whole platform tier table, a fixed snapshot list documented as a static-table exception.
+   - **Scope:** this changes the Stage 3 segmentation's size groups and the data-informed S02 × size feature.
+3. **Reruns, in order:** Stage 2 (`explore.py`), Stage 3 (`hypothesis_tests.py` and `segmentation.py`), Stage 4 (`features.py`, `pit_check.py`). Every changed number is reported with an inline correction note in WP-1 and WP-2. Any G3 consequence for S20 goes to Loick.
+Evidence: `research/005-features/outputs/2026-11-29/pit_check.json` (first run: S20 and size mismatches at all three cutoffs).
+Reversible: n/a (a bug fix).
+Loick review: required if S20's G3 verdict changes

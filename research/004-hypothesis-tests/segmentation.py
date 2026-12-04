@@ -15,6 +15,8 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from src.features import artist_size  # noqa: E402
+
 spec = importlib.util.spec_from_file_location("ht", Path(__file__).parent / "hypothesis_tests.py")
 ht = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ht)
@@ -46,11 +48,8 @@ def main(date: str) -> None:
     perf = pd.read_parquet(raw / "performers.parquet", columns=["id", "category"]).set_index("id")["category"]
     M["genre"] = M["performer_id"].map(perf).map(GENRE).fillna("Other")
     tiers = pd.read_parquet(raw / "performer_tiers.parquet", columns=["performer_id", "listeners"]).set_index("performer_id")["listeners"]
-    lis = pd.Series(M["performer_id"].unique()).map(tiers)
-    arts = pd.Series(M["performer_id"].unique())
-    cuts = lis.quantile([1 / 3, 2 / 3]).values
-    size = pd.Series(np.where(lis.isna(), "unknown", np.where(lis <= cuts[0], "small", np.where(lis <= cuts[1], "medium", "large"))), index=arts.values)
-    M["size"] = M["performer_id"].map(size)
+    cuts = tiers.quantile([1 / 3, 2 / 3]).values
+    M["size"] = M["performer_id"].map(artist_size(raw, M["performer_id"]))  # shared definition (D-049)
     F = {"snapshot": date, "genre_groups": {k: int(v) for k, v in M.groupby("genre")["performer_id"].nunique().items()},
          "size_groups": {k: int(v) for k, v in M.groupby("size")["performer_id"].nunique().items()},
          "size_cutoffs_listeners": [round(float(c)) for c in cuts]}

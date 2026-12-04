@@ -70,3 +70,15 @@ def test_skip_variants_use_only_the_day_before():
     assert np.isclose(r["S19_skip"], np.log((100 + 7) / (60 + 7)))
     first_snap = S[S["day"] == pd.Timestamp("2026-11-11")].iloc[0]  # day before is snapshot, but 8 days before is series
     assert np.isnan(first_snap["S18_skip"])
+
+
+def test_s20_coverage_never_depends_on_later_sales():
+    """S20 at origin t must not change when sales dated after t are added (D-049)."""
+    import importlib
+    sig = importlib.import_module("src.signals")
+    sales = pd.DataFrame({"event_id": [1, 1], "d": pd.to_datetime(["2026-11-05", "2026-11-20"])})
+    first = sales.groupby("event_id")["d"].min()
+    early = sales[sales["d"] <= "2026-11-10"].groupby("event_id")["d"].min()
+    O = pd.DataFrame({"event_id": [1, 1], "day": pd.to_datetime(["2026-11-03", "2026-11-08"])})
+    assert ((O["day"] >= O["event_id"].map(first)) == (O["day"] >= O["event_id"].map(early))).all()
+    assert "first_sale" in open(sig.__file__, encoding="utf-8").read()

@@ -105,8 +105,11 @@ def signal_frame(raw: Path, panel: pd.DataFrame, ev: pd.DataFrame, origins: pd.D
                     ignore_index=True)  # sales dated in (t - 7, t], joined day by day instead of all sales then filtered
     agg = win.groupby(["event_id", "day"]).agg(n_sales=("d", "size"), hrs=("hrs", "median")).reset_index()
     O = O.merge(agg, on=["event_id", "day"], how="left")
-    has_sales_data = O["event_id"].isin(sa["event_id"])
-    O["S20"] = np.where(has_sales_data, O["n_sales"].fillna(0) / O["listings"], np.nan)
+    # Covered from the event's first recorded sale on (point in time, D-049). The earlier rule used whether the
+    # event EVER had a sale in the snapshot, which looked ahead.
+    first_sale = sa.groupby("event_id")["d"].min()
+    covered = O["day"] >= O["event_id"].map(first_sale)
+    O["S20"] = np.where(covered, O["n_sales"].fillna(0) / O["listings"], np.nan)
     O["S26"] = O["hrs"]
 
     # AQ discount vs Vivid median (event level, dollars; Toronto fetch date)
