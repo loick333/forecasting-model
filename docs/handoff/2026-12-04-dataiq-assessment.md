@@ -61,3 +61,21 @@
 ## Recommendation
 - **Worth pursuing for the research,** mainly for history depth (1) and time-stamped sales (2), but only after answers to questions 1, 4, 5 and 6.
 - **No API key yet:** when it arrives, the first step is a one-off, read-only sample pull of a few events, to check history depth and coverage before any bulk export. Paid calls need the owner's approval first (constitution).
+
+## Sample pull (2026-12-04, with the API key): what it looks like
+11 read-only calls (events, sales, historical listings), all HTTP 200, about 0.6 seconds each, 3 seconds apart. No bulk export was used. The responses are stored under `data/raw/dataiq-sample-2026-12-04/`, not committed.
+- **No rate-limit headers** in any response, so the limits are still unknown (Q-012 item 4).
+- **Events:** 589,933 in the catalogue. Fields as documented; `primary_category` is filled (e.g. Theater, Concert), and Ticketmaster IDs use the same format family as ours (e.g. `Z7r9jZ...`).
+  - **Matching our shows:** 4 of our shows didn't match by Ticketmaster ID, and 2 past shows didn't match by city and date.
+  - **The likely reason:** the events list seems to hold upcoming shows only (a city-and-date search for an upcoming Los Angeles date returned 392 candidates).
+  - **Linking past shows** to our panel needs the sales and history endpoints, keyed by DataIQ's own event ID. How to get those IDs for past shows is an open question.
+- **Sales:** 651,030 sales since 2026-11-20 (about 46,000 a day).
+  - **Each sale has:** quantity, total price, section, zone, marketplace (e.g. "stubhub + viagogo", "go tickets", "Automatiq B2B"), sale time and insertion time (about 15 to 60 minutes later in the sample).
+  - **Point in time:** good for honest backtests.
+  - **Pulling it:** a full daily pull is about 46 pages of 1,000 rows.
+- **Historical listings:** daily get-in and quantity per event for SeatGeek, "td" and TicketNetwork (502,853 rows from one date query). The meaning of `snapshot_date` needs checking: rows came back dated after it.
+
+**What this changes:**
+- the data is real and rich;
+- the sales feed alone is larger than our current Ticker sales;
+- the next step is linking DataIQ event IDs to our shows (through Vivid Seats or Ticketmaster IDs on upcoming shows), and asking the provider how far back sales and history go.

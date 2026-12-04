@@ -397,3 +397,9 @@ Decision:
 Evidence: `research/004-hypothesis-tests/outputs/2026-11-29/segmentation_facts.json`; the DataIQ OpenAPI spec (public).
 Reversible: yes.
 Loick review: recommended (item 2)
+
+### D-046 | 2026-12-04 | DataIQ sample pull (Loick's request)
+Decision: with the key in `.env` (never printed or committed), 11 read-only calls were made to see the data's shape: no bulk export, 3 seconds apart, an honest client name. A first attempt to fetch the public spec with a browser-like client name was blocked by the session's safety check and dropped; every call since identifies itself as a research script. The findings are in `docs/handoff/2026-12-04-dataiq-assessment.md` ("Sample pull"). No DataIQ data enters any analysis until the provider answers Q-012 (history depth, limits, terms) and a linking method to our shows is validated.
+Evidence: `data/raw/dataiq-sample-2026-12-04/calls.json` (not committed).
+Reversible: n/a.
+Loick review: recommended
