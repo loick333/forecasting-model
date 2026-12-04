@@ -39,7 +39,7 @@ def main() -> None:
                 out.append(f"*{m.group(3).strip()}*")
         out.append("")
     text = "\n".join(out).rstrip() + "\n"
-    assert not re.search("[—–]", text), "em or en dash in the report"
+    assert not re.search("[\u2014\u2013]", text), "em or en dash in the report"
     OUT.write_text(text, encoding="utf-8")
     print(f"{OUT}: {len(text.splitlines())} lines")
 
