@@ -91,7 +91,14 @@ H18 to H27 are new hypotheses proposed with this register. H1 to H17 are as in `
 | S27 | Share of listings cut, last 7 days | not estimable yet (4 days of AQ changes) | K |
 | S08, S16, S17, S22 | | parked | |
 
-## Stage 3 results (2026-12-04; D-037, D-038). Pending Loick's G3 sign-off, so statuses above don't change yet
+## Stage 3 results (2026-12-04; D-037, D-038). **G3 passed (Loick, D-041 to D-044)**
+
+**G3 statuses:**
+- **passed G3:** S19, S02 (provisional), S18 (provisional, knife-edge), S20 (2 weeks only), dS06 (driver, provisional), dS03 (driver, provisional, knife-edge), S14 (level, mechanism open);
+- **rejected at G3:** dS02 (drop rule), S03, S04_1w, S04_4w, S05, S06, S07, S09, S10, S13_us, S23, dS04, S26;
+- **can't tell:** S15.
+
+The status column of the main table is superseded by this list from G3 on.
 
 Effects are points of price change per standard deviation at 1 week (headline), from `research/004-hypothesis-tests/outputs/2026-11-29/tests_facts.json`. "Knife-edge": fails BH under the stricter df (D-038).
 

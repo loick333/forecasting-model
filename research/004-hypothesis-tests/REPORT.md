@@ -21,7 +21,7 @@ Recommendations after the D-038 flags (WP-2 v0.2, section 10):
 - **S20:** weak;
 - **dS02:** drop (the drop rule triggered).
 
-## Gate G3 (supervised, Loick signs): pending
+## Gate G3 (supervised, Loick signs): passed (2026-12-04, D-041 to D-044)
 | Check | Result |
 |---|---|
 | Plan committed before results | Pass: `PLAN.md` (commit `01f6168`) |
@@ -31,7 +31,7 @@ Recommendations after the D-038 flags (WP-2 v0.2, section 10):
 | Every test counted, including failures | Pass: E-482 to E-810 in `research/TRIALS.md`; the superseded first run (E-247 to E-481) stays counted |
 | Departures from the plan logged | Pass: D-037 (family of 55 after the S15 coverage fix; S14 non-floor robustness added after seeing results); D-038 (revision plan and drop rule, committed before the revised results) |
 | Referee report | Pass: v0.1 major revision, v0.2 minor revision; both answered (`response-v0.1.md`, `response-v0.2.md`, WP-2 v0.3) |
-| Loick's sign-off on the passing list | Pending (Q-010) |
+| Loick's sign-off on the passing list | Pass: S19, S02, dS06, S18, dS03, S20 (2 weeks) and S14 pass; dS02 dropped; seat bar 1% (D-041 to D-044) |
 
 ## Decisions requiring review
 D-037. At G3, one at a time:

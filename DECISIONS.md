@@ -324,3 +324,59 @@ Decision:
 Evidence: `papers/WP-2-tests/referee-v0.2.md`.
 Reversible: yes.
 Loick review: no
+
+### D-041 | 2026-12-04 | Gate G3, decision 1 of 4: the passing list (Loick), and a segmentation addendum
+Decision:
+1. **Signals that go forward to Stage 4** (Loick, at G3):
+   - S19 (cheapest-to-median gap, forecast);
+   - S02 (Spotify listener growth, forecast; provisional, prior-run);
+   - dS06 (listing change, driver; provisional);
+   - S18 (last week's move, forecast; provisional and knife-edge);
+   - dS03 (follower change, driver; provisional and knife-edge);
+   - S20 (completed-sales volume, forecast, 2 weeks only; inconsistent across the halves).
+
+   Loick chose to keep S20, against the recommendation to leave it out.
+2. **Segmentation addendum (Loick's request: genre subgroups, with Simpson's paradox in mind),** set before any segmented result is computed:
+   - **Genre** from `performers.category` (one per artist), grouped so that each group has enough artists:
+     - Rock (Rock, Metal, Alternative, Folk);
+     - Country (Country, Rodeo);
+     - Hip-Hop/R&B;
+     - Pop/Dance (Pop, Dance/Electronic);
+     - Other (every other value, including Undefined and missing).
+   - **Artist size** as a second split: terciles of Spotify monthly listeners in `performer_tiers` (a snapshot value; used only to group artists, never as a signal).
+   - **For each passing signal**, at its passing horizons:
+     - (a) the headline regression with genre fixed effects added;
+     - (b) the same regression within each group;
+     - (c) a heterogeneity test across groups (Cochran's Q on the group estimates).
+   - **A Simpson's-paradox flag:** the pooled sign differs from the sign in most groups holding most of the rows, or the genre-effects estimate reverses the pooled sign.
+   - **Rules:** robustness only, outside the BH family, every statistic a trial. Groups with fewer than 15 artists are reported as "can't tell".
+Evidence: WP-2 v0.3; Loick's answer at G3.
+Reversible: yes.
+Loick review: given (item 1); item 2 at Loick's request
+
+### D-042 | 2026-12-04 | Gate G3, decision 2 of 4: dS02 dropped (Loick)
+Decision: dS02 (Spotify listener change over the same window, driver) is **rejected at G3** under the drop rule of D-038: K only +0.04 (t 0.2) and one weight per artist −0.06 (t −0.2), against +0.37 on the headline. S02 (Spotify growth as a forecast) is unaffected.
+Evidence: `research/004-hypothesis-tests/outputs/2026-11-29/tests_facts.json` key `d038_flags`.
+Reversible: yes (it can be re-tested in time, at Stage 6).
+Loick review: given
+
+### D-043 | 2026-12-04 | Gate G3, decision 3 of 4: S14 carried, mechanism open (Loick)
+Decision: S14 (GA vs reserved, within the event-day, completed sales) **passes G3 as registered, with its mechanism open.** Location near the stage (75% of the GA sales are floor or pit) and the registered mechanism (GA trades more easily) can't be separated on current data. Re-test when seat-level data arrives (Q-009). It is a level (hedonic) result, so it enters Stage 4 only for price-level models, not for price-change forecasts.
+Evidence: WP-2 v0.3, section 7 (GA).
+Reversible: yes.
+Loick review: given
+
+### D-044 | 2026-12-04 | Gate G3, decision 4 of 4: seat-premium bar, and G3 passed (Loick)
+Decision:
+1. **Materiality for seat premia** (price differences between seats of the same show): **1%** (1 point), the same 1-point figure as D-031. It changes no current verdict.
+2. **Gate G3 passed** (Loick, 2026-12-04), with D-041 to D-044:
+   - **pass:** S19, S02, dS06, S18, dS03, S20 (2 weeks only) and S14 (level; mechanism open);
+   - **rejected at G3:** dS02 (drop rule), and the signals rejected by the pre-registered rule: S03, S04_1w, S04_4w, S05, S06, S07, S09, S10, S13_us, S23, dS04 and S26;
+   - **can't tell:** S15;
+   - **not estimable yet:** S11, S12, S21, S24, S25, S27.
+
+   Prior-run signals (S02, S18, dS06, dS03) stay provisional until confirmed in time.
+3. **Before Stage 4:** the segmentation addendum (D-041 item 2) runs on the passing signals.
+Evidence: WP-2 v0.3; `research/004-hypothesis-tests/REPORT.md`.
+Reversible: yes.
+Loick review: given
