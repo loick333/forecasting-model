@@ -434,3 +434,10 @@ Decision:
 Evidence: `research/005-features/outputs/2026-11-29/pit_check.json` (first run: S20 and size mismatches at all three cutoffs).
 Reversible: n/a (a bug fix).
 Loick review: required if S20's G3 verdict changes
+
+### D-050 | 2026-12-04 | S20 rejected at G3 after the look-ahead fix (Loick)
+Decision: with S20's coverage corrected (D-049), S20 at 2 weeks is +1.58 points (t 2.6) with a BH-adjusted p of 0.147 (was 0.013), on 1,679 rows (was 6,337). Under the pre-registered rule it is **rejected**. Loick confirms: S20 is **rejected at G3**, which revises D-041 and D-044, and leaves the Stage 5 default feature set. It can be re-tested with a longer sales history (e.g. DataIQ's sales feed, Q-012).
+- **Rest of Stage 3:** no other verdict changed; BH-adjusted p-values on other signals moved by at most 0.019; 16 of 55 tests are significant (was 17).
+Evidence: `research/004-hypothesis-tests/outputs/2026-11-29/tests_facts.json` (rerun after D-049).
+Reversible: yes.
+Loick review: given

@@ -535,6 +535,8 @@ S04 (4-week) is 0.038, 0.019, 0.070, 0.025 and 0.036 at the same lags.
 
 **Redundancy.**
 - Among signal pairs with at least 30 shared rows, only one has a rank correlation of 0.5 or more: S19 and S21 (−0.82). That's partly mechanical, since both use the Vivid median.
+
+  > **Update (2026-12-04, D-049):** after the S20 look-ahead fix (below), a second pair reaches 0.5: S07 and S20 (−0.59), both divided by the listing count.
 - A PCA on the five audience growth series (Wikipedia excluded, being attention) puts 39% of the variance in the first component. That component loads mainly on Spotify followers and YouTube subscribers, which correlate at 0.69. That's to be checked for a shared collection artefact before S03 is used.
 
 **Multiple looks.**
@@ -584,6 +586,13 @@ The front-row premium is material and its interval excludes zero. It's measured 
 - **Intraday timing:** the sales, AQ and status windows (S20, S26, S11, S21) use everything dated on day t, which can overlap the 1-day target window, because the daily series' time of day is unknown.
 - **S23** counts every event in the snapshot, including ones announced after the origin.
 - **S20** has a break on Nov 6, when StubHub sales start.
+
+  > **Update (2026-12-04, D-049):** S20 also used a look-ahead: it scored an event 0 rather than missing if the event had **any** sale in the snapshot, including sales after the origin. Found by the Stage 4 truncation test. Since the fix, S20 exists from the event's first recorded sale, and its rows fall by 53% to 72% across horizons. Every statement about S20 in this paper still holds on the corrected numbers:
+  > - the ICs are 0.046, −0.008 and −0.038 at 1 day, 1 week and 2 weeks, all |t| ≤ 1.02;
+  > - within artist, |t| ≤ 1.58;
+  > - the effect sign still disagrees with the IC at 1 and 2 weeks.
+  >
+  > `explore_facts.json` is regenerated.
 - **The leakage tests** cover the as-of helper and the target builder, not yet every signal window.
 
 ## References

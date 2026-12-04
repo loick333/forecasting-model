@@ -82,7 +82,7 @@ Question: do you sign off the Stage 3 passing list (`research/004-hypothesis-tes
 4. the materiality bar for seat premia, 1 point by default (D-031 covers price changes only).
 Why it matters: Stage 4 builds features only from signals that pass G3.
 Default meanwhile: Stage 4 doesn't start.
-Status (2026-12-04): item 1 answered (D-041): S19, S02, dS06, S18, dS03 and S20 go forward. Item 2 answered (D-042): dS02 dropped. Item 3 answered (D-043): S14 carried, mechanism open. Item 4 answered (D-044): 1%. **G3 passed** (D-044).
+Status (2026-12-04): item 1 answered (D-041): S19, S02, dS06, S18, dS03 and S20 go forward. Item 2 answered (D-042): dS02 dropped. Item 3 answered (D-043): S14 carried, mechanism open. Item 4 answered (D-044): 1%. **G3 passed** (D-044). S20 later rejected after the look-ahead fix (D-050).
 Related: D-037, D-041
 
 ### Q-011 | 2026-12-04 | What price should the daily ranking forecast?

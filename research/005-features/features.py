@@ -22,7 +22,7 @@ spec.loader.exec_module(ht)
 
 OUT = Path(__file__).parent / "outputs"
 TRIAL_START = 943  # after E-811 to E-942
-G3 = {"S19": "passed G3", "S02": "passed G3 (provisional)", "S18": "passed G3 (provisional, knife-edge)", "S20": "passed G3 (2 weeks only)",
+G3 = {"S19": "passed G3", "S02": "passed G3 (provisional)", "S18": "passed G3 (provisional, knife-edge)", "S20": "rejected at G3 after the look-ahead fix (D-050); variants kept for the record",
       "dS06": "passed G3 (driver, provisional)", "dS03": "passed G3 (driver, provisional, knife-edge)"}
 CATALOGUE = {  # feature: (signal, hypothesis, family, formula, point-in-time rule)
     "S19_R": ("S19", "H19", "neutralized", "residual of log(median/cheapest) on bucket and tier dummies, per origin date", "same-day prices; same-date cross-section"),
@@ -102,7 +102,7 @@ def main(date: str) -> None:
     R["correlations_final_default_h7"] = U[DEFAULT_FORECAST].corr(method="spearman", min_periods=30).round(3).to_dict()
 
     # ---------- VIF (G4) ----------
-    sets = {"h1": [c for c in DEFAULT_FORECAST if c != "S20_R"], "h7": [c for c in DEFAULT_FORECAST if c != "S20_R"], "h14": DEFAULT_FORECAST}
+    sets = {"h1": DEFAULT_FORECAST, "h7": DEFAULT_FORECAST, "h14": DEFAULT_FORECAST}
     R["vif"] = {k: vif(F[F["h"] == int(k[1:])], cols) for k, cols in sets.items()}
     R["vif"]["driver_h7"] = vif(F[F["h"] == 7], DEFAULT_DRIVER)
     R["vif_plan_set_before_combining"] = {f"h{h}": vif(F[F["h"] == h], [c for c in PLAN_DEFAULT_FORECAST if h == 14 or c != "S20_R"]) for h in ht.HORIZONS}

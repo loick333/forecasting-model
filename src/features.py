@@ -15,7 +15,8 @@ PLAN_DEFAULT_FORECAST = ["S19_R", "S02_R", "S18_r1_R", "S18_r7_R", "S18_r14_R", 
 # The plan's combine rule (|Spearman| >= 0.7 on 1-week rows) fired for S18_r14_R and S18_lvl_R (rho 0.842; D-048):
 # they are replaced by their equal-weight z-index, built within each origin date.
 COMBINED = {"S18_long_idx": ("S18_r14_R", "S18_lvl_R")}
-DEFAULT_FORECAST = ["S19_R", "S02_R", "S18_r1_R", "S18_r7_R", "S18_long_idx", "S20_R", "S02xSmall"]
+# S20 was rejected at G3 after the look-ahead fix (D-050), so S20_R leaves the default set.
+DEFAULT_FORECAST = ["S19_R", "S02_R", "S18_r1_R", "S18_r7_R", "S18_long_idx", "S02xSmall"]
 DEFAULT_DRIVER = ["dS06_N", "dS03_N"]
 
 
