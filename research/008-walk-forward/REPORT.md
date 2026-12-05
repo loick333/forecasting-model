@@ -140,3 +140,27 @@ Pre-registered in PLAN.md amendment 2 (commit 3fbcdb6). Script `ask_entry.py`; f
 - **Neither the 7.5% rule nor the "+3.6% / +8.7%" figures should be shown as expected profit.** They assumed buying at the sale price.
 - **The formula remains a tested forecast of sale prices.** It is useful for **holdings already owned**: when to sell, where the entry price no longer matters. As a stand-alone buy signal, it is not supported once the ask is paid.
 - **The section-level test (Part F) still runs forward** on paper trading and the holdout, because section asks may sit much closer to section sale prices than the show's cheapest ask does to its cheap-end sales.
+
+## Amendment 4 results: mix or repricing (AQ listings followed one by one)
+Pre-registered in PLAN.md amendment 4 (commit 67f3880). Script `repricing.py`; facts `outputs/repricing_facts.json`. Trials E-1208, E-1209. 1,192 show-origins (455 shows, origins 26 to 28 November, a week ahead each).
+
+| | All shows | Top fifth predicted | Bottom fifth predicted |
+|---|---|---|---|
+| Survivors' price change, mean | -3.2% | **-0.8%** | **-4.4%** |
+| Survivors' price change, median show | 0.0% | 0.0% | 0.0% |
+| Shows whose typical survivor was repriced up | 5% | 5% | 5% |
+| Mix effect (listings leaving or arriving) | +0.7% | +1.9% | +1.1% |
+| Listings still there a week later | 74% | 76% | 74% |
+
+**Verdicts.**
+- **E-1208, repricing goes with the forecast: yes.** Mean Spearman 0.21 across shows; bootstrap win share 1.00.
+- **E-1209, mix goes with the forecast: no.** Mean Spearman 0.04; win share 0.85, below 0.90.
+
+**What it means.**
+1. **Most listings don't change price in a week.** The typical show's survivors keep their price exactly, and only about 5% of shows see their typical listing repriced up.
+2. **When sellers move, they mostly cut.** Survivors fall 3.2% on average.
+3. **The forecast tracks how hard sellers cut.** Where it predicts a rise, sellers barely cut (-0.8%). Where it predicts a fall, they cut a lot (-4.4%).
+4. **So the forecast is mainly about repricing (Story B), not mix (Story A).** But "repricing" here mostly means *less discounting*, not sellers raising prices.
+5. **The sale-vs-ask input alone (P19) hardly relates to repricing** (0.03). The link comes mostly from the listing-change input (R5).
+
+**Caveats.** These are asks, not sales; survivors are listings that have not sold yet; one week of market conditions; the AQ collector's coverage is unknown (Q-013).
