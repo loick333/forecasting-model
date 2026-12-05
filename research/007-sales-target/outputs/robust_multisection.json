@@ -1,0 +1,34 @@
+{
+ "E-1141 Z1": {
+  "status": "cant_tell",
+  "n": 119,
+  "artists": 20,
+  "effect_points": null,
+  "t": null,
+  "p": null
+ },
+ "E-1142 Z2": {
+  "status": "cant_tell",
+  "n": 74,
+  "artists": 13,
+  "effect_points": null,
+  "t": null,
+  "p": null
+ },
+ "E-1143 Z3": {
+  "status": "cant_tell",
+  "n": 222,
+  "artists": 24,
+  "effect_points": null,
+  "t": null,
+  "p": null
+ },
+ "E-1144 Z4": {
+  "status": "ok",
+  "n": 432,
+  "artists": 32,
+  "effect_points": -1.182,
+  "t": -1.3091120849764388,
+  "p": 0.21718311478705107
+ }
+}
