@@ -31,7 +31,7 @@ predicted change = lifecycle average for the days-to-show group, minus 2.3 point
 - **SD** (standard deviation): a typical-sized move of that signal across all shows that day.
 - Both signals need **a past week of resale data for that show**.
 
-**On on-sale day there is no past week.** Both signals are missing, so the formula falls back to the lifecycle average, which is close to zero. It has nothing to say about whether to buy at the drop. Our on-sale base rate agrees: across fresh artists, the same seats rose +0.7% in the first week after the on-sale rush and −0.2% by week 4. That is far below 7.5%. Buying at the drop is not supported by anything we have tested.
+**On on-sale day there is no past week.** Both signals are missing, so the formula falls back to the lifecycle average, which is close to zero. It has nothing to say about whether to buy at the drop. Our on-sale base rate agrees: across fresh artists, the same seats rose +0.7% in the first week after the on-sale rush and -0.2% by week 4. That is far below 7.5%. Buying at the drop is not supported by anything we have tested.
 
 **From about a week after the on-sale**, the formula can score each show. That matches where the trades came from: 21 of the 25 trades were 91 to 180 days before the show. That is roughly where the Eagles' March dates and Ella's spring dates sit.
 
