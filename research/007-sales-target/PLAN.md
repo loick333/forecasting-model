@@ -86,3 +86,32 @@ All signals use only sales inserted before 00:00 Toronto on t and the DataIQ his
 - Sales before the on-sale rush are mostly speculative (resellers selling tickets they don't hold yet); they are kept, as they are real transactions.
 - Thin sections: the section part rests on the busiest shows.
 - Section labels differ by marketplace ("Section", "SEC 104"); they are used as given, so some true matches are missed (this costs data, not bias).
+
+## Amendment 2 (2026-12-05, before any 1-day result and before Stages 4 and 5): 1 day and 1 week only (Loick)
+Loick holds positions for a day or a week, never a month. So from here on **only 1 day and 1 week are modelled**. The 14- and 28-day results already run stay in the record and are not used further.
+
+### The 1-day target and its Stage 3 test
+- **Origins:** every day (not only Mondays), from 2025-10-06 to 2026-11-11.
+- **y at 1 day:** the same same-cells estimator with the before window B = sales sold in [t - 7, t) and inserted before 00:00 Toronto on t, and the after window E = sales sold on day t ([t, t + 1)). This is "what tomorrow's buyers pay against the past week" for a position opened at 00:00.
+- **Kept** when the matched cells hold at least **3** sales in each window. 5 leaves 1,190 K2 show-days with only 5 days of 30 or more shows, so 3 was set from those counts (no outcome was looked at).
+- **Signals:** the same formulas as Part 1 and Part 2, computed at each daily origin.
+- **Stage 3 at 1 day:** `one_test` headline and raw on K2 for the 12 signals (R1 to R6, P18, P19, Z1 to Z4), with 1 Driscoll-Kraay lag as in 004. Its own Benjamini-Hochberg family of 12 at q = 0.10, the same pass rule. Stage 2 IC on X2 is reported alongside. Trials from E-1145.
+
+### Stage 4: features (on the signals that passed at each horizon)
+- **Inputs:** at 1 week, R1, R5 and P19 (show level) and Z3 (section level, provisional). At 1 day, whatever passes the test above. P18 is not a feature (it failed by sign) and stays in the forward test.
+- **Form (one per signal, fixed here):** the residual from a regression at each origin date on days-to-show bucket dummies, when that date has at least 10 rows, else the value minus the mean of its days-to-show bucket over all dates (as 005's R form, without tier, which DataIQ lacks); then standardized over all rows.
+- **Missing values:** set to 0 after standardizing, with one missing-value dummy per feature (R1 is missing on about 70% of rows because it needs sales three weeks back).
+- **G4 checks:**
+  1. Truncation test: rebuild every feature from sales inserted before D and history dated before D, for D in {2026-10-15, 2026-11-10}; each feature at origins t no later than D must equal its full-data value (tolerance 1e-9). The neutralizing regression uses same-date rows only, so it passes by construction if the inputs do.
+  2. Embargo: a training origin T uses only rows with t + h no later than T (helper and unit test, as in 005).
+  3. VIF at most 10 on each horizon's set.
+  4. Each feature names its signal and its Stage 3 result.
+
+### Stage 5: in-sample models (development data to the cutoff, X2 and K2 together)
+- **Model A2 (log change):** OLS of y on the features, starting from the lifecycle-only model (days-to-show bucket dummies) and adding one feature at a time in the order of their K2 |t| (1 week: R5, R1, P19). A feature stays only if BIC improves and its sign matches Stage 3.
+- **Model B (logit):** the probability that y beats the 7.5% hurdle (log 1.075), with the features A2 kept.
+- **Model C (panel VAR):** not estimable (shows are not observed at regular intervals with enough sales); documented, not run.
+- **Section model:** y_rel on Z3 (and the bucket controls), the same rules.
+- **Stability (G5):** every kept coefficient has the same sign in at least 80% of expanding windows (ending at each month end from 2026-03 on) and of rolling 3-month windows; at most 12 regressors.
+- **Diagnostics:** residual autocorrelation within show (lag 1 origin), Breusch-Pagan heteroskedasticity, ADF on the cross-sectional mean of y by origin; standard errors clustered by artist, as in Stage 3.
+- **Forecast checks (in sample, labelled optimistic):** mean weekly IC of the fitted value and the share of weeks with a positive IC; quintile spread of y by fitted value; the economic test: shows whose fitted y exceeds log 1.075 (the trigger), with the share of trades that beat the hurdle and the median trade after a 7.5% cost. The honest out-of-sample version is Stage 6.
