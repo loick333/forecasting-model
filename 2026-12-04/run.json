@@ -1,0 +1,64 @@
+{
+ "run_date": "2026-12-04",
+ "as_of_rule": "sales inserted before run_date 00:00 Toronto; daily history row of run_date - 1",
+ "data_cutoff_utc": "2026-12-04 04:44:56+00:00",
+ "newest_sale_time_utc": "2026-12-04 17:53:41+00:00",
+ "dataiq_pull_id": [
+  "data\\raw\\dataiq-2026-12-05",
+  "data\\raw\\dataiq-2026-12-05-sections"
+ ],
+ "feed": "dataiq",
+ "company_snapshot": "data\\raw\\2026-12-05-pm",
+ "mode": "live",
+ "model_version": "frozen-v1 (A2 and B, 1 day and 1 week; development rows to 2026-11-29)",
+ "rule_version": "rule-v1 (008 amendment 1, b0757fd)",
+ "git_commit": "094eb19",
+ "status": "shadow (live, paper only)",
+ "seller_fee_pct": 6.8,
+ "hurdle_1w": 0.07232066157962608,
+ "hurdle_1w_pct": 7.5,
+ "hold_threshold": 0.0,
+ "fit_window": "development rows to 2026-11-29 (last 1w origin 2026-11-09)",
+ "holdout": "HO-001 (origins after 2026-11-29), locked until G6",
+ "units": {
+  "pred_change_pct": "percent change in the average sale price of the same seats, next 7 days (1w) or next day (1d) vs the past 7 days",
+  "contrib_*": "log points x100; contrib_lifecycle + contrib_R5 + contrib_P19 = 100 x log(1 + pred_change_pct/100)",
+  "prices": "DataIQ currency as reported (mostly USD)"
+ },
+ "rows": {
+  "shows_1w": 6155,
+  "shows_1d": 6155,
+  "sections": 45444,
+  "suggestions_1w": {
+   "no_view": 4812,
+   "neutral": 805,
+   "avoid": 269,
+   "watch": 254,
+   "buy_candidate": 15
+  },
+  "link_status": {
+   "none": 3426,
+   "tm_only": 1450,
+   "aq_only": 993,
+   "agree": 268,
+   "conflict": 18
+  },
+  "paper_opens": 15,
+  "paper_closes": 0,
+  "paper_open_lines": 15
+ },
+ "paper": {
+  "version": "paper-v2",
+  "notional_per_line": 1000.0,
+  "entry_basis": "ref_sale_price_7d (tested basis), with unit_cost_ask (cheapest SeatGeek ask) beside it; E-1203: paying the ask removed the buy edge",
+  "marks_and_pnl": "shown (D-064). Sale basis: mark = show's past-week sale level (ref_sale_price_7d) vs unit_cost. Ask basis: mark = past-week 10th-percentile sale (ref_sale_q10_7d) vs unit_cost_ask. Both after the 6.8% seller fee and 1%/month financing",
+  "forward_test_note": "honest forward test only while frozen-v1, rule-v1 and paper-v2 are unchanged; any change after seeing P&L is logged and restarts the clock"
+ },
+ "warnings": [
+  "Eagles, P!NK and Ella Langley not scored (D-059; Loick to decide)",
+  "holdings.csv not written: inventory not read (needs Loick's OK)",
+  "entry_check not computed: needs section-level asks (test pending)",
+  "shows under 15 days out have no lifecycle bucket in the frozen model: no_view",
+  "shows with fewer than 5 sales last week (P19 missing) are no_view: outside the tested population"
+ ]
+}
