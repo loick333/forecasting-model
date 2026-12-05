@@ -514,3 +514,13 @@ What happened: a background runner I stopped through the tool kept running after
 Evidence: `data/raw/dataiq-2026-12-05/calls.jsonl` (time stamps, duplicate keys).
 Reversible: n/a.
 Loick review: required (the rate breach should be mentioned if the owner talks to Automatiq)
+
+### D-057 | 2026-12-05 | The target becomes the actual sale price, same seats (Loick)
+Decision: a second study (007) predicts the change in **what tickets actually sell for**, from DataIQ's sales table, compared within the same seats (show x section x marketplace), instead of the Vivid median ask. Loick also asked for sections to enter the forecast "like real estate": which sections are in demand and which rise most.
+- **Why:** asks are not sales (D-055); ask changes pass through to sale prices only about halfway (006 Part A). The sales table has 689,825 sales with section and zone up to the cutoff.
+- **Correction recorded:** I first quoted 24 usable weeks for this target. With the fair rules (same section, only sales already reported at the origin, after-windows at least 18 days old at the cutoff) it is 14 at 1 week (all artists) and about 4 in the fresh confirmation half; 1,219 show-origin rows in K2 at 1 week.
+- **Split:** draw 3 (seed 20261206); artists already studied go to X2 only; fresh artists are split into X2 and K2.
+- **Plan:** `research/007-sales-target/PLAN.md`, committed before any test.
+Evidence: Loick's messages of 2026-12-05.
+Reversible: yes.
+Loick review: given (the target and the section idea); the signal list awaits his look
