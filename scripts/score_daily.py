@@ -1,5 +1,5 @@
 """Daily scoring job: frozen models + rule -> the UI contract (research/UI/ARCHITECTURE.md v0.2, section 4).
-Usage: python -m scripts.score_daily <as_of YYYY-MM-DD> <out_dir> [--dry-run]
+Usage: python -m scripts.score_daily <as_of YYYY-MM-DD> <out_dir> [--dry-run] [--prev <previous run dir>]
 As of day t: sales inserted before t (00:00 Toronto), and yesterday's (t - 1) daily history row; today's row is partial.
 The three forward-test artists are not scored (D-059, pending Loick). holdings.csv is not written (no inventory read).
 Writes shows.csv, sections.csv, then run.json last."""
@@ -14,7 +14,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src import frozen, links, rules  # noqa: E402
+from src import frozen, links, paper, rules  # noqa: E402
 from src.targets import DTS_BUCKETS, DTS_LABELS  # noqa: E402
 
 DAY = pd.Timedelta(days=1)
@@ -134,6 +134,14 @@ def main(as_of: str, out: Path, dry: bool) -> None:
                       "status": "history, not a forecast (section model failed out of sample)"})
     Z.to_csv(out / "sections.csv", index=False)
 
+    # paper book (paper-v1): carries open lines from the previous run's paper_state.csv
+    prev = Path(sys.argv[sys.argv.index("--prev") + 1]) if "--prev" in sys.argv else None
+    book = pd.read_csv(prev / "paper_state.csv") if prev and (prev / "paper_state.csv").exists() else pd.DataFrame()
+    book, ledger = paper.step(book, S, as_of, m["version"])
+    ledger.to_csv(out / "paper_trades.csv", index=False)
+    book.to_csv(out / "paper_state.csv", index=False)
+    paper.holdings_view(book, as_of, hidden=t > pd.Timestamp("2026-11-29")).to_csv(out / "paper_holdings.csv", index=False)
+
     try:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     except Exception:
@@ -150,7 +158,12 @@ def main(as_of: str, out: Path, dry: bool) -> None:
                      "contrib_*": "log points x100; contrib_lifecycle + contrib_R5 + contrib_P19 = 100 x log(1 + pred_change_pct/100)",
                      "prices": "DataIQ currency as reported (mostly USD)"},
            "rows": {"shows_1w": int(len(w1)), "shows_1d": int((S["horizon"] == "1d").sum()), "sections": int(len(Z)),
-                    "suggestions_1w": w1["suggestion"].value_counts().to_dict(), "link_status": w1["link_status"].value_counts().to_dict()},
+                    "suggestions_1w": w1["suggestion"].value_counts().to_dict(), "link_status": w1["link_status"].value_counts().to_dict(),
+                    "paper_opens": int((ledger["action"] == "open").sum()), "paper_closes": int((ledger["action"] == "close").sum()),
+                    "paper_open_lines": int(len(book))},
+           "paper": {"version": paper.PAPER_VERSION, "notional_per_line": paper.NOTIONAL,
+                     "entry_basis": "ref_sale_price_7d (tested basis), with unit_cost_ask (cheapest SeatGeek ask) beside it; E-1203: paying the ask removed the buy edge",
+                     "marks_and_pnl": "hidden until G6 for runs after 2026-11-29 (holdout)"},
            "warnings": ["Eagles, P!NK and Ella Langley not scored (D-059; Loick to decide)",
                         "holdings.csv not written: inventory not read (needs Loick's OK)",
                         "entry_check not computed: needs section-level asks (test pending)",

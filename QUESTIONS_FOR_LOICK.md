@@ -133,3 +133,6 @@ None yet.
 ## Answered
 
 None yet.
+
+### Q-012, item 6 answered | 2026-12-05
+Loick (relayed by the UI session): DataIQ's terms allow business use, so a private ranking for the business is allowed. Items 1 to 5, 7 and 8 stay open (partly answered by the pulls themselves). Recorded in D-063.

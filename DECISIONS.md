@@ -561,3 +561,18 @@ Decision: Loick opened the Cloudflare tunnel and logged in; the read-only Stage 
 Evidence: tunnel and login by Loick on 2026-12-05; verify output.
 Reversible: yes (the snapshot is dated and immutable; nothing downstream changed).
 Loick review: pending
+
+### D-063 | 2026-12-05 | DataIQ business use; TRACK hides outcomes until G6; inventory read approved; paper book v1; buy edge gone at the ask (Loick)
+(D-062 is the UI session's decision on branch `ui/app`, renumbered from its D-061.) Loick's answers, relayed by the UI session (obsidian-vault-c8), and results of this session:
+- **Q-012 item 6:** DataIQ's terms allow business use, including a private ranking. The daily pull itself (standing approval, cap of 1,200 calls) is not yet decided.
+- **TRACK screen (middle option):** shows each day's suggestions, committed before outcomes, plus run health (did the run happen, rows scored, link and data warnings). Realized outcomes, hit rates and P&L stay hidden until G6. HO-001 unchanged.
+- **Inventory:** the scoring job may read `indy_inventories` read-only, with an explicit column list (no payment or buyer fields), stored under `data/` only, never on GitHub. It goes through the Stage 1 pull rules (`generate_pull_sql`, personal-data column check). Not yet pulled: it needs the tunnel and Loick's login.
+- **Paper book v1 (`src/paper.py`, wired into `scripts/score_daily.py`):** the UI session's defaults are adopted, with two changes.
+  - A held show with no prediction at a weekly check is **sold**. That is closest to the test, where a missing input gave a strongly negative prediction.
+  - Every line records **both entry bases**: the past week's sale price (the tested basis) and the cheapest SeatGeek ask.
+  - Otherwise as proposed: every 1w buy candidate opens one line, 1,000 notional, one open line per show, exits by `rules.exit_` (rule-v1), the three forward-test artists excluded.
+  - Ledger `paper_trades.csv` (append-only, no owner data), open lines `paper_holdings.csv` in the holdings columns. Marks and P&L after 2026-11-29 are hidden until G6, pending Loick's confirmation.
+- **008 amendment 2 (E-1203, E-1204):** paying the cheapest ask and selling at the cheap-seat sale level, the 77 positions lose at the median (-5.8% one week, -0.5% with the exit rule). So the formula is **not supported as a stand-alone buy signal**. It stays a tested forecast of sale prices, useful mainly for holdings already owned (when to sell). The paper book keeps running, because the section-level ask test (Part F) can only run forward.
+Evidence: relayed answers of 2026-12-05; `research/008-walk-forward/REPORT.md`.
+Reversible: yes.
+Loick review: pending (relayed, to confirm)
