@@ -611,3 +611,17 @@ Decision (Loick, in this session):
 Evidence: Loick's message of 2026-12-06 ("Yes to 1, 2 and 3").
 Reversible: yes (snapshots immutable; nothing estimated on post-cutoff data).
 Loick review: given
+
+### D-067 | 2026-12-06 | Standing daily DataIQ pull approved, cap 1,200 calls a day (Loick, relayed)
+Decision: Loick approved a standing daily DataIQ pull for paper trading and the UI (shadow), on these terms:
+- read-only calls only, at least 3.1 seconds apart, honest client name, every call logged without the key;
+- stop on 401, 402, 403 or 429, or a run of 5xx errors;
+- at most **1,200 calls a day**;
+- **one runner**, owned by the research session, with the lock file; never alongside another pull, such as the 008 amendment 3 sales pull;
+- run outside 06:45 to 07:30 Toronto time and away from 03:00.
+The output feeds the scoring job, the paper book and outcomes only; no model is refitted on it (HO-001 watched, D-064).
+- **Before the first live run:** a live loader (sales and history from the daily folders, no cutoff, for scoring and outcomes only) and a per-day signal universe after 2026-11-29, so the inputs keep their point-in-time ranking.
+- Daily folders: `data/raw/dataiq-daily/<date>/`.
+Evidence: relayed answer of 2026-12-06 (Q-012 item 6 answered earlier, D-063).
+Reversible: yes.
+Loick review: given (relayed)
