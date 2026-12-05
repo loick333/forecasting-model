@@ -1,6 +1,6 @@
 # Adding buy and sell suggestions to the terminal: brief for the terminal's agent
 
-**From:** Loick's research repository (`github.com/loick333/forecasting-model`, branch `ui/app`). **For:** the agent that maintains the company terminal (`app.bas-canada.ca`, "RBC Terminal"), and the owner who approves the change. **Version:** 1.2, 2026-12-06.
+**From:** Loick's research repository (`github.com/loick333/forecasting-model`, branch `ui/app`). **For:** the agent that maintains the company terminal (`app.bas-canada.ca`, "RBC Terminal"), and the owner who approves the change. **Version:** 1.3, 2026-12-06 (first live run published: run date 2026-12-04).
 
 ## 1. What Loick wants, in one paragraph
 Loick's research team built statistical models of resale ticket prices. Every morning they score every live show and produce **suggestions**: which tickets we hold should be sold, and which shows look like buys. The ask is to add **three new functions to the terminal**, in its existing style (command bar, numbered rows, linked panels, header tooltips):
@@ -22,11 +22,14 @@ Working standalone versions of `HOLD` and `TRACK` already exist (section 7). The
 
 ## 3. Where the data comes from
 - **Each morning** the research job pulls the market data, scores every live show and writes a dated folder. It runs outside the terminal's busy window (not 06:45 to 07:30 Toronto time). `run.json` is written **last**, so a folder without `run.json` is incomplete: skip it.
-- **Location:** branch **`predictions`** of the GitHub repository. It's an orphan branch, so it holds only the daily folders and none of the research history. It will be created with the first live run.
-  - Each morning gets one commit with `predictions/<YYYY-MM-DD>/`: `run.json`, `shows.csv`, `sections.csv`, `section_values.csv`, `paper_trades.csv`, `paper_holdings.csv`, `outcomes.csv`. No owner data.
+- **Location:** branch **`predictions`** of the GitHub repository. It's an orphan branch holding only a `README.md` and the dated folders, **at the root of the branch** (e.g. `2026-12-04/`), none of the research history. The first live folder is `2026-12-04/` (commit 5c66844).
+  - Each run adds a folder `<YYYY-MM-DD>/`: `run.json`, `shows.csv`, `sections.csv`, `section_values.csv`, `paper_trades.csv`, `paper_holdings.csv`, `outcomes.csv`. No owner data.
   - The commit message carries `run_date`, `model_version`, `rule_version` and the research commit (also in `run.json.git_commit`).
   - The **inventory suggestions** (`holdings.csv`) contain the owner's book and are **not** on GitHub. See section 6, open item 1.
-- **Reading it:** clone the `predictions` branch read-only and `git pull` it each morning, then load the newest dated folder with a `run.json`. Never write to the repository.
+- **Folders can change after their first commit:** outcomes and `run.json` of earlier dates are re-published as late sales arrive (provisional to final). Re-read recent folders on each pull; don't cache them forever.
+- **Timing:** for now a run happens when Loick starts it (it needs a fresh company snapshot), not on a fixed schedule. Use the newest folder with a `run.json` and show its `run_date` prominently.
+- **Times in `run.json`:** `data_cutoff_utc` is the newest *recording* time used; `newest_sale_time_utc` is the newest sale time.
+- **Reading it:** clone the `predictions` branch read-only and `git pull` it, then load the newest dated folder with a `run.json`. Never write to the repository.
 
 ## 4. The files (the contract)
 **Units:** prices in DataIQ's currency as reported (mostly USD). Whether they include buyer fees isn't documented by DataIQ. `*_pct` columns are percent. `contrib_*` are log points x100, and they add up exactly to the prediction.
