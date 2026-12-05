@@ -1,0 +1,33 @@
+feature,signal,hypothesis,g3_status,family,formula,point_in_time,default,usable_in_models,h1_rows,h1_events,h1_artists,h7_rows,h7_events,h7_artists,h14_rows,h14_events,h14_artists
+S19_R,S19,H19,passed G3,neutralized,"residual of log(median/cheapest) on bucket and tier dummies, per origin date",same-day prices; same-date cross-section,True,True,90917,1952,244,11520,1696,223,8987,1338,181
+S19_N,S19,H19,passed G3,normalized,z-score of S19 within bucket x origin date,same-day prices; same-date cross-section,False,True,90917,1952,244,11520,1696,223,8987,1338,181
+S19_ma7,S19,H19,passed G3,smoothed,"mean of S19 over t-6..t, same source, at least 4 values",prices up to t,False,True,82924,1810,235,11472,1529,206,9112,1324,171
+S19_ma7_R,S19,H19,passed G3,"smoothed, neutralized",S19_ma7 neutralized,prices up to t,False,True,82924,1810,235,11472,1529,206,9112,1324,171
+S19_ma7_N,S19,H19,passed G3,"smoothed, normalized",S19_ma7 normalized,prices up to t,False,True,82924,1810,235,11472,1529,206,9112,1324,171
+S02_R,S02,H2,passed G3 (provisional),neutralized,residual of 4-week log growth of Spotify listeners (lag 7),audience data up to t-7,True,True,57959,1861,190,6913,1615,175,4492,1060,125
+S02_N,S02,H2,passed G3 (provisional),normalized,z-score of S02 within bucket x origin date,audience data up to t-7,False,True,57654,1861,190,6849,1615,175,4432,1060,125
+S02_lag14,S02,H2,passed G3 (provisional),lag (decay),"4-week log growth of Spotify listeners, lag 14",audience data up to t-14,False,True,52753,1860,190,6164,1579,169,3953,597,88
+S02_lag14_R,S02,H2,passed G3 (provisional),"lag, neutralized",S02_lag14 neutralized,audience data up to t-14,False,True,52753,1860,190,6164,1579,169,3953,597,88
+S02_lag14_N,S02,H2,passed G3 (provisional),"lag, normalized",S02_lag14 normalized,audience data up to t-14,False,True,52448,1860,190,6100,1579,169,3893,597,88
+S18_r1,S18,H18,"passed G3 (provisional, knife-edge)",autoregressive (D-039),"log(m_t / m_t-1), same source",prices up to t,False,True,87149,1885,241,11481,1636,216,9017,1312,168
+S18_r7,S18,H18,"passed G3 (provisional, knife-edge)",autoregressive (base),"log(m_t / m_t-7), same source",prices up to t,False,True,71100,1575,216,9082,1321,173,7778,1250,164
+S18_r14,S18,H18,"passed G3 (provisional, knife-edge)",autoregressive (D-039),"log(m_t / m_t-14), same source",prices up to t,False,True,58760,1339,183,7790,1253,165,6560,1128,160
+S18_lvl,S18,H18,"passed G3 (provisional, knife-edge)",level vs trailing mean (D-039),"log m_t minus mean log m over t-27..t, at least 14 values",prices up to t,False,True,61056,1343,175,7994,1271,164,6735,1127,159
+S20_R,S20,H20,rejected at G3 after the look-ahead fix (D-050); variants kept for the record,neutralized,residual of 7-day completed sales / listings,sales dated up to t (overlaps the 1-day target window),False,False,25249,898,175,2852,819,161,1679,574,135
+S20_N,S20,H20,rejected at G3 after the look-ahead fix (D-050); variants kept for the record,normalized,z-score of S20,sales dated up to t,False,False,25249,898,175,2852,819,161,1679,574,135
+S20_prev,S20,H20,rejected at G3 after the look-ahead fix (D-050); variants kept for the record,shifted window,"S20 with sales in (t-8, t-1]",sales dated up to t-1,False,False,1586,547,121,1593,549,122,1593,549,122
+S20_prev_R,S20,H20,rejected at G3 after the look-ahead fix (D-050); variants kept for the record,"shifted, neutralized",S20_prev neutralized,sales dated up to t-1,False,False,24242,867,173,2711,773,151,1593,549,122
+S20_prev_N,S20,H20,rejected at G3 after the look-ahead fix (D-050); variants kept for the record,"shifted, normalized",S20_prev normalized,sales dated up to t-1,False,False,24242,867,173,2711,773,151,1593,549,122
+S02xSmall,S02,H2 x H6,passed G3 (provisional),interaction (H6),"S02_R x small venue (under 5,000 seats)",audience data up to t-7; static venue,True,True,57959,1861,190,6913,1615,175,4492,1060,125
+S02xSizeSM,S02,H2 (data-informed),passed G3 (provisional),"interaction (data-informed, D-045)",S02_R x small or medium artist (Spotify listener terciles),audience data up to t-7; snapshot artist size,False,True,57959,1861,190,6913,1615,175,4492,1060,125
+S18_long_idx,S18,H18,"passed G3 (provisional, knife-edge)",combined index (D-048),mean of the within-date z-scores of S18_r14_R and S18_lvl_R,prices up to t; same-date cross-section,True,True,58432,1328,174,7759,1246,161,6529,1120,155
+dS06_N,dS06,H4,"passed G3 (driver, provisional)",normalized driver,"z-score of the listing change over [t, t+h] within horizon x bucket x date",driver: uses the target window by design,True,True,91846,1952,244,11836,1696,223,9303,1338,181
+dS03_N,dS03,H2,"passed G3 (driver, provisional, knife-edge)",normalized driver,"z-score of the follower change over [t, t+h] within horizon x bucket x date",driver: uses the target window by design,True,True,77757,1861,190,9559,1617,175,7145,1285,151
+S18_r1_R,S18,H18,"passed G3 (provisional, knife-edge)","autoregressive (D-039), neutralized",S18_r1 neutralized,prices up to t,True,True,87149,1885,241,11481,1636,216,9017,1312,168
+S18_r1_N,S18,H18,"passed G3 (provisional, knife-edge)","autoregressive (D-039), normalized",S18_r1 normalized,prices up to t,False,True,87104,1885,241,11463,1636,216,8999,1312,168
+S18_r7_R,S18,H18,"passed G3 (provisional, knife-edge)","autoregressive (base), neutralized",S18_r7 neutralized,prices up to t,True,True,71100,1575,216,9082,1321,173,7778,1250,164
+S18_r7_N,S18,H18,"passed G3 (provisional, knife-edge)","autoregressive (base), normalized",S18_r7 normalized,prices up to t,False,True,71074,1575,216,9076,1321,173,7772,1250,164
+S18_r14_R,S18,H18,"passed G3 (provisional, knife-edge)","autoregressive (D-039), neutralized",S18_r14 neutralized,prices up to t,False,True,58760,1339,183,7790,1253,165,6560,1128,160
+S18_r14_N,S18,H18,"passed G3 (provisional, knife-edge)","autoregressive (D-039), normalized",S18_r14 normalized,prices up to t,False,True,58757,1339,183,7790,1253,165,6560,1128,160
+S18_lvl_R,S18,H18,"passed G3 (provisional, knife-edge)","level vs trailing mean (D-039), neutralized",S18_lvl neutralized,prices up to t,False,True,61056,1343,175,7994,1271,164,6735,1127,159
+S18_lvl_N,S18,H18,"passed G3 (provisional, knife-edge)","level vs trailing mean (D-039), normalized",S18_lvl normalized,prices up to t,False,True,61056,1343,175,7994,1271,164,6735,1127,159

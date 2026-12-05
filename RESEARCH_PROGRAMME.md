@@ -119,6 +119,7 @@ Every stage has the same parts: **inputs → work → outputs → gate**. At a g
   - **Normalize:** standardize each signal within its days-to-show bucket and calendar week, so it doesn't secretly encode the lifecycle or a market-wide move.
   - **Neutralize:** regress the signal on the lifecycle, the market factor and venue tier, and keep the residual. This tests whether the signal is just a known factor in disguise (the article's factor neutralization).
   - **Smooth and difference:** trailing windows and growth rates. For each signal, its decay profile from Stage 2 picks a small set of lags.
+  - **Autoregressive variants of S18** (D-039), if S18 passes G3: the median's own log change over the last 1, 7 and 14 days entered together (an AR(p) form), and the median's level against its own trailing 4-week average. Every variant counts as a trial.
   - **Combine:** build family indices where signals are redundant (e.g. an equal-weight audience-base index, prior-run D-012).
   - **Interact:** only where a hypothesis says so (e.g. growth × venue tier, H6).
 - **Output:** a feature catalogue (definition, formula, point-in-time rule, hypothesis ID, coverage). Every variant counts as a trial.
@@ -136,7 +137,7 @@ Every stage has the same parts: **inputs → work → outputs → gate**. At a g
 
 ### Stage 6. Out-of-sample testing (your Stage 6)
 - **Work:** walk-forward evaluation over the development window (constitution 4.1). Then, **once**, the locked holdout HO-001.
-  - Forecast track: beat both "no change" and the lifecycle curve on the same rows; Diebold-Mariano test; block-bootstrap win share. With more than 3 competing models, also run Hansen's (2005) test for superior predictive ability, so that picking the best model doesn't count as evidence.
+  - Forecast track: beat "no change", the lifecycle curve **and an autoregressive benchmark** (each show's own past changes at 1, 7 and 14 days, with the lifecycle buckets; D-039) on the same rows; Diebold-Mariano test; block-bootstrap win share. With more than 3 competing models, also run Hansen's (2005) test for superior predictive ability, so that picking the best model doesn't count as evidence.
   - Driver track: the coefficients estimated on development keep their sign on the holdout, and each holdout estimate falls within the development confidence interval.
 - **The article's 5 to 10 years can't be had here.** The data spans about a year. The substitute is to report results by segment (venue tier, country, lifecycle stage, collection mode, season), and to say plainly that the evidence covers about one year of market conditions.
 - **Output:** **Working Paper 3**, with in-sample and out-of-sample results side by side.
@@ -149,6 +150,7 @@ Every stage has the same parts: **inputs → work → outputs → gate**. At a g
   - **Regime stability:** results by segment and by collection mode.
   - **Tradability:** does the forecast-track signal still work where the owner actually trades (on-sale week, AQ entry)? This replaces the article's capacity analysis.
   - **Forward test:** each week, commit predictions before outcomes arrive, and score them as deliveries land.
+  - **Daily ranking (the operational goal, D-039):** each morning, after the day's data delivery, score every live show with the frozen model and commit a ranked list of expected price changes, and of the probability of clearing break-even, before the outcomes are known. The forward test is this ranking, scored. It starts in shadow mode (logged, not acted on) and is used for buying only after G7. Its target (buy price vs sell price) is Q-011.
 - **Output:** **Working Paper 4**, then the **Synthesis paper**, which answers the problem statement.
 - **Gate G7 (supervised):** Loick approves the Synthesis for release to the team.
 
@@ -181,12 +183,21 @@ Every stage has the same parts: **inputs → work → outputs → gate**. At a g
 
 ---
 
-## 6. Publications: the working-paper series
+## 6. Publications: one research report, by stage (D-052)
 
-Each paper follows `docs/templates/WORKING_PAPER.md`. Each one has a **one-page non-technical summary for the team** at the top, then an academic body (abstract, literature, data, methods with equations, results with standard errors, robustness, limitations, references). A referee report comes with every version.
+From 2026-12-04, the research is written up as **one report**, `papers/report/report.md`. It replaces the working-paper series as the document to read. Its structure, at Loick's request:
+- an **abstract for the whole report**, then a plain-language **summary for the team**;
+- **one section per stage**, numbered by stage (Section 1 = Stage 1, and so on). Each opens with **its own abstract**, then lettered subsections (1.A, 1.B ...);
+- **descriptive data sources**: vendor, website, what each table holds, granularity, history and quirks;
+- **appendices**: a glossary, **pictures of what each table looks like**, the table inventory, the signal register, decisions and trials, the review history, and reproducibility.
 
-| Paper | Title (working) | Stages | Answers |
-|---|---|---|---|
+**How it is built.** The report is assembled by `scripts/build_report.py` from section sources in `papers/report/src/`. Tables are copied from the stage outputs and verified papers by placeholders, never retyped. The table pictures and figures come from `scripts/table_pictures.py` and `scripts/report_figures.py`. Each new stage adds a section (and updates the front abstract and summary), and a referee report comes with every version.
+
+**The working papers** (`papers/WP-1-data`, `WP-2-tests`, `WP-3-models`) stay as the record of how each stage was reviewed, with their referee reports and responses.
+- **Versions:** v0.x are drafts, and **v1.0 is the version Loick signs off** for the team.
+- **Format:** Markdown with LaTeX equations (GitHub renders them), exportable to the vault or to PDF on request.
+
+---|---|---|---|
 | **WP-1** | The resale ticket market in the Bas-Canada data: sources, coverage and stylized facts | 1, 2 | What the data can and can't tell us; the lifecycle, volatility and the ask-to-trade gap |
 | **WP-2** | Which signals move resale prices? Pre-registered hypothesis tests | 2, 3 | Q1, Q2 |
 | **WP-3** | Explainable models of resale price changes: in-sample and out-of-sample evidence | 4, 5, 6 | Q3, Q4, Q5 |

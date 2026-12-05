@@ -59,3 +59,29 @@ def test_asof_lag_is_enforced_leaky_fixture_must_differ():
     left = pd.DataFrame({"performer_id": [1], "metric": ["m"], "day": [pd.Timestamp("2026-11-20")]})
     leaky, safe = _asof(daily, left, 0).iloc[0], _asof(daily, left, 7).iloc[0]
     assert leaky == 19.0 and safe == 12.0
+
+
+def test_skip_variants_use_only_the_day_before():
+    from src.signals import skip_variants
+    P = toy_panel()
+    S = skip_variants(P, P[["event_id", "day", "origin"]])
+    r = S[S["day"] == pd.Timestamp("2026-11-09")].iloc[0]  # i = 8, all series
+    assert np.isclose(r["S18_skip"], np.log((100 + 7) / (100 + 0)))
+    assert np.isclose(r["S19_skip"], np.log((100 + 7) / (60 + 7)))
+    first_snap = S[S["day"] == pd.Timestamp("2026-11-11")].iloc[0]  # day before is snapshot, but 8 days before is series
+    assert np.isnan(first_snap["S18_skip"])
+
+
+def test_s20_never_uses_sales_after_the_origin():
+    """Calls the production code: adding sales dated after t must not change S20 or S26 at t (D-049)."""
+    from src.signals import sales_window_features
+    O = pd.DataFrame({"event_id": [1, 1, 2], "day": pd.to_datetime(["2026-11-03", "2026-11-08", "2026-11-08"]), "listings": [10.0, 10.0, 20.0]})
+    past = pd.DataFrame({"event_id": [1], "d": pd.to_datetime(["2026-11-05"]), "hrs": [5.0]})
+    future = pd.DataFrame({"event_id": [1, 2], "d": pd.to_datetime(["2026-11-20", "2026-11-20"]), "hrs": [9.0, 9.0]})
+    a = sales_window_features(O, past)
+    b = sales_window_features(O, pd.concat([past, future], ignore_index=True))
+    pd.testing.assert_series_equal(a["S20"], b["S20"])
+    pd.testing.assert_series_equal(a["S26"], b["S26"])
+    assert np.isnan(a.loc[0, "S20"])          # before event 1's first sale: missing, not zero
+    assert np.isclose(a.loc[1, "S20"], 0.1)    # one sale in (Nov 1, Nov 8] over 10 listings
+    assert np.isnan(b.loc[2, "S20"])           # event 2 sells only later: still missing at Nov 8

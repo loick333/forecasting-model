@@ -7,7 +7,19 @@ description: Write research papers, memos, decision requests and messages for Lo
 
 **Loick is new to ticket resale.** Write so that someone without that background can act.
 
-## Every paper (`papers/WP-n-<slug>/paper.md`, from `docs/templates/WORKING_PAPER.md`)
+## The research report (D-052): this is where findings go
+- **One report:** `papers/report/report.md`, built by `scripts/build_report.py` from `papers/report/src/*.md`. **Never start a new WP**, and never put a memo inside it.
+- **Structure:** an abstract for the whole report, then the summary for the team, then **Section N = Stage N**, each opening with its own short abstract, then lettered subsections (N.A, N.B ...).
+- **Adding a stage:**
+  - add `src/0X_sectionN.md`;
+  - update the front abstract, the summary and the contents;
+  - add any new table pictures (`scripts/table_pictures.py`) and figures (`scripts/report_figures.py`);
+  - rebuild.
+- **Tables** come in with `{{TABLE <file> | <marker>}}` placeholders from the stage's outputs or verified documents, never retyped.
+- **Be descriptive** about data: vendor, website, what each table holds, granularity, history, quirks. Pictures of tables go in Appendix B.
+- **Memos to the PI** go in chat (or a note for the owner), not in the report.
+
+## Legacy working papers (review record only)
 1. **Memo to the PI first**, like a junior writing to a PM:
    - the bottom line in two or three sentences;
    - findings in order of importance, each with one number;

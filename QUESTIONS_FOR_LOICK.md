@@ -52,6 +52,7 @@ Question:
 Why it matters: (1) decides whether the two-source splice (D-027) is permanent. (2) decides whether S25 can be tested.
 Default meanwhile: splice both sources and report by source; S25 stays "partial".
 Status (2026-11-29): held by Loick, not sent yet.
+Follow-up (2026-12-04, D-051): two more questions for the owner. (3) In `ticker_series_daily` and `ticker_sales`, is `fetched_at` the first fetch or the last update? (4) Was the 2026-11-17 backfill limited to shows still tracked that day (survivors only)? Both decide how far the backfilled history can be trusted as point in time.
 Related: D-027, D-028
 
 ### Q-008 | 2026-11-29 | Data requests from Loick for the owner
@@ -73,6 +74,39 @@ Question: the owner's seat-quality hypothesis needs seat-level prices across a s
 Why it matters: today seat quality can only be tested on completed sales near the show (S15 partial). Asks by section exist only from Nov 26, with no row.
 Default meanwhile: Stage 2 starts the seat analysis on completed sales (`ticker_sales`: section and row on 94%), labelled "near-show trades only".
 Related: S14, S15, D-028
+
+### Q-010 | 2026-12-04 | Gate G3: which signals pass
+Question: do you sign off the Stage 3 passing list (`research/004-hypothesis-tests/REPORT.md`, WP-2 memo)? Four parts, taken one at a time after the referee:
+1. the passing list;
+2. dS02 (Spotify change in the same window) passes the headline test but vanishes on K and with one weight per artist: drop it? (recommended: yes);
+3. S14 (GA): 75% of the GA sales are floor or pit, so location and the registered mechanism (GA trades more easily) can't be separated. Carry S14 as it stands, with the mechanism unresolved, or wait for seat-level data (Q-009)?
+4. the materiality bar for seat premia, 1 point by default (D-031 covers price changes only).
+Why it matters: Stage 4 builds features only from signals that pass G3.
+Default meanwhile: Stage 4 doesn't start.
+Status (2026-12-04): item 1 answered (D-041): S19, S02, dS06, S18, dS03 and S20 go forward. Item 2 answered (D-042): dS02 dropped. Item 3 answered (D-043): S14 carried, mechanism open. Item 4 answered (D-044): 1%. **G3 passed** (D-044). S20 later rejected after the look-ahead fix (D-050).
+Related: D-037, D-041
+
+### Q-011 | 2026-12-04 | What price should the daily ranking forecast?
+Question: for "which shows have the most upside", which two prices define the gain?
+- **Buy price:** the cheapest Vivid ask, the AQ wholesale price (where the owner buys), or a specific section?
+- **Sell price:** the median Vivid ask later, the cheapest ask later, or the actual sale price?
+Why it matters: the research target is the change in the median ask (D-030), which isn't what the owner pays or receives. Stage 3 shows the difference matters: a wide cheapest-to-median gap predicts the median **down** but the cheapest ask **up**.
+Default meanwhile: report both the median-ask and the cheapest-ask change for every forecast signal.
+Related: D-030, D-039
+
+### Q-012 | 2026-12-04 | DataIQ (Automatiq) as a new data source
+Question: Loick has a new provider in view, DataIQ by Automatiq (API key to come). Before buying or pulling, the provider should answer:
+1. history depth;
+2. whether rows get revised;
+3. coverage, including Canada;
+4. rate limits and quota;
+5. price and tier;
+6. whether the terms allow internal research and a private ranking;
+7. where event status appears;
+8. whether any AQ price history exists.
+Why it matters: it could lengthen the price history and add time-stamped sales, and it gives live AQ section prices for the daily ranking. Its value depends on the answers. See `docs/handoff/2026-12-04-dataiq-assessment.md`.
+Default meanwhile: no calls. When the key arrives, a one-off read-only sample of a few events, with no paid calls without the owner's approval.
+Related: D-045
 
 ## Constitution proposals
 

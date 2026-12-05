@@ -1,0 +1,48 @@
+{
+  "snapshot": "2026-11-29",
+  "cutoffs": {
+    "2026-10-15": {
+      "forecast_features": {
+        "rows": 38297,
+        "missing_in_truncated": 0,
+        "mismatches": {},
+        "pass": true
+      },
+      "driver_features": {
+        "rows": 41565,
+        "missing_in_truncated": 0,
+        "mismatches": {},
+        "pass": true
+      }
+    },
+    "2026-11-10": {
+      "forecast_features": {
+        "rows": 70791,
+        "missing_in_truncated": 0,
+        "mismatches": {},
+        "pass": true
+      },
+      "driver_features": {
+        "rows": 81951,
+        "missing_in_truncated": 0,
+        "mismatches": {},
+        "pass": true
+      }
+    },
+    "2026-11-20": {
+      "forecast_features": {
+        "rows": 85242,
+        "missing_in_truncated": 0,
+        "mismatches": {},
+        "pass": true
+      },
+      "driver_features": {
+        "rows": 97454,
+        "missing_in_truncated": 0,
+        "mismatches": {},
+        "pass": true
+      }
+    }
+  },
+  "pass": true
+}
