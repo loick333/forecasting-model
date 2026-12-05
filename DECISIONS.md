@@ -552,7 +552,7 @@ Evidence: Loick's answer of 2026-12-05.
 Reversible: yes.
 Loick review: given
 
-### D-061 | 2026-12-05 | UI item: read-only access to the company app and the wider database (Loick waives stop condition 2)
+### D-062 | 2026-12-05 | UI item: read-only access to the company app and the wider database (Loick waives stop condition 2)
 Decision: for the UI item (branch `ui/app`, worktree `forecasting-model-ui`), Loick asked the UI session to read the company's terminal (`app.bas-canada.ca`) and the company database. This waives constitution section 6, stop condition 2, and rule 5 of `docs/handoff/2026-12-05-context-for-new-session.md` ("never touch company systems except the Stage 1 pull"), for reading only.
 - **The app:** read through Claude in Chrome, in a new tab on Loick's signed-in browser. Only reading: page text, a screenshot, the Help panel. Nothing that buys, approves, sets a snipe or changes a setting was clicked. Opening Help added a panel to the saved layout; it was closed again, so the layout is as Loick left it. Purchases are off in the app (dry run).
 - **The database:** `python -m scripts.check_connection`, then one `information_schema` query listing the readable columns of the inventory, sales and market tables. No data rows were pulled. Through `src/db.py` (read-only session, 5-minute cap), at 11:14 Toronto time.

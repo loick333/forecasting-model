@@ -1,77 +1,109 @@
-# Buy and sell suggestions: architecture (draft v0.1, 2026-12-05)
+# Buy and sell suggestions: architecture (draft v0.2, 2026-12-05)
 
 **Problem statement (Loick):** what user interface should be built to use the research team's models to easily suggest which tickets to buy and which tickets in our inventory to sell, using only the data available?
 
-**Readers:** Loick; the research session (owns DataIQ pulls and the models); the agent that runs the company terminal (`app.bas-canada.ca`). **Decisions:** D-060, D-061.
+**Readers:** Loick; the research session (owns DataIQ pulls, the models and the rule); the agent that runs the company terminal (`app.bas-canada.ca`). **Decisions:** D-060, D-062 (D-061 on the research branch).
+
+**v0.2 changes** (after the research session's reply, which carries the Stage 6 results in `research/008-walk-forward/REPORT.md` on `research/007-sales-target`):
+- suggestions come only from the models that passed out of sample;
+- the rule is the one that was tested;
+- sections are history, not a forecast;
+- contract fields added (baseline price, exact contributions, model status);
+- linking measured;
+- governance blockers listed.
 
 ## 1. The idea in one paragraph
-The models run in **one place only**: this repository. Each morning, after the DataIQ pull, a scoring job applies the frozen Stage 5 models and the buy/sell rule, and writes a small set of **prediction files with a fixed format (the contract)**. Every screen, our prototype first and the terminal later, only **reads** those files and displays them. No screen re-computes a model or re-implements the rule. So the research can change a model without touching the website, and the website can change its look without touching the research.
+The models and the rule run in **one place only**: the research repository. Each morning, after the DataIQ pull, a scoring job applies the frozen models and the tested rule, and writes a small set of **prediction files with a fixed format (the contract)**. Every screen, our prototype first and the terminal later, only **reads** those files and displays them. No screen re-computes a model or re-implements the rule.
 
-## 2. The flow
+## 2. What the models can support (Stage 6, walk-forward May to Nov 2026)
+| Model | Out of sample | Use in the UI |
+|---|---|---|
+| A2-1w: show formula, 1 week (inputs R5_R, P19_R) | **Passed**: beats no change, lifecycle and autoregressive benchmarks; SPA p 0.005 | Suggestions |
+| B-1w: chance of a rise above the hurdle, 1 week | **Passed** | Suggestions |
+| A2-1d: show formula, 1 day | Beats benchmarks by rule, SPA p 0.24 | Shown as "informational", never a suggestion |
+| Z3: section against its show | **Failed** | None. Sections are shown as history only |
+| Gradient-boosted trees | Added nothing | None |
+
+Holdout HO-001 (origins after 2026-11-29) is still locked, so every model's status is "walk-forward passed, holdout pending" at best.
+
+## 3. The flow
 ```
 DataIQ API ----(morning pull: research runner only, 1 call per 3.1 s, lock file)----> data/raw/dataiq-daily/<date>/
 Company database (read-only) ----(inventory lines, B2B section prices = the mark)------+
                                                                                         |
                                                                                         v
-                            daily scoring job (research repo)
-                            frozen model vN  +  rule vN  +  point-in-time feature build
+                     daily scoring job (research repo): frozen models (JSON, versioned, never refitted
+                     at scoring) + rules (src/rules.py, versioned, tested) + point-in-time features
+                     (yesterday's complete daily row; today's row is a partial reading)
                                                                                         |
                                                                                         v
-                            THE CONTRACT: predictions/<date>/run.json, shows.csv, sections.csv
-                                          + holdings.csv (inventory lines, never on GitHub)
-                                                   |                                  |
-                          committed to git before outcomes                    read by the screens
-                          (the forward test = the TRACK record)                       |
-                                                                       +--------------+---------------+
-                                                                       v                              v
-                                                       UI prototype (this repo, now)     terminal functions (later,
-                                                                                         owner's approval): HOLD, IDEAS, TRACK
+             predictions/<date>/run.json, shows.csv, sections.csv      data/.../holdings.csv
+             (committed before outcomes = forward-test record)         (owner's book: never committed)
+                                        |                                          |
+                                        +-------------------+----------------------+
+                                                            v
+                                 UI prototype (this repo, now) -> terminal functions (later, owner's approval)
 ```
 
-## 3. Who owns what
-| Piece | Owner | Notes |
-|---|---|---|
-| Morning DataIQ pull | Research session | One runner at a time (D-056). Uses yesterday's complete daily row; today's row is a partial reading |
-| Feature build, models, rule | Research session | Frozen, versioned, unit-tested. The rule lives in code (e.g. `src/rules.py`), not in any screen |
-| Scoring job and the contract files | Research session | Writes `run.json` last, so a reader never sees half a run |
-| Inventory and mark | Company database, read-only | Inventory: `indy_inventories`. Mark: B2B get-in in the section (`b2b_price_ticks`), as the terminal defines it |
-| UI prototype | UI session (`ui/app`) | Reads the contract only |
-| Terminal functions | The terminal's agent, with the owner's approval | Same contract, same labels |
+## 4. Who owns what
+| Piece | Owner |
+|---|---|
+| Morning DataIQ pull (one runner, D-056), models, rule, scoring job, contract files | Research session |
+| Inventory and mark | Company database, read-only. Mark: B2B get-in in the section (`b2b_price_ticks`), as the terminal defines it |
+| UI prototype | UI session (`ui/app`), reads the contract only |
+| Terminal functions | The terminal's agent, with the owner's approval |
 
-## 4. The contract (v0, to agree with the research session)
-**`run.json`**: `run_date`, `data_cutoff_utc` (newest sale used), `dataiq_pull_id`, `model_version`, `rule_version`, `git_commit`, `status` (`shadow` until Stage 6 passes), row counts, warnings (e.g. shows missing data).
+## 5. The contract (v0.2)
+**`run.json`**:
+- the run: `run_date`, `data_cutoff_utc` (newest sale used), `feed` (`dataiq` or `ticker`), `dataiq_pull_id`;
+- the models: `model_version`, `rule_version`, `git_commit`, `fit_window` (development rows to 2026-11-29), `holdout_id` (HO-001);
+- costs: `seller_fee_pct` (6.8, the terminal's `fee_rates` setting), `hurdle_1w` (log 1.075, see section 6);
+- `status` (`shadow`), row counts, warnings.
 
 **`shows.csv`** (one row per live show and horizon):
-- keys: `run_date`, `dataiq_event_id`, `company_event_id`, `ticketmaster_id`, `artist`, `event_name`, `venue`, `event_date`, `days_to_show`, `horizon` (`1d` or `1w`);
-- prediction: `pred_change_pct` (expected change in the sale price, same seats), `p_beat_hurdle` (chance of a rise above 7.5%);
-- reasons: each input and its contribution in points (e.g. `R5_R`, `contrib_R5`, `P19_R`, `contrib_P19`, missing flags), and `reason_text`, one plain sentence;
-- prices: `b2b_get_in` (what we would pay now), `breakeven_sell` (the sale price needed to cover fees and interest);
-- `suggestion`: `buy_candidate`, `watch`, `avoid` or `no_view`.
+- **Keys:** `run_date`, `dataiq_event_id`, `company_event_id`, `link_status` (`ok`, `link_conflict`, `unlinked`), `artist`, `event_name`, `venue`, `event_date`, `days_to_show`, `horizon` (`1w`; `1d` rows only with `model_status = marginal`).
+- **What is predicted:** `pred_change` is the log change in the average sale price of the same seats (section x marketplace), the next 7 days against the past 7 days. It is not a change against today's ask.
+  - `ref_sale_price_7d`: the past-week weighted sale price, the baseline;
+  - `pred_sale_price_1w` = `ref_sale_price_7d` x exp(`pred_change`);
+  - `p_beat_hurdle`: model B.
+- **Reasons (they sum exactly to `pred_change`):** `contrib_lifecycle` (days-to-show bucket), `contrib_R5`, `contrib_P19`, missing-flag terms. Plus the inputs `R5_R`, `P19_R`, `inputs_missing`, and `reason_text`, one plain sentence.
+- **Prices:** `b2b_get_in` (what we would pay now), `entry_check`: `pred_sale_price_1w > b2b_get_in x (1 + costs)`, **labelled untested** until the research's ask-entry test (the walk-forward bought at sale prices).
+- **Labels:** `model_status` (`walk-forward passed, holdout pending` for 1w; `marginal` for 1d) and `suggestion` (`buy_candidate`, `hold_signal`, `no_view`).
 
-**`sections.csv`** (one row per show, section and horizon): `pred_rel_change_pct` (section against its show, model Z3), `Z3`, `contrib_Z3`, `reason_text`.
+**`sections.csv`** (descriptive only, labelled "history, not a forecast"): `Z3` raw (section premium against comparables), recent sale count, median sale.
 
-**`holdings.csv`** (one row per inventory line; contains the owner's book, so **never committed** and delivered only to the screens): `inventory_id`, event and section keys, `quantity`, `unit_cost`, `mark`, `unrealized_after_fee`, `pred_change_pct` (show plus section), `value_hold_1w`, `value_sell_now`, `suggestion` (`sell_now`, `hold`, `no_view`), `reason_text`.
+**`holdings.csv`** (under `data/`, never committed): one row per inventory line with `inventory_id`, keys, `quantity`, `unit_cost`, `mark`, `unrealized_after_fee`, the **show** prediction (no section term), `days_to_show`, `next_check_date`, `suggestion` (`sell_now`, `hold`, `no_view`) and `reason_text`.
 
-## 5. The rule (v0: defaults for Loick to set; every suggestion is labelled "shadow")
-- **Sell now:** the expected 1-week change for the line (show plus section) is below a threshold, by default the bottom fifth of the morning's shows (about -4% in sample), and selling now at the mark after the 6.8% fee beats holding at the expected price.
-- **Buy candidate:** the chance of a rise above 7.5% is at least 50%, or the expected rise is above 7.5%. In sample this was rare (9 cases at 1 week), so most mornings will show none; the next tier is shown as `watch`.
-- **Avoid:** bottom fifth; never a buy.
-- **No view:** inputs missing (thin sales), or the event cannot be linked.
+## 6. The rule (v0.2 = the tested rule; Loick may change thresholds)
+- **Buy candidate:** the predicted 1-week change is above log(1.075), **or** B is above 0.5. The extra entry check against the B2B ask is shown, labelled untested.
+- **Hold or sell (exit rule, a candidate from Stage 6 amendment 1):** check every 7 days after the first week. Hold while the predicted next-week change is above 0, sell when it falls below 0, and always sell at the last check at least 7 days before the show. In the walk-forward, the median position made +8.7% after costs, against +3.0% for a fixed one-week hold. It's still a candidate: 27 of 77 holdings couldn't be measured at exit, and 31 were cut short by the end of the data.
+- **No view:** both inputs missing (e.g. on-sale week, when the model only returns the lifecycle mean), or a link conflict.
+- **Labels, not rules:** "bottom fifth of the morning" can be shown as context; it was never tested as a rule.
+- **Costs:** the seller fee is 6.8% of the sale price (constitution 11; the terminal's `fee_rates`). The 7.5% hurdle at 1 week is that fee plus a week's financing (constitution 11: 7.3% immediate, 7.5% at 1 week). Q-014 (Loick's "6.5% plus 1%" on AQ) is still open.
 - Nothing in this flow buys. Suggestions never feed snipes or the buy queue (ACO).
 
-## 6. Delivering the contract to the terminal (later; options)
-1. **Git (recommended to start):** the terminal's agent gets read access to this GitHub repo and reads `predictions/<date>/` (shows and sections only). Simple, versioned, and the commit history is the forward-test record.
-2. **A table in the company database,** written by a dedicated write role for the research job. Cleanest for the terminal, but needs the owner's approval and a role that can write.
-3. **A shared folder.** Simplest, least traceable.
+## 7. Linking (measured by the research session on snapshot 2026-12-05; not yet in code)
+- Company `events.id` is internal, not the Ticketmaster id.
+- **Path 1:** DataIQ `tm_id` -> `id_mapping` (event, ticketmaster) -> company `events.id`. 6,345 DataIQ events link, none of them to more than one company event.
+- **Path 2:** DataIQ `b2b_id` -> `aq_tracked.aq_event_id` -> `aq_tracked.event_id`. 1,992 events link (90% of AQ-tracked events).
+- **Both paths:** on 496 events they agree 88% of the time. The link is accepted when the paths agree or only one exists; otherwise `link_conflict` and no view.
+- **Vivid:** there's no path yet (`vs_id` doesn't match the ticker ids).
+- **Inventory to events:** not verified (presumably company event plus section; `section_inventory_match` maps Indy events to Ticker events).
 
-`holdings.csv` does not go to GitHub in any option: the terminal already has the inventory, so it can join `shows.csv` and `sections.csv` to its own lines with the same rule, **or** read `holdings.csv` from option 2 or 3.
+## 8. Delivering the contract to the terminal (later)
+1. **Git (recommended to start):** read access to this repo's `predictions/` folder (shows and sections only).
+2. **A table in the company database** written by a dedicated role: needs the owner's approval.
+3. **A shared folder.**
 
-## 7. Backup feed
-If DataIQ access or its terms fall through (Q-012), the research refits the same models on Vivid and StubHub inputs from the company database (Ticker). The contract does not change; `run.json` names the feed.
+## 9. Decisions for Loick (governance, not for the agents)
+1. **Daily DataIQ pull:** a standing approval and a daily call cap. The research session will first measure the calls a full morning refresh needs. Q-012 (terms, item 6) is still open.
+2. **TRACK and the holdout:** realized outcomes after 2026-11-29 are HO-001. A screen showing hit rates or P&L on them would score the holdout early. Proposal: TRACK shows the suggestions and hides realized outcomes until G6.
+3. **The three forward-test artists** (Eagles, P!NK, Ella Langley): score them for paper only, or not at all (D-059).
+4. **Inventory:** let the scoring job read `indy_inventories` with an explicit column list (the owner's book; not yet in any snapshot).
+5. **Q-014:** the fee basis.
 
-## 8. Open questions
-1. DataIQ terms: is a private ranking for the business allowed (Q-012, item 6)?
-2. The rule's thresholds (section 5), for Loick.
-3. Linking: DataIQ events to company events to inventory lines (DataIQ carries Ticketmaster and Vivid IDs; not yet verified).
-4. The mark for sell suggestions: the terminal's B2B get-in, or the sale-price rule of Q-015?
-5. Delivery option (section 6), with the owner.
+## 10. Order (research session's estimate)
+0. Now: `src/rules.py` (tested rule) and frozen model files for A2-1w and B-1w (about half a day). Then a **dry-run contract** from the development data (dated 2026-11-29, status shadow), so the screens can be built against real columns.
+1. The daily scoring job (1 to 2 days), blocked on decision 1.
+2. The linking module (half a day).
+3. The Ticker backup: a new pre-registered study (several days), lowest priority.
