@@ -109,3 +109,45 @@ For section models, the benchmark is y_rel = 0 (the section moves with its show)
 - **Sell:** the mean sale price of that section in the exit week (DataIQ), at least 3 sales.
 - **Net:** sell / buy - 1 - 7.5%. Entries and exits follow `src/rules.py` (rule-v1).
 - **When:** on the paper-trading log as it accumulates, and once on the holdout when Loick opens it (G6). Data after 2026-11-29 is not used before then.
+
+## Amendment 3 (2026-12-05, written before the data pull and before any result): fair value, section by section
+**Why.** Paying the show's cheapest ask removed the buy edge (E-1203). That ask can be in any section, while the market price is measured section by section. Loick asked for a test that buys at a price actually on offer in the section it is compared with. He approved a DataIQ sales pull for it (cap 300 calls) and chose to look at data after the cutoff (D-064). **Trials:** E-1205 to E-1207.
+
+**Data.**
+- **Asks:** company snapshot 2026-12-05, `section_snapshots`.
+  - **Primary:** AQ wholesale (`aq_b2b`, `price_min`), where the business buys.
+  - **Sensitivity:** Vivid (`ticker:vs`), `price_min` and all-in `aip_min`.
+  - USD rows only (CAD rows, 5%, are counted and dropped).
+  - The ask for entry day t is the last snapshot dated t - 1 (Toronto).
+- **Sales:**
+  - The bulk pull, plus a new DataIQ sales pull for the 1,303 linked shows that have section asks on 26 to 28 November (about 66 calls, cap 300). Folder `data/raw/dataiq-2026-12-05-sections/`, `/v1/sales` only.
+  - The three forward-test artists are excluded.
+- **Section labels:** matched between the company and DataIQ after keeping only letters and digits in upper case. The match rate is reported.
+- **Model inputs:** at entry day t from sales inserted before t and the history row of t - 1, as in `scripts/score_daily.py`. Entry days are 27 to 29 November, so no input uses data after the cutoff. Only outcomes do.
+
+**Rows.** One per show x section x entry day t, from 27 November to the last t whose window [t, t + 7) has closed in the data. A row needs:
+- an ask;
+- at least 3 sales in the section in [t - 7, t), knowable before t;
+- a scoreable show (frozen-v1 1w: inputs present, at least 15 days to the show).
+
+**Definitions.**
+- **Section market price** M = exp(mean log sale price of the section's knowable sales in [t - 7, t)).
+- **Fair value** FV = M x exp(show prediction, frozen-v1 1w).
+- **Outcome:** sell at the section's mean sale price in [t, t + 7) (exp of the mean log), at least 3 sales. Net return = (sell x (1 - 6.8%) - ask - ask x 1% x 7/30) / ask.
+
+**Rules compared.**
+- **G1, model fair value (the test):** buy when ask < FV x (1 - 6.8%) / (1 + 0.23%). This is the expected resale after the fee and a week's financing.
+- **G0, no model:** the same rule with FV = M (prediction 0). A pure "cheap compared with recent sales" filter.
+- **ALL:** every row (buy everything on offer).
+
+**Verdicts.**
+- **E-1205, G1 pays:** median net return of G1 trades above 0.
+- **E-1206, the model adds:** G1 trades have a higher mean net return than G0 trades. Bootstrap over entry days x show is unreliable with three entry days, so the 2,000-resample bootstrap is by show (all of a show's rows together); verdict if the win share is at least 0.90.
+- **E-1207, filter beats buying everything:** G0's mean net return is above ALL's, same bootstrap.
+
+**Caveats written in advance.**
+1. **Short window:** three entry days in one week, one market moment. This is a first look, not a verdict. It is re-run as later weeks close, each pull with Loick's approval.
+2. **Provisional outcomes:** about 10% of sales reach DataIQ more than 18 days late.
+3. **Ask is not the same seat:** the section's cheapest ask may be its worst seat, sold back at the section's average.
+4. **Fees:** whether the AQ ask includes fees is not documented.
+5. **Rows are not independent:** many sections of one show.
