@@ -21,14 +21,14 @@ You said about 6.5% plus 1% interest.
 ## 3. What do we really pay on AQ?
 **What I found.**
 - **Asks:** AQ asks are about 24% above Vivid's cheapest.
-- **Trades:** in DataIQ's sales, **actual AQ trades are about 5% cheaper than retail trades** for the same show and zone (298 shows).
-- **So:** buying on AQ saves about 5%, less than the 7.5% to 8% cost. Profit has to come from prices rising, which is exactly what the forecasts are for.
+- **Trades:** in DataIQ's sales, **actual AQ trades are about 3.5% cheaper than retail trades** for the same show and zone (696 shows; AQ cheaper in 59% of cases).
+- **So:** buying on AQ saves about 3.5%, less than the 7.5% to 8% cost. Profit has to come from prices rising, which is exactly what the forecasts are for.
 
 **Decision.** May I read the owner's own purchase costs (Indy, read-only, through the existing Stage 1 pull)? It is the only way to know what he actually pays.
 
 ## 4. DataIQ: the incident and the next pull
 - **Incident (D-056):** for 19 minutes, two copies of the pull ran at once. That made 307 duplicate calls and averaged one call every 1.7 seconds, faster than the 3-second rule. DataIQ sent no error. Fixed: the pull now refuses a second copy.
-- **Status:** the 3,000-call cap was used by about 06:00. Coverage: the three artists; all 1,379 of our panel shows; then other shows as the cap allowed.
+- **Status:** the 3,000-call cap was reached at 01:34 UTC and the pull stopped by itself. We now hold daily price history for 8,953 shows and sales for 10,387 shows: the three artists, all 1,379 of our panel shows, then other shows of artists we track.
 - **Decision:** ask the owner the Q-012 questions (price, limits, terms, whether sharing inside the team is allowed) before any further pull?
 
 ## 5. Paper trading

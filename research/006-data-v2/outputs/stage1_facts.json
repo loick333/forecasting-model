@@ -1,13 +1,13 @@
 {
  "pull": {
-  "calls": 1275,
+  "calls": 3000,
   "status": {
-   "200": 1272,
+   "200": 2997,
    "404": 3
   },
   "duplicate_requests_D056": 307,
   "first_call_utc": "2026-12-04T23:13:38Z",
-  "last_call_utc": "2026-12-05T00:04:15Z"
+  "last_call_utc": "2026-12-05T01:33:52Z"
  },
  "link": {
   "dataiq_concerts_after_2026_11_30": 69436,
@@ -39,37 +39,37 @@
   "ticker_first_day_median": "2026-10-21"
  },
  "sales": {
-  "rows_to_cutoff": 361199,
-  "shows": 1445,
+  "rows_to_cutoff": 689825,
+  "shows": 9907,
   "first_sale": "2025-09-24",
   "insert_lag_minutes_quantiles": {
-   "0.1": 9.9,
-   "0.5": 38.4,
-   "0.9": 26006.8,
-   "0.99": 274469.1
+   "0.1": 9.4,
+   "0.5": 37.4,
+   "0.9": 26150.4,
+   "0.99": 225650.2
   },
   "by_marketplace_share": {
-   "stubhub + viagogo": 0.319,
-   "go tickets": 0.158,
-   "seat geek": 0.14,
+   "stubhub + viagogo": 0.307,
+   "go tickets": 0.17,
+   "seat geek": 0.123,
    "vivid seat": 0.116,
-   "ticketmaster": 0.087,
-   "Automatiq B2B": 0.075,
+   "ticketmaster": 0.108,
+   "Automatiq B2B": 0.065,
    "tickpick": 0.035,
-   "gametime": 0.033,
-   "ticket network": 0.024,
+   "ticket network": 0.032,
+   "gametime": 0.031,
    "ticket evolution": 0.009
   }
  },
  "aq_b2b_vs_retail_sales": {
-  "show_zones": 758,
-  "shows": 298,
-  "ratio_median": 0.954,
+  "show_zones": 1427,
+  "shows": 696,
+  "ratio_median": 0.965,
   "ratio_quartiles": [
-   0.851,
-   1.051
+   0.865,
+   1.074
   ],
-  "share_b2b_cheaper": 0.64,
+  "share_b2b_cheaper": 0.588,
   "caveat": "per-ticket price; the fee basis of each marketplace's price in DataIQ is not documented (StubHub about before-fee, Vivid about 1.2x before-fee in the 2026-12-04 sample)"
  }
 }
