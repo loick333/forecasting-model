@@ -15,7 +15,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src import dataiq, rules  # noqa: E402
+from src import dataiq, live, rules  # noqa: E402
 
 DAY = pd.Timedelta(days=1)
 FEE, FIN_MONTH = 0.068, 0.01
@@ -36,7 +36,7 @@ def main(run_dir: Path, snap: Path) -> None:
     iv["dataiq_event_id"] = iv["pos_event_id"].astype(str).map(b2b["id"])
     S = pd.read_csv(run_dir / "shows.csv")
     S = S[S["horizon"] == "1w"].set_index("dataiq_event_id")
-    s = dataiq.sales(cutoff=None)
+    s = live.sales()
     s = s[(s["price_per_ticket"] > 0) & s["event_id"].isin(set(iv["dataiq_event_id"].dropna()))].copy()
     s["d"] = s["sold_at"].dt.tz_convert("America/Toronto").dt.tz_localize(None).dt.normalize()
     s["ins"] = s["inserted_at"].dt.tz_convert("America/Toronto").dt.tz_localize(None)

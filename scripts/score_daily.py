@@ -1,5 +1,5 @@
 """Daily scoring job: frozen models + rule -> the UI contract (research/UI/ARCHITECTURE.md v0.2, section 4).
-Usage: python -m scripts.score_daily <as_of YYYY-MM-DD> <out_dir> [--dry-run] [--prev <previous run dir>]
+Usage: python -m scripts.score_daily <as_of YYYY-MM-DD> <out_dir> [--dry-run | --live [--snap <company snapshot>]] [--prev <previous run dir>]
 As of day t: sales inserted before t (00:00 Toronto), and yesterday's (t - 1) daily history row; today's row is partial.
 The three forward-test artists are not scored (D-059, pending Loick). holdings.csv is not written (no inventory read).
 Writes shows.csv, sections.csv, then run.json last."""
@@ -20,6 +20,11 @@ from src.targets import DTS_BUCKETS, DTS_LABELS  # noqa: E402
 DAY = pd.Timedelta(days=1)
 SELLER_FEE_PCT = 6.8  # constitution section 11
 SNAP = Path("data/raw/2026-11-29")
+LIVE = "--live" in sys.argv
+if LIVE:
+    from src import live  # noqa: E402
+    live.activate()
+    SNAP = Path(sys.argv[sys.argv.index("--snap") + 1]) if "--snap" in sys.argv else Path("data/raw/2026-12-05-pm")
 
 
 def _load(name, path):
@@ -150,10 +155,11 @@ def main(as_of: str, out: Path, dry: bool) -> None:
         commit = None
     w1 = S[S["horizon"] == "1w"]
     run = {"run_date": as_of, "as_of_rule": "sales inserted before run_date 00:00 Toronto; daily history row of run_date - 1",
-           "data_cutoff_utc": str(s["sold_at"].max()), "newest_insert_utc": str(s["inserted_at"].max()),
-           "dataiq_pull_id": "dataiq-2026-12-05 (development cutoff 2026-11-29)", "feed": "dataiq", "company_snapshot": str(SNAP),
+           "data_cutoff_utc": str(s["inserted_at"].max()), "newest_sale_time_utc": str(s["sold_at"].max()),
+           "dataiq_pull_id": ([str(p) for p in live.pulls()] if LIVE else "dataiq-2026-12-05 (development cutoff 2026-11-29)"),
+           "feed": "dataiq", "company_snapshot": str(SNAP), "mode": "live" if LIVE else "dry run",
            "model_version": m["version"], "rule_version": rules.RULE_VERSION, "git_commit": commit,
-           "status": "shadow (dry run on development data)" if dry else "shadow",
+           "status": "shadow (dry run on development data)" if dry else "shadow (live, paper only)",
            "seller_fee_pct": SELLER_FEE_PCT, "hurdle_1w": rules.HURDLE_1W, "hurdle_1w_pct": 7.5, "hold_threshold": rules.HOLD_THRESHOLD,
            "fit_window": "development rows to 2026-11-29 (last 1w origin 2026-11-09)", "holdout": "HO-001 (origins after 2026-11-29), locked until G6",
            "units": {"pred_change_pct": "percent change in the average sale price of the same seats, next 7 days (1w) or next day (1d) vs the past 7 days",
