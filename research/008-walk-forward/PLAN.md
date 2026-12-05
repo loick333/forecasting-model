@@ -151,3 +151,39 @@ For section models, the benchmark is y_rel = 0 (the section moves with its show)
 3. **Ask is not the same seat:** the section's cheapest ask may be its worst seat, sold back at the section's average.
 4. **Fees:** whether the AQ ask includes fees is not documented.
 5. **Rows are not independent:** many sections of one show.
+
+## Amendment 4 (2026-12-06, written before any result): mix or repricing?
+**Why.** Loick asked what a predicted rise in the same-seats sale price means. Either:
+- **A, mix:** cheap tickets are gone and pricier listings that were already there now sell, so no ticket becomes more expensive; or
+- **B, repricing:** the remaining tickets themselves get more expensive.
+The sale data has no row, so it cannot separate the two. The company's AQ collector records **each listing's price every day** since 2026-11-26 (`aq_listing_daily`, snapshot `2026-12-05-pm`), so the same listing can be followed. **Trials:** E-1208, E-1209.
+
+**Data and rows.**
+- **Origins** d = 2026-11-26, 27, 28 (d + 7 within the listing data, which ends 2026-12-05).
+- **Shows:**
+  - linked to DataIQ (`src/links.py`, agree, tm_only or aq_only);
+  - scoreable by frozen-v1 at 1 week on day d (`scripts/score_daily.py`, inputs knowable before d, all before the cutoff);
+  - the three forward-test artists excluded.
+- **Listings:** AQ listings of the show with a price on the snapshot of day d. Prices are in cents.
+  - A listing still present on day d + 7 is a **survivor**.
+  - Its **repricing** is log(price on d + 7 / price on d).
+
+**Per show and origin** (at least 5 survivors):
+- **repricing** = median repricing of its survivors;
+- **total change in asks** = mean log price of all listings on d + 7 minus that on d;
+- **composition** = total minus mean survivor repricing;
+- **survival share** = share of day-d listings still present on d + 7.
+
+**Tests.**
+- **E-1208, repricing goes with the forecast (Story B):**
+  - the Spearman correlation across shows, within each origin, between the predicted 1-week change and repricing, averaged over the 3 origins;
+  - 2,000 resamples of shows (all origins of a show together);
+  - verdict "repricing present" if the mean correlation is positive and the win share is at least 0.90.
+- **E-1209, mix goes with the forecast (Story A):** the same statistic for composition (verdict by the same rule).
+
+**Described:** the top-fifth and bottom-fifth predicted shows' mean repricing, composition and survival share; the same correlations using the sale-vs-cheapest-ask input (P19_R) alone, sign flipped.
+
+**Caveats written in advance.**
+1. Asks, not sales: a listing's raised price is a seller's view, not a buyer's payment. A survivor is also one that has not sold (or was not delisted), which selects for listings priced above what buyers pay.
+2. How the AQ collector works is unknown (Q-013).
+3. Three origins in one week of market conditions; a first look only.
