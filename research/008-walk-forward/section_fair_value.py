@@ -37,6 +37,23 @@ def boot_by_show(df, a, b, B=2000, seed=20261205):
     return float(np.mean(wins)) if wins else np.nan
 
 
+def complete_events(pull: Path) -> set:
+    """Events whose sales batch finished paging (last page shorter than the page limit). The pull hit its 300-call
+    cap mid-batch, so events of an unfinished batch are left out (deviation forced by the cap, reported)."""
+    calls = [json.loads(l) for l in (pull / "calls.jsonl").open(encoding="utf-8")]
+    by = {}
+    for c in calls:
+        if c["path"] == "/v1/sales" and c["status"] == 200:
+            by.setdefault(c["tag"].rsplit("_off", 1)[0], []).append(c)
+    done = set()
+    for cs in by.values():
+        last = cs[-1]
+        lim = (last.get("params") or {}).get("limit", 1000)
+        if last.get("rows") is not None and last["rows"] < lim:
+            done.update(last["body"]["event_id"])
+    return done
+
+
 def main(snap: Path) -> None:
     s = pd.concat([dataiq.sales(pull=p, cutoff=None) for p in PULLS if p.exists()]).drop_duplicates("id")
     s = s[s["price_per_ticket"] > 0].copy()
@@ -55,11 +72,12 @@ def main(snap: Path) -> None:
     ss = ss[ss["event_id"].notna()].copy()
     ss["event_id"] = ss["event_id"].astype(int).astype(str)
     ss["day"] = ss["as_of"].dt.tz_convert("America/Toronto").dt.tz_localize(None).dt.normalize()
-    facts = {"entry_days": [str(t.date()) for t in days], "data_end_exclusive": str(data_end.date()),
+    done = complete_events(PULLS[1])
+    facts = {"events_with_complete_new_sales": len(done), "entry_days": [str(t.date()) for t in days], "data_end_exclusive": str(data_end.date()),
              "cad_share_dropped": round(float((ss["currency"] != "USD").mean()), 3)}
     ss = ss[ss["currency"] == "USD"]
     ss["dataiq_event_id"] = ss["event_id"].map(L)
-    ss = ss[ss["dataiq_event_id"].notna()]
+    ss = ss[ss["dataiq_event_id"].notna() & ss["dataiq_event_id"].isin(done)]
     ss = ss[~ss["dataiq_event_id"].map(e.set_index("id")["primary_performer"]).isin(EXCLUDE)]
     ss["sec"] = ss["section"].map(norm)
     rows = []

@@ -164,3 +164,36 @@ Pre-registered in PLAN.md amendment 4 (commit 67f3880). Script `repricing.py`; f
 5. **The sale-vs-ask input alone (P19) hardly relates to repricing** (0.03). The link comes mostly from the listing-change input (R5).
 
 **Caveats.** These are asks, not sales; survivors are listings that have not sold yet; one week of market conditions; the AQ collector's coverage is unknown (Q-013).
+
+## Amendment 3 results: fair value, section by section (first look)
+Pre-registered in PLAN.md amendment 3 (commit 64218c2). Script `section_fair_value.py`; facts `outputs/section_fair_value_facts.json`. Trials E-1205 to E-1207.
+
+**Forced deviations, reported.**
+- The DataIQ pull hit its 300-call cap after 1,060 of the 1,303 shows. The test uses the **1,040 shows whose sales arrived complete**.
+- Sales end on 5 December, so only **2 entry days** (27 and 28 November) have a closed week.
+- Only 16% of AQ section labels match a DataIQ section with sales in the past week (labels differ or the section did not sell).
+
+**Primary (AQ wholesale cheapest ask in the section):** 1,808 section-days with an ask; 864 with a measurable outcome, from 169 shows. The section's cheapest AQ ask sat a median 4% above its past-week sale price.
+
+| Rule | Trades | Shows | Median net | Mean net | Share positive |
+|---|---|---|---|---|---|
+| **G1: buy if ask < model fair value after fee** | 188 | 71 | **+2.0%** | +5.2% | 56% |
+| G0: same, no model (fair value = last week's section price) | 190 | 75 | +1.8% | +4.7% | 55% |
+| ALL: buy every section ask | 864 | 169 | -7.3% | -7.4% | 26% |
+
+Net = sell at the section's mean sale price next week, minus the 6.8% fee and a week's financing, over the ask paid.
+
+**Verdicts.**
+- **E-1205, G1 pays: yes.** Median +2.0%.
+- **E-1206, the model adds: yes by rule, but barely.** Mean +5.2% vs +4.7%, show-bootstrap win share 0.91 against a bar of 0.90. G1 and G0 pick almost the same tickets: 14 trades are only in G1 and 16 only in G0. The value comes almost entirely from the filter, not from the forecast.
+- **E-1207, the filter beats buying everything: yes, clearly.** +4.7% vs -7.4%, win share 1.00.
+
+**Sensitivities (Vivid, only 24 shows):**
+- **Cheapest Vivid ask before fees:** every rule looks very profitable (median +14% to +16%), even buying everything. The Vivid price shown excludes buyer fees, so it is not a real buy price.
+- **Vivid all-in price:** buying everything loses (median -18%), and the filters leave only 3 trades.
+
+**What this says.**
+1. **Buying a section's cheapest ask blindly loses** (-7%): asks sit above where those seats trade.
+2. **Buying only when the ask is below what that section has been selling for**, with room for the fee, made money in this first week: median +2%, mean +5%.
+3. **The forecast adds little on top of that "cheap versus recent sales" check.** The useful idea is valuation (is this listing cheap for its section?), more than the predicted move.
+4. **Very thin evidence:** 2 entry days in one week, 71 shows, outcomes provisional (late sales). It needs weeks of repeats before anyone trades on it. The daily pull (D-067) provides them.
