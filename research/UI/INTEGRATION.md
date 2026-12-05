@@ -73,10 +73,16 @@ Working standalone versions of `HOLD` and `TRACK` already exist (section 7). The
   - cost, mark, unrealized.
   - Sort: sell now first.
 - **Row detail** (Enter or click): `reason_text`; the three contributions as bars that add up to the prediction; chance above 7.5%; past-week and cheap-seat sale levels; mark basis.
+- **Why a predicted fall means sell** (research amendment 4, E-1208 and E-1209): following the same B2B listings for a week, sellers cut prices by 4.4% where the model predicted a fall, against 0.8% where it predicted a rise. A predicted fall means competing sellers are cutting.
 - **The rule, for the help page:** checks every 7 days; hold while the predicted next-week change is above 0; sell when it falls below 0; always sell at the last check at least 7 days before the show.
 - **Links:** sets artist and event; a row number opens `EVT` on that show, like `INV`.
 
 ### `IDEAS`: buy ideas
+- **The most useful buy signal is section value, not the forecast** (research amendment 3, E-1205 to E-1207):
+  - **The rule:** buy a section's cheapest B2B ask only when it sits below that section's past-week sale price, with room for the 6.8% fee and a week's financing.
+  - **Result:** median +2.0%, mean +5.2% (188 trades, 71 shows, one week of entries, provisional). Buying the cheapest ask blindly lost a median 7.3%.
+  - **The forecast on top** adds almost nothing.
+  - **How to show it:** a "cheap for its section (first-look test only)" column, from section-level ask fields that the research will add to the contract with the daily run. Until those fields exist, leave the column out.
 - **Rows:** `shows.csv`, `horizon = "1w"`, `suggestion` in (`buy_candidate`, `watch`). Sort by `p_beat_hurdle`.
 - **Columns:** show, date, days out, predicted change in sale price, chance above 7.5%, past-week sale level, predicted sale price, **cheapest ask beside it**, flag when the ask is above the predicted sale price, unusual-inputs flag, the reason.
 - **Fixed banner:** "Predicted rise in sale prices (tested). Profit after paying the ask is not supported yet."
