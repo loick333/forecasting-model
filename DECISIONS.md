@@ -543,3 +543,11 @@ Decision: Loick approved a **refresh pull of DataIQ for the Eagles, P!NK and Ell
 Evidence: Loick's message of 2026-12-05.
 Reversible: yes.
 Loick review: given
+
+### D-060 | 2026-12-05 | G5 signed; Stage 6 tests the parametric models plus one ML challenger (Loick)
+Decision: Loick signed **gate G5** for the 007 in-sample models (every kept sign stable in 100% of expanding and rolling windows; at most 12 regressors). **Stage 6** runs on the six parametric models (show level at 1 day and 1 week, OLS and logit; section level at 1 day and 1 week) **plus one machine-learning challenger** (gradient-boosted trees) against the three programme benchmarks (no change, lifecycle curve, autoregressive). The challenger is pre-registered in the Stage 6 plan before any result; with more than 3 competing models, Hansen's test for superior predictive ability is run as the programme requires.
+- **Why the challenger:** Loick wants to know whether ML adds anything, and the UI another agent is building may show both. It is judged on exactly the same walk-forward rows.
+- **Holdout:** HO-001 stays locked until Loick opens it (G6).
+Evidence: Loick's answer of 2026-12-05.
+Reversible: yes.
+Loick review: given

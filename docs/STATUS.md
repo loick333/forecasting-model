@@ -14,7 +14,7 @@ What data signals are statistically relevant to be turned into explainable mathe
 | 2 Signal identification (X) | 003-signal-identification | **Done; G2 passed** (2026-11-30): stylized facts and exploration on X, WP-1 v0.6 Part B (two referee rounds) | G2 | |
 | 3 Hypothesis testing | 004-hypothesis-tests | **Done; G3 passed** (2026-12-04, D-041 to D-044): S19, S02, S18, dS06, dS03, S14 pass; dS02 and S20 rejected (S20 after the look-ahead fix, D-049, D-050). WP-2 v0.5, with the genre and artist-size segmentation | G3 | |
 | 4 Feature engineering | 005-features | **Done; G4 passed** (automated, 2026-12-04): 8 default features; the truncation test found and fixed look-ahead in S20 (D-049); WP-3 Part A. Referee v0.1: minor revision, answered | G4 | |
-| 5 In-sample modelling | 007-sales-target (sale-price target, D-057) | **Done; G5 awaits Loick** (2026-12-05): 1 day P19; 1 week R5 + P19; section Z3; all signs stable in 100% of windows | G5 (Loick) | |
+| 5 In-sample modelling | 007-sales-target (sale-price target, D-057) | **Done; G5 signed by Loick (D-060)** (2026-12-05): 1 day P19; 1 week R5 + P19; section Z3; all signs stable in 100% of windows | G5 (Loick) | |
 | 6 Out-of-sample testing | 007-out-of-sample | Not started | G6 (Loick opens HO-001) | Stage 5, enough data after cutoff C |
 | 7 Robustness and forward test | 008-robustness | Not started | G7 | Stage 6 |
 
