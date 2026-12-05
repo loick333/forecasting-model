@@ -118,6 +118,27 @@ Company database (read-only) ----(inventory lines, B2B section prices = the mark
 4. **Inventory:** let the scoring job read `indy_inventories` with an explicit column list (the owner's book; not yet in any snapshot).
 5. **Q-014:** the fee basis.
 
+### Answers (Loick, 2026-12-05)
+- **Q-012, item 6:** DataIQ's terms allow business use.
+- **Decision 1:** the middle option. TRACK shows each day's suggestions (committed before outcomes) and **health checks**: did the morning run happen, rows scored, link and data warnings. Realized outcomes, hit rates and P&L stay hidden until G6.
+- **Decision 4:** yes. The scoring job may read `indy_inventories`, **read-only**, with an explicit column list (no payment or buyer fields), stored under `data/` only, never on GitHub.
+- **Still open:** decision 2 (standing daily DataIQ pull, proposed cap 1,200 calls a day, paper only), decision 3 (the three forward-test artists), decision 5 (Q-014).
+
+## 11. The paper book (Loick, 2026-12-05)
+Loick asked for a **separate fake inventory** that books the theoretical trades the rule would make, which the screens read exactly like the real inventory.
+- **Who:** the research session. Booking applies the rule, and the rule lives only in the research repo.
+- **Booking (defaults, to log):**
+  - every 1w `buy_candidate` opens one paper line on its run date;
+  - fixed notional of $1,000 per line, all lines equal;
+  - entry price `ref_sale_price_7d` (the basis that was tested), with `ask_get_in_sg` and, when filled, `b2b_get_in` recorded beside it;
+  - exits by `rules.exit_` (rule-v1): weekly checks, hold while the prediction is above 0, forced sale at the last check at least 7 days before the show;
+  - no line is opened on a show already held in the paper book;
+  - the three forward-test artists are excluded until decision 3.
+- **Files:**
+  - `predictions/<date>/paper_trades.csv`: an **append-only ledger** of every open and close, with the model and rule version. **Committed to git before outcomes**, so it doubles as the forward-test record. It holds no owner data.
+  - `predictions/<date>/paper_holdings.csv`: the open paper lines, in the **same columns as `holdings.csv`**, so one screen serves both. The screen shows a "Real book / Paper book" switch.
+- **The holdout (default, pending Loick's confirmation):** paper lines are valued after 2026-11-29, so their P&L is a holdout outcome. Under decision 1, the paper book's P&L, mark and realized results stay hidden until G6. The ledger, open lines, days held and current suggestion are shown.
+
 ## 10. Order (research session's estimate)
 0. Now: `src/rules.py` (tested rule) and frozen model files for A2-1w and B-1w (about half a day). Then a **dry-run contract** from the development data (dated 2026-11-29, status shadow), so the screens can be built against real columns.
 1. The daily scoring job (1 to 2 days), blocked on decision 1.
