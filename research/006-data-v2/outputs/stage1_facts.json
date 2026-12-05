@@ -1,0 +1,75 @@
+{
+ "pull": {
+  "calls": 1275,
+  "status": {
+   "200": 1272,
+   "404": 3
+  },
+  "duplicate_requests_D056": 307,
+  "first_call_utc": "2026-12-04T23:13:38Z",
+  "last_call_utc": "2026-12-05T00:04:15Z"
+ },
+ "link": {
+  "dataiq_concerts_after_2026_11_30": 69436,
+  "our_events_with_date_on_or_after_2026_11_30": 31124,
+  "linked": 22870,
+  "linked_in_price_panel": 1386,
+  "priority_counts": {
+   "1": 71,
+   "2": 1379,
+   "3": 22226,
+   "4": 16983,
+   "5": 28777
+  }
+ },
+ "history_panel_shows": {
+  "shows": 1149,
+  "of_linked_panel_shows": 1386,
+  "first_day_quantiles": {
+   "0.1": "2026-05-06",
+   "0.25": "2026-07-25",
+   "0.5": "2026-09-19",
+   "0.75": "2026-10-17",
+   "0.9": "2026-11-13"
+  },
+  "days_of_history_to_cutoff_median": 71,
+  "share_rows_with_seatgeek": 0.914,
+  "share_rows_with_ticketnetwork": 0.944,
+  "share_rows_with_td": 0.809,
+  "ticker_first_day_median": "2026-10-21"
+ },
+ "sales": {
+  "rows_to_cutoff": 361199,
+  "shows": 1445,
+  "first_sale": "2025-09-24",
+  "insert_lag_minutes_quantiles": {
+   "0.1": 9.9,
+   "0.5": 38.4,
+   "0.9": 26006.8,
+   "0.99": 274469.1
+  },
+  "by_marketplace_share": {
+   "stubhub + viagogo": 0.319,
+   "go tickets": 0.158,
+   "seat geek": 0.14,
+   "vivid seat": 0.116,
+   "ticketmaster": 0.087,
+   "Automatiq B2B": 0.075,
+   "tickpick": 0.035,
+   "gametime": 0.033,
+   "ticket network": 0.024,
+   "ticket evolution": 0.009
+  }
+ },
+ "aq_b2b_vs_retail_sales": {
+  "show_zones": 758,
+  "shows": 298,
+  "ratio_median": 0.954,
+  "ratio_quartiles": [
+   0.851,
+   1.051
+  ],
+  "share_b2b_cheaper": 0.64,
+  "caveat": "per-ticket price; the fee basis of each marketplace's price in DataIQ is not documented (StubHub about before-fee, Vivid about 1.2x before-fee in the 2026-12-04 sample)"
+ }
+}

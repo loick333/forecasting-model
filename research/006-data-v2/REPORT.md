@@ -21,3 +21,27 @@ Pre-specified in `PLAN.md` (commit a9b5ae3); output `outputs/sale_mark.json`; tr
 4. **The cheapest ask correlates best** with sale-price changes (0.29 to 0.36), consistent with sales sitting nearer the cheapest ask (1.41 times) than the median (0.67 times).
 
 **Not done (would be data-found, K only):** a scaled rule (apply about half the ask change), or a section-matched sale index that removes the mix of sections. Both are candidates for Loick's decision on Q-015.
+
+## Part B. Stage 1 facts for the DataIQ data (`outputs/stage1_facts.json`)
+- **Linking:** 22,870 of our 31,124 shows dated on or after 2026-11-30 (73%) match a DataIQ concert by city, local date and name; 1,386 of them are in our price panel. Past shows are not in DataIQ's event list, so shows played before 2026-11-30 cannot be linked.
+- **Longer history:** for 1,149 linked panel shows, DataIQ's daily history starts a median of **2026-09-19** (Ticker: 2026-10-21); 10% start before 2026-05-06. Median 71 days of history to the cutoff. SeatGeek appears on 91% of rows, TicketNetwork on 94%.
+- **Sales:** 361,199 sales known by the cutoff, on 1,445 shows, from 2025-09-24. By marketplace: StubHub 32%, Go Tickets 16%, SeatGeek 14%, Vivid 12%, Ticketmaster 9%, **Automatiq B2B 7.5%**.
+- **Late recording:** half of sales are inserted within 38 minutes, but 10% more than 18 days after the sale. Every analysis counts a sale only from its insertion time.
+- **AQ wholesale sales against retail sales** (same show and zone, at least 3 sales each, 758 show-zones on 298 shows): the AQ sale price is a median **0.95 times** the retail sale price (quartiles 0.85 to 1.05); AQ is cheaper in 64% of show-zones. Unlike asks (AQ about 24% above Vivid's cheapest), **actual AQ trades are slightly cheaper than retail trades**. Caveat: the fee basis of each marketplace's price in DataIQ is not documented.
+
+## Part C. New candidate signals from DataIQ (trials E-1051 to E-1068)
+Specified in `PLAN.md` before any computation (commit 99240c3). Output: `outputs/dataiq_signals.json`, `outputs/dataiq_tests.csv`.
+
+| Signal | Stage 2, X: mean weekly IC, 1 week (t) | Stage 3, K: effect at 1 week, points per SD (t) | Passes (|t| at least 3)? |
+|---|---|---|---|
+| N1 SeatGeek gap | 0.042 (1.1) | -0.04 (-0.2) | No |
+| N2 TicketNetwork gap | 0.046 (2.3) | +0.11 (0.6) | No |
+| N3 DataIQ sales pace | **0.106 (4.6)** | +0.26 (1.0); at 2 weeks +1.13 (2.4) | No |
+
+- **None passes.** The feature set of Stage 4 is unchanged.
+- **N3 is the one to watch:** strong in exploration (IC 0.11 at 1 week, 0.15 at 2 weeks, on 9 and 7 weeks), weak in confirmation. With only 7 to 9 weeks, the next fair chance is the forward test, not a re-cut of this data.
+- **Coverage:** 1,001 to 1,326 panel shows, 155 to 188 artists; K has 58 to 72 artists at 1 week.
+
+## Stage 3 and Stage 4: what changed
+- **The registered signals were not rerun:** their inputs are unchanged by the new data, so the numbers would be identical (Plan, Part C).
+- **Stage 4:** no new feature; the default set of 8 stays.
