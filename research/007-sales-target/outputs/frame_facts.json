@@ -1,0 +1,342 @@
+{
+ "show_frame": {
+  "h1": {
+   "K": {
+    "rows": 2319,
+    "shows": 345,
+    "artists": 106,
+    "origins": 146,
+    "origins_with_100_shows": 0,
+    "y_median_pct": -0.14,
+    "y_sd": 0.149,
+    "signal_coverage": {
+     "R1": 727,
+     "R2": 2319,
+     "R3": 1841,
+     "R4": 1829,
+     "R5": 1148,
+     "R6": 2319,
+     "P18": 1148,
+     "P19": 1829,
+     "P02": 5
+    }
+   },
+   "X": {
+    "rows": 10585,
+    "shows": 903,
+    "artists": 208,
+    "origins": 270,
+    "origins_with_100_shows": 43,
+    "y_median_pct": -0.33,
+    "y_sd": 0.14,
+    "signal_coverage": {
+     "R1": 5253,
+     "R2": 10585,
+     "R3": 9210,
+     "R4": 9193,
+     "R5": 6968,
+     "R6": 10585,
+     "P18": 6968,
+     "P19": 9193,
+     "P02": 5813
+    }
+   }
+  },
+  "h7": {
+   "K": {
+    "rows": 670,
+    "shows": 270,
+    "artists": 85,
+    "origins": 27,
+    "origins_with_100_shows": 2,
+    "y_median_pct": 0.35,
+    "y_sd": 0.145,
+    "signal_coverage": {
+     "R1": 210,
+     "R2": 670,
+     "R3": 565,
+     "R4": 565,
+     "R5": 381,
+     "R6": 670,
+     "P18": 381,
+     "P19": 565,
+     "P02": 1
+    }
+   },
+   "X": {
+    "rows": 3249,
+    "shows": 753,
+    "artists": 172,
+    "origins": 39,
+    "origins_with_100_shows": 9,
+    "y_median_pct": -0.16,
+    "y_sd": 0.133,
+    "signal_coverage": {
+     "R1": 1481,
+     "R2": 3249,
+     "R3": 2922,
+     "R4": 2922,
+     "R5": 2401,
+     "R6": 3249,
+     "P18": 2401,
+     "P19": 2922,
+     "P02": 1578
+    }
+   }
+  },
+  "h14": {
+   "K": {
+    "rows": 422,
+    "shows": 182,
+    "artists": 56,
+    "origins": 23,
+    "origins_with_100_shows": 1,
+    "y_median_pct": -0.53,
+    "y_sd": 0.21,
+    "signal_coverage": {
+     "R1": 141,
+     "R2": 422,
+     "R3": 364,
+     "R4": 364,
+     "R5": 238,
+     "R6": 422,
+     "P18": 238,
+     "P19": 364,
+     "P02": 0
+    }
+   },
+   "X": {
+    "rows": 2364,
+    "shows": 588,
+    "artists": 137,
+    "origins": 37,
+    "origins_with_100_shows": 7,
+    "y_median_pct": -0.16,
+    "y_sd": 0.161,
+    "signal_coverage": {
+     "R1": 1125,
+     "R2": 2364,
+     "R3": 2179,
+     "R4": 2179,
+     "R5": 1797,
+     "R6": 2364,
+     "P18": 1797,
+     "P19": 2179,
+     "P02": 1125
+    }
+   }
+  },
+  "h28": {
+   "K": {
+    "rows": 210,
+    "shows": 104,
+    "artists": 38,
+    "origins": 20,
+    "origins_with_100_shows": 0,
+    "y_median_pct": 0.7,
+    "y_sd": 0.272,
+    "signal_coverage": {
+     "R1": 69,
+     "R2": 210,
+     "R3": 183,
+     "R4": 183,
+     "R5": 123,
+     "R6": 210,
+     "P18": 123,
+     "P19": 183,
+     "P02": 0
+    }
+   },
+   "X": {
+    "rows": 1547,
+    "shows": 449,
+    "artists": 107,
+    "origins": 34,
+    "origins_with_100_shows": 5,
+    "y_median_pct": -0.54,
+    "y_sd": 0.214,
+    "signal_coverage": {
+     "R1": 638,
+     "R2": 1547,
+     "R3": 1429,
+     "R4": 1429,
+     "R5": 1175,
+     "R6": 1547,
+     "P18": 1175,
+     "P19": 1429,
+     "P02": 775
+    }
+   }
+  }
+ },
+ "section_frame": {
+  "h1": {
+   "K": {
+    "rows": 1606,
+    "shows": 263,
+    "artists": 90,
+    "origins": 133,
+    "y_rel_sd": 0.065,
+    "signal_coverage": {
+     "Z1": 527,
+     "Z2": 383,
+     "Z3": 955,
+     "Z4": 1606
+    },
+    "levels": {
+     "floor/GA": 1234,
+     "lower": 133,
+     "middle": 92,
+     "other": 77,
+     "upper": 70
+    }
+   },
+   "X": {
+    "rows": 8054,
+    "shows": 642,
+    "artists": 176,
+    "origins": 245,
+    "y_rel_sd": 0.138,
+    "signal_coverage": {
+     "Z1": 2895,
+     "Z2": 1782,
+     "Z3": 2312,
+     "Z4": 8054
+    },
+    "levels": {
+     "floor/GA": 2871,
+     "upper": 2206,
+     "lower": 1485,
+     "middle": 778,
+     "other": 714
+    }
+   }
+  },
+  "h7": {
+   "K": {
+    "rows": 795,
+    "shows": 231,
+    "artists": 76,
+    "origins": 27,
+    "y_rel_sd": 0.099,
+    "signal_coverage": {
+     "Z1": 300,
+     "Z2": 166,
+     "Z3": 431,
+     "Z4": 795
+    },
+    "levels": {
+     "floor/GA": 414,
+     "lower": 157,
+     "middle": 117,
+     "other": 54,
+     "upper": 53
+    }
+   },
+   "X": {
+    "rows": 4891,
+    "shows": 633,
+    "artists": 160,
+    "origins": 38,
+    "y_rel_sd": 0.144,
+    "signal_coverage": {
+     "Z1": 2503,
+     "Z2": 1077,
+     "Z3": 1576,
+     "Z4": 4891
+    },
+    "levels": {
+     "upper": 1286,
+     "floor/GA": 1235,
+     "lower": 1120,
+     "middle": 744,
+     "other": 506
+    }
+   }
+  },
+  "h14": {
+   "K": {
+    "rows": 438,
+    "shows": 155,
+    "artists": 53,
+    "origins": 23,
+    "y_rel_sd": 0.092,
+    "signal_coverage": {
+     "Z1": 178,
+     "Z2": 103,
+     "Z3": 221,
+     "Z4": 438
+    },
+    "levels": {
+     "floor/GA": 245,
+     "lower": 67,
+     "middle": 66,
+     "upper": 33,
+     "other": 27
+    }
+   },
+   "X": {
+    "rows": 2775,
+    "shows": 457,
+    "artists": 125,
+    "origins": 36,
+    "y_rel_sd": 0.147,
+    "signal_coverage": {
+     "Z1": 1660,
+     "Z2": 743,
+     "Z3": 941,
+     "Z4": 2775
+    },
+    "levels": {
+     "floor/GA": 879,
+     "upper": 702,
+     "lower": 579,
+     "middle": 339,
+     "other": 276
+    }
+   }
+  },
+  "h28": {
+   "K": {
+    "rows": 177,
+    "shows": 76,
+    "artists": 32,
+    "origins": 19,
+    "y_rel_sd": 0.095,
+    "signal_coverage": {
+     "Z1": 75,
+     "Z2": 43,
+     "Z3": 76,
+     "Z4": 177
+    },
+    "levels": {
+     "floor/GA": 107,
+     "lower": 20,
+     "middle": 19,
+     "upper": 19,
+     "other": 12
+    }
+   },
+   "X": {
+    "rows": 1478,
+    "shows": 332,
+    "artists": 102,
+    "origins": 33,
+    "y_rel_sd": 0.154,
+    "signal_coverage": {
+     "Z1": 906,
+     "Z2": 390,
+     "Z3": 439,
+     "Z4": 1478
+    },
+    "levels": {
+     "floor/GA": 584,
+     "upper": 322,
+     "lower": 260,
+     "middle": 182,
+     "other": 130
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "rule": "X2 shows whose first DataIQ sale is on or after 2025-10-01 (not cut off by the start of the data) and whose\non-sale rush (the day with the most tickets in the 28 days after the first sale) has at least 20 tickets.\nIndex: same cells (show x section x marketplace) as in three_artists_sections.py: ticket-weighted log price in week w\nminus the cell's week-0 mean, per show; a show-week counts when it rests on at least 5 matched sales.\nWeek w is counted only when the whole week ends by 2026-11-12 (sales reported late). Secondary, labelled: tour\non-sales (the artist has at least 10 shows whose rush days fall within 7 days of each other), as Ella's tour is.",
+ "shows_with_rush": 891,
+ "artists": 189,
+ "all": {
+  "week1": {
+   "shows": 520,
+   "artists": 109,
+   "median_pct": 0.7,
+   "quartiles_pct": [
+    -6.7,
+    8.7
+   ],
+   "share_up": 0.54
+  },
+  "week2": {
+   "shows": 433,
+   "artists": 85,
+   "median_pct": 0.9,
+   "quartiles_pct": [
+    -8.6,
+    10.6
+   ],
+   "share_up": 0.513
+  },
+  "week4": {
+   "shows": 326,
+   "artists": 71,
+   "median_pct": -0.2,
+   "quartiles_pct": [
+    -12.2,
+    13.2
+   ],
+   "share_up": 0.488
+  },
+  "week8": {
+   "shows": 151,
+   "artists": 40,
+   "median_pct": 0.9,
+   "quartiles_pct": [
+    -11.1,
+    17.1
+   ],
+   "share_up": 0.523
+  }
+ },
+ "tour_on_sales": {
+  "week1": {
+   "shows": 320,
+   "artists": 19,
+   "median_pct": 0.1,
+   "quartiles_pct": [
+    -7.2,
+    7.0
+   ],
+   "share_up": 0.503
+  },
+  "week2": {
+   "shows": 284,
+   "artists": 18,
+   "median_pct": 0.6,
+   "quartiles_pct": [
+    -8.2,
+    8.3
+   ],
+   "share_up": 0.504
+  },
+  "week4": {
+   "shows": 207,
+   "artists": 16,
+   "median_pct": -0.4,
+   "quartiles_pct": [
+    -12.3,
+    10.7
+   ],
+   "share_up": 0.464
+  },
+  "week8": {
+   "shows": 100,
+   "artists": 12,
+   "median_pct": 0.8,
+   "quartiles_pct": [
+    -12.3,
+    14.0
+   ],
+   "share_up": 0.52
+  }
+ }
+}

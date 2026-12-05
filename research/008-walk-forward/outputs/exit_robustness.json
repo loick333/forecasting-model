@@ -1,0 +1,32 @@
+{
+ "all": {
+  "positions": 77,
+  "measured": 50,
+  "rule_median_net_pct": 8.74,
+  "rule_mean_net_pct": 19.1,
+  "fixed_1w_median_net_pct": 2.98,
+  "fixed_1w_mean_net_pct": 7.76,
+  "market_same_dates_rule_mean_pct": -3.17,
+  "market_same_dates_1w_mean_pct": -1.2,
+  "excess_rule_mean_pct": 23.13,
+  "excess_1w_mean_pct": 13.91,
+  "excess_rule_median_pct": 20.17,
+  "excess_1w_median_pct": 12.53,
+  "unmeasured_1w_net_mean_pct": 5.63
+ },
+ "non_overlapping": {
+  "positions": 74,
+  "measured": 47,
+  "rule_median_net_pct": 8.69,
+  "rule_mean_net_pct": 19.42,
+  "fixed_1w_median_net_pct": 2.44,
+  "fixed_1w_mean_net_pct": 7.74,
+  "market_same_dates_rule_mean_pct": -3.03,
+  "market_same_dates_1w_mean_pct": -1.12,
+  "excess_rule_mean_pct": 23.02,
+  "excess_1w_mean_pct": 13.71,
+  "excess_rule_median_pct": 20.01,
+  "excess_1w_median_pct": 10.62,
+  "unmeasured_1w_net_mean_pct": 5.63
+ }
+}

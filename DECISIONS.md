@@ -514,3 +514,50 @@ What happened: a background runner I stopped through the tool kept running after
 Evidence: `data/raw/dataiq-2026-12-05/calls.jsonl` (time stamps, duplicate keys).
 Reversible: n/a.
 Loick review: required (the rate breach should be mentioned if the owner talks to Automatiq)
+
+### D-057 | 2026-12-05 | The target becomes the actual sale price, same seats (Loick)
+Decision: a second study (007) predicts the change in **what tickets actually sell for**, from DataIQ's sales table, compared within the same seats (show x section x marketplace), instead of the Vivid median ask. Loick also asked for sections to enter the forecast "like real estate": which sections are in demand and which rise most.
+- **Why:** asks are not sales (D-055); ask changes pass through to sale prices only about halfway (006 Part A). The sales table has 689,825 sales with section and zone up to the cutoff.
+- **Correction recorded:** I first quoted 24 usable weeks for this target. With the fair rules (same section, only sales already reported at the origin, after-windows at least 18 days old at the cutoff) it is 14 at 1 week (all artists) and about 4 in the fresh confirmation half; 1,219 show-origin rows in K2 at 1 week.
+- **Split:** draw 3 (seed 20261206); artists already studied go to X2 only; fresh artists are split into X2 and K2.
+- **Plan:** `research/007-sales-target/PLAN.md`, committed before any test.
+Evidence: Loick's messages of 2026-12-05.
+Reversible: yes.
+Loick review: given (the target and the section idea); the signal list awaits his look
+
+### D-058 | 2026-12-05 | 007: 1 day and 1 week only; Stage 4 departures for point in time (Loick, Claude)
+Decision:
+1. **Horizons (Loick):** positions are held for a day or a week, never a month. Only 1 day and 1 week are modelled. The 1-day sale-price target compares sales on day t with the past week (at least 3 matched sales each side). The 14- and 28-day results stay in the record (PLAN amendment 2).
+2. **Neutralizing on the universe (Claude, before any model result):** features are neutralized against every show that has the signal on that date, not only rows that later had a target. Which shows have a target depends on their future sales, so using only those rows would leak the future into the feature.
+3. **Expanding standardization:** each feature is divided by its standard deviation over dates up to t, not over the whole sample, so it is point in time.
+4. **Z3 enters raw** (log units): it is already a difference from comparables, and neutralizing it would need every section's comparables on every date.
+5. **Section model:** shows with a single matched section are left out of the Stage 5 section model, because their "section minus show" is zero by construction (007 robustness, E-1141 to E-1144).
+Evidence: Loick's message of 2026-12-05; `research/007-sales-target/PLAN.md` (commit a5b1c24).
+Reversible: yes.
+Loick review: given for item 1; items 2 to 5 for his information
+
+### D-059 | 2026-12-05 | Refresh pull for the three artists; their data after the cutoff is for viewing only (Loick)
+Decision: Loick approved a **refresh pull of DataIQ for the Eagles, P!NK and Ella Langley** (their events, daily history and sales; no live listings), **capped at 150 read calls**, in its own folder `data/raw/dataiq-refresh-2026-12-05/`, with the D-053 rules (read-only, at least 3.1 seconds between calls, an honest client name, every call logged, stop on 402/403/429, one runner at a time).
+- **Use:** their sales and history after 2026-11-29 (Ella's on-sale started on 2026-12-04) may be **shown, to understand the pattern**, and are **never used for estimation**. The forward-test predictions were committed before this pull (commit 08d58bb). HO-001 is unaffected: no model is fitted or scored on these rows here.
+- **Open:** the owner's Q-012 questions (price, limits, terms, sharing) are still unanswered. Loick takes the decision for this small pull.
+Evidence: Loick's message of 2026-12-05.
+Reversible: yes.
+Loick review: given
+
+### D-060 | 2026-12-05 | G5 signed; Stage 6 tests the parametric models plus one ML challenger (Loick)
+Decision: Loick signed **gate G5** for the 007 in-sample models (every kept sign stable in 100% of expanding and rolling windows; at most 12 regressors). **Stage 6** runs on the six parametric models (show level at 1 day and 1 week, OLS and logit; section level at 1 day and 1 week) **plus one machine-learning challenger** (gradient-boosted trees) against the three programme benchmarks (no change, lifecycle curve, autoregressive). The challenger is pre-registered in the Stage 6 plan before any result; with more than 3 competing models, Hansen's test for superior predictive ability is run as the programme requires.
+- **Why the challenger:** Loick wants to know whether ML adds anything, and the UI another agent is building may show both. It is judged on exactly the same walk-forward rows.
+- **Holdout:** HO-001 stays locked until Loick opens it (G6).
+Evidence: Loick's answer of 2026-12-05.
+Reversible: yes.
+Loick review: given
+
+### D-061 | 2026-12-05 | Second read-only company snapshot (2026-12-05); holdout boundary unchanged (Loick)
+Decision: Loick opened the Cloudflare tunnel and logged in; the read-only Stage 1 pull ran (`src.pull 2026-12-05`, session read-only, user `research_loick_ro`). `verify_snapshot`: 0 failures. Manifest `docs/snapshots/2026-12-05.md`; data dictionary regenerated.
+- **What changed:** AQ listings 153,063 to 328,984; listing changes 257,068 to 1,028,316; AQ events 1,532 to 1,821; events 39,229 to 41,814. No coverage drop in `qc_facts.json`; email scan unchanged. Tests: 23 passed.
+- **Split:** draws 1 and 2 reproduce. 24 newly priced performers stay unassigned: `split.py` has no seed for a draw 3 of the company-panel split (the name "draw 3" is already used by the DataIQ split of 007). They only have data after the cutoff, so they belong to HO-001 anyway; a seed is set if a later study needs them.
+- **Holdout:** HO-001 boundary unchanged (2026-11-29). Rows after it in this snapshot are holdout data and are not used to estimate or score anything until Loick opens G6.
+- **Noted for the next plan:** AQ listings carry `in_hand_date`, `stock_type` and `instant`. 92% of listings have an in-hand date after they were first seen, so `in_hand_date` alone is not a clean spec-selling flag.
+Evidence: tunnel and login by Loick on 2026-12-05; verify output.
+Reversible: yes (the snapshot is dated and immutable; nothing downstream changed).
+Loick review: pending

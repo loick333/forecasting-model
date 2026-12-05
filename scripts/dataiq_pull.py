@@ -5,7 +5,7 @@ at least MIN_GAP seconds between calls (the terms ban refreshing more than once 
 hard cap of CAP calls across all runs (counted from the call log); stop on 401/402/403/429 or repeated 5xx;
 raw pages saved unchanged and gzipped; the API key is read from .env and never printed or logged.
 
-Usage:  python scripts/dataiq_pull.py probe | artists | catalogue | history   (each phase is resumable)
+Usage:  python scripts/dataiq_pull.py probe | artists | catalogue | history | refresh (with DATAIQ_OUT, DATAIQ_CAP)   (each phase is resumable)
 Output: data/raw/dataiq-2026-12-05/  (git-ignored; never edited after writing)
 """
 import gzip
@@ -15,13 +15,14 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import os
 from pathlib import Path
 
 BASE = "https://api.dataiq.automatiq.com"
-OUT = Path("data/raw/dataiq-2026-12-05")
+OUT = Path(os.environ.get("DATAIQ_OUT", "data/raw/dataiq-2026-12-05"))  # refresh pulls use their own folder (D-059)
 PAGES = OUT / "pages"
 LOG = OUT / "calls.jsonl"
-CAP = 3000
+CAP = int(os.environ.get("DATAIQ_CAP", "3000"))  # per folder; the refresh of D-059 runs with 150
 MIN_GAP = 3.1
 UA = "ForecastingResearchClient/1.0 (internal research; read-only)"
 HEADERS_KEPT = ("retry-after", "x-ratelimit-limit", "x-ratelimit-remaining", "x-ratelimit-reset", "ratelimit-limit",
@@ -146,7 +147,7 @@ def probe():
     print("country-only count check done; calls so far:", calls_made())
 
 
-def artists():
+def artists(live: bool = True):
     for name in ("Eagles", "P!nk", "Pink", "Ella Langley"):
         if any(f.name.endswith(".json.gz") for f in PAGES.glob(f"*_artist_{re.sub('[^a-z]', '', name.lower())}_off*")):
             continue
@@ -162,7 +163,7 @@ def artists():
     print("core events:", len(core), Counter(v["primary_performer"] for v in core.values()), "| all returned:", len(ev))
     ids = list(core)
     hist_sales(ids, "core")
-    for i in ids:  # live listings: one call per event, time-stamped by the call log
+    for i in (ids if live else []):  # live listings: one call per event, time-stamped by the call log
         if not list(PAGES.glob(f"*_core_live_{i}.json.gz")):
             call("GET", "/v1/listings", f"core_live_{i}", params={"id": i})
     print("artists phase done; calls:", calls_made())
@@ -225,6 +226,7 @@ if __name__ == "__main__":
         print("STOPPED: another pull holds", lock); sys.exit(3)
     atexit.register(lambda: lock.unlink(missing_ok=True))
     try:
-        {"probe": probe, "artists": artists, "catalogue": catalogue, "history": history}[sys.argv[1]]()
+        {"probe": probe, "artists": artists, "catalogue": catalogue, "history": history,
+         "refresh": lambda: artists(live=False)}[sys.argv[1]]()  # refresh: the three artists' events, history and sales (D-059)
     except StopPull as e:
         print("STOPPED:", e); sys.exit(2)

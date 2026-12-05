@@ -1,0 +1,109 @@
+{
+ "inputs": {
+  "h1": [
+   "P19",
+   "Z3"
+  ],
+  "h7": [
+   "R1",
+   "R5",
+   "P19",
+   "Z3"
+  ]
+ },
+ "universe_rows": 275419,
+ "universe_shows": 7769,
+ "truncation": {
+  "2026-10-15": {
+   "origins": 375,
+   "rows": 169525,
+   "same_rows": true,
+   "signals_equal": true,
+   "features_equal": true
+  },
+  "2026-11-10": {
+   "origins": 401,
+   "rows": 270802,
+   "same_rows": true,
+   "signals_equal": true,
+   "features_equal": true
+  }
+ },
+ "h1": {
+  "features": [
+   "P19_R"
+  ],
+  "rows": 12904,
+  "missing_share": {
+   "P19_R": 0.146
+  },
+  "vif": {
+   "rows": 12904,
+   "vif": {
+    "P19_R": 1.004,
+    "miss_P19_R": 1.01
+   }
+  }
+ },
+ "h7": {
+  "features": [
+   "R1_R",
+   "R5_R",
+   "P19_R"
+  ],
+  "rows": 3919,
+  "missing_share": {
+   "R1_R": 0.569,
+   "R5_R": 0.29,
+   "P19_R": 0.11
+  },
+  "vif": {
+   "rows": 3919,
+   "vif": {
+    "R1_R": 1.002,
+    "R5_R": 1.022,
+    "P19_R": 1.002,
+    "miss_R1_R": 1.383,
+    "miss_R5_R": 1.872,
+    "miss_P19_R": 1.453
+   }
+  }
+ },
+ "section_h7": {
+  "feature": "Z3_raw (log units)",
+  "rows": 5686,
+  "missing_share": 0.647
+ },
+ "embargo": {
+  "T": "2026-09-30",
+  "rows_allowed": 1375,
+  "max_day_t_allowed": "2026-09-28"
+ },
+ "catalogue": {
+  "P19_R": {
+   "signal": "P19",
+   "stage3": "passed at 1 day and 1 week",
+   "form": "residual on days-to-show buckets within date (universe), expanding z-score"
+  },
+  "R1_R": {
+   "signal": "R1",
+   "stage3": "passed at 1 week",
+   "form": "residual on days-to-show buckets within date (universe), expanding z-score"
+  },
+  "R5_R": {
+   "signal": "R5",
+   "stage3": "passed at 1 week",
+   "form": "residual on days-to-show buckets within date (universe), expanding z-score"
+  },
+  "Z3_raw": {
+   "signal": "Z3",
+   "stage3": "passed at 1 week (provisional)",
+   "form": "raw, log units"
+  }
+ },
+ "g4": {
+  "truncation": true,
+  "embargo": true,
+  "vif_max": 1.872
+ }
+}
