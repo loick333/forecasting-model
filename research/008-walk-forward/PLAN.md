@@ -61,3 +61,22 @@ For section models, the benchmark is y_rel = 0 (the section moves with its show)
 - Seven test months of one year of market conditions; results are reported by month as well as pooled.
 - Rows exist only where a target exists (shows with enough sales in both windows), as in every stage.
 - The ML inputs include signals that failed Stage 3, so the ML model has had a look at more of the same data; it is still never fitted on a test month.
+
+## Amendment 1 (2026-12-05, written before any result): every-day origins and an exit rule
+**Why.** The 1-week trades of Part A were all on Mondays (1-week rows exist only on Mondays, to avoid counting overlapping outcomes as separate evidence). Loick asked whether Monday was a lucky choice, and when to sell. Both tests use the development window only (origins to 2026-11-29; outcomes end by 2026-11-12). The holdout stays locked. **Trials:** E-1195 to E-1200.
+
+### Part C. The 1-week formula on every day of the week
+- **Rows.** The 1-week target of 007, recomputed for **every origin day**, not only Mondays: sales knowable before t in [t - 7, t) against all sales in [t, t + 7), same sections and marketplaces, at least 5 matched sales each side, t + 7 at most 2026-11-12, at least 7 days to the show. Inputs from the same signal universe and Stage 4 form (`show_universe.parquet`, neutralized within date, expanding z-score). Check: the Monday rows must equal the Part A rows.
+- **Models are the ones tested in Part A, unchanged.** In each monthly fold, A2, B and the three benchmarks are fitted **on Monday rows only** (exactly as in Part A, same embargo), then predict every day of the test month. Nothing is refitted on the new days.
+- **Scores.** MSE of A2 against no change, lifecycle and autoregressive; Brier of B against no change. Diebold-Mariano on the daily series of loss differences with Newey-West, **6 lags** (consecutive days share 6 of 7 outcome days), and the week-block bootstrap win share. Same verdict rule as Part A. Trials E-1195 to E-1198.
+- **Reported by weekday:** MSE gain and number of trade signals per weekday (descriptive).
+- **Trades counted once per show.** A position opens the first day a show's prediction exceeds log 1.075; it is held 7 days, its result is that row's outcome minus 7.5%; the show can open a new position only after the first is closed. Reported: positions, shows, artists, share beating 7.5%, median and mean net, by month and weekday, beside the 25 Monday trades.
+
+### Part D. An exit rule
+- **Positions:** the entries of Part C.
+- **Return of a holding** from entry day t0 to exit day t1: the same-seats change from sales in [t0 - 7, t0) (knowable at t0) to sales in [t1 - 7, t1), at least 5 matched sales each side, minus 7.5% once. (A 7-day holding gives exactly the Part C outcome.)
+- **Rule.** Checks happen every 7 days from t0 + 7. At a check day c, the position is held another 7 days if A2's predicted change for that show at c is above a threshold, and sold at c otherwise. The prediction at c comes from the fold model of c's month (fitted only on Monday rows with outcomes realized before that month), using the show's inputs at c from the signal universe (a show with no input that day gets the missing-input prediction).
+- **Thresholds:** 0 (primary: once the fees are paid, holding costs only interest; under either reading of Q-014 the weekly cost is at most about 0.02% if annual, or nothing extra if per holding) and +1% per week (sensitivity). Trials E-1199 and E-1200.
+- **Forced sale:** at the last check day at least 7 days before the show, or the last check day whose window ends by 2026-11-12. Positions forced out by the data end are reported separately.
+- **Compared against** a fixed one-week hold on the same entries. Reported: mean and median net return, share positive, days held, and the mean paired difference (rule minus one week) with a 2,000-resample week-block bootstrap (blocks by entry week): the rule "helps" if the mean difference is positive with a win share of at least 0.90. Holdings whose exit window has too few sales to measure are counted and reported, not dropped silently.
+- **Caveat written in advance:** positions are few (Part A had 25), so this test has little power; it decides whether an exit rule goes into paper trading, not whether it works.
