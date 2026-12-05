@@ -76,3 +76,68 @@ On K2 the samples are small (upper: 12 artists).
 - **Thin confirmation half:** about 27 Mondays and 52 to 85 artists at 1 week. R1 sits exactly on the 30-artist minimum.
 - **Mostly early and middle life:** the pull covers shows dated after 2026-11-30, so the data shows their early and middle life, rarely the last weeks.
 - **Implementation detail not in the plan:** the Driscoll-Kraay lag for the 28-day horizon (absent from 004) was set to 4, one per overlapping week, as 14 days uses 2.
+
+---
+
+# Amendment 2: 1 day and 1 week, Stages 4 and 5 (2026-12-05)
+Loick holds positions for a day or a week, so only those horizons go forward (D-058). The 14- and 28-day results above stay as a record.
+
+## The 1-day test (K2, E-1145 to E-1168)
+- **The target:** what buyers pay on day t against the past week, same seats, at least 3 matched sales each side.
+- **The data:** 2,319 show-days from 106 fresh artists.
+- **Two signals pass:**
+  - **P19:** sales running above the cheapest ask fall back the next day, -1.8 points per SD (t -2.5, adjusted p 0.07).
+  - **Z3:** a section priced above its comparables falls back relative to its show, -1.0 point per SD (t -2.4, adjusted p 0.09).
+- **P18 fails again by rule:** a rising cheapest ask, followed by rising sale prices the next day (+3.1 points per SD, t 4.8). Again the opposite of the registered direction.
+- **The rest:** R1 to R6 are not significant after adjustment.
+
+## Stage 4 (G4 passes, automated)
+| Horizon | Features | Missing (filled with 0, plus a flag) |
+|---|---|---|
+| 1 day | P19_R | 15% |
+| 1 week | R1_R, R5_R, P19_R | 57%, 29%, 11% |
+| Both (section) | Z3, raw | 65% |
+
+- **Form:** each show-level feature is neutralized within the day against every show known that day (7,769 shows, 275,419 show-days), then divided by its standard deviation up to that day (D-058).
+- **G4 checks:**
+  - **Point in time:** rebuilding everything from data cut at 15 Oct and 10 Nov gives identical signals and features on 169,525 and 270,802 rows.
+  - **Embargo:** passes.
+  - **VIF:** at most 1.9.
+
+## Stage 5: in-sample models (development data, both halves)
+| Model | Kept | Effect per SD | t | R-squared (lifecycle only) | Sign stable in windows |
+|---|---|---|---|---|---|
+| Show, 1 day | P19 | -1.8 points | -5.5 | 2.7% (0.2%) | 100% expanding, 100% rolling |
+| Show, 1 week | R5, P19 (R1 dropped by BIC) | -2.3, -1.5 points | -6.6, -4.0 | 8.3% (0.4%) | 100%, 100% |
+| Section vs show, 1 day | Z3 | 10% above comparables: -1.6 points | -4.9 | 0.7% | 100%, 100% |
+| Section vs show, 1 week | Z3 | 10% above comparables: -1.3 points | -5.6 | 0.9% | 100%, 100% |
+
+**Model B (logit), chance of beating the 7.5% hurdle, per SD:**
+- 1 week: R5 -7.4 points, P19 -4.3 points.
+- 1 day: P19 -3.2 points.
+
+**Gate G5 (supervised, Loick):**
+- every kept sign is the same in 100% of windows;
+- at most 12 inputs (bucket dummies plus at most 3 features and their flags).
+- **Diagnostics:**
+  - Residuals are heteroskedastic (errors are clustered by artist, so inference allows for it).
+  - Residuals at 1 day are correlated within a show (0.38) because consecutive days share most of the before-week. The artist clusters cover this.
+  - At 1 week, the cross-sectional mean of y doesn't reject a unit root (p 0.12, only 39 origins). At 1 day it does (p < 0.001).
+
+## Can it pay? (in sample, optimistic)
+| | 1 day | 1 week |
+|---|---|---|
+| Mean IC of the fitted value | 0.16 (positive in 15 of 15 weeks) | 0.33 (18 of 18) |
+| Top fifth of shows by the model: mean change | +2.6% | +4.0% |
+| Bottom fifth | -3.8% | -6.8% |
+| Share beating the 7.5% hurdle: top fifth / all shows | 25% / 21% | 30% / 20% |
+| Median top-fifth trade after 7.5% | -6.3% | -4.7% |
+| Shows where the model itself expects more than 7.5% | 5 (3 beat the hurdle) | 9 (4 beat it) |
+
+**Reading:** the model ranks shows well and is stable. But the typical move is a few percent, so after 7.5% the median trade still loses. The models are best read as **what not to hold**: the bottom fifth falls 4% to 7%.
+
+Two things could change the economics; both are later questions:
+- **Buying cheaper.** These are sale-to-sale changes, while we buy at an ask.
+- **Trading only the rare large predictions.** Too few in sample to judge.
+
+The honest test is Stage 6 (walk-forward, then HO-001).

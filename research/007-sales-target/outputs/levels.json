@@ -1,4 +1,41 @@
 {
+ "K/h1": {
+  "floor/GA": {
+   "rows": 1234,
+   "artists": 68,
+   "mean_pct": -0.18,
+   "median_pct": 0.0,
+   "share_beating_show": 0.191
+  },
+  "lower": {
+   "rows": 133,
+   "artists": 24,
+   "mean_pct": 0.11,
+   "median_pct": 0.0,
+   "share_beating_show": 0.474
+  },
+  "middle": {
+   "rows": 92,
+   "artists": 12,
+   "mean_pct": 1.73,
+   "median_pct": 1.53,
+   "share_beating_show": 0.522
+  },
+  "other": {
+   "rows": 77,
+   "artists": 25,
+   "mean_pct": 0.11,
+   "median_pct": 0.0,
+   "share_beating_show": 0.247
+  },
+  "upper": {
+   "rows": 70,
+   "artists": 10,
+   "mean_pct": 1.68,
+   "median_pct": 1.83,
+   "share_beating_show": 0.557
+  }
+ },
  "K/h7": {
   "floor/GA": {
    "rows": 414,
@@ -108,6 +145,43 @@
    "mean_pct": 1.22,
    "median_pct": 2.22,
    "share_beating_show": 0.632
+  }
+ },
+ "X/h1": {
+  "floor/GA": {
+   "rows": 2871,
+   "artists": 121,
+   "mean_pct": 0.3,
+   "median_pct": 0.0,
+   "share_beating_show": 0.252
+  },
+  "lower": {
+   "rows": 1485,
+   "artists": 57,
+   "mean_pct": 0.21,
+   "median_pct": 0.0,
+   "share_beating_show": 0.487
+  },
+  "middle": {
+   "rows": 778,
+   "artists": 51,
+   "mean_pct": 0.35,
+   "median_pct": 0.47,
+   "share_beating_show": 0.521
+  },
+  "other": {
+   "rows": 714,
+   "artists": 54,
+   "mean_pct": -0.04,
+   "median_pct": 0.0,
+   "share_beating_show": 0.429
+  },
+  "upper": {
+   "rows": 2206,
+   "artists": 39,
+   "mean_pct": -0.82,
+   "median_pct": -0.06,
+   "share_beating_show": 0.49
   }
  },
  "X/h7": {

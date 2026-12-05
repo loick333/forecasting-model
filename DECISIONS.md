@@ -524,3 +524,14 @@ Decision: a second study (007) predicts the change in **what tickets actually se
 Evidence: Loick's messages of 2026-12-05.
 Reversible: yes.
 Loick review: given (the target and the section idea); the signal list awaits his look
+
+### D-058 | 2026-12-05 | 007: 1 day and 1 week only; Stage 4 departures for point in time (Loick, Claude)
+Decision:
+1. **Horizons (Loick):** positions are held for a day or a week, never a month. Only 1 day and 1 week are modelled. The 1-day sale-price target compares sales on day t with the past week (at least 3 matched sales each side). The 14- and 28-day results stay in the record (PLAN amendment 2).
+2. **Neutralizing on the universe (Claude, before any model result):** features are neutralized against every show that has the signal on that date, not only rows that later had a target. Which shows have a target depends on their future sales, so using only those rows would leak the future into the feature.
+3. **Expanding standardization:** each feature is divided by its standard deviation over dates up to t, not over the whole sample, so it is point in time.
+4. **Z3 enters raw** (log units): it is already a difference from comparables, and neutralizing it would need every section's comparables on every date.
+5. **Section model:** shows with a single matched section are left out of the Stage 5 section model, because their "section minus show" is zero by construction (007 robustness, E-1141 to E-1144).
+Evidence: Loick's message of 2026-12-05; `research/007-sales-target/PLAN.md` (commit a5b1c24).
+Reversible: yes.
+Loick review: given for item 1; items 2 to 5 for his information

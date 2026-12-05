@@ -1,0 +1,10 @@
+{
+ "trials": "E-1145 to E-1168",
+ "family": 12,
+ "passes": [
+  "P19",
+  "Z3"
+ ],
+ "rows_K": 2319,
+ "artists_K": 106
+}

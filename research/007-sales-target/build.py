@@ -21,7 +21,7 @@ RAW = Path("data/raw/2026-11-29")
 DER = Path("data/derived/007"); DER.mkdir(parents=True, exist_ok=True)
 OUT = Path("research/007-sales-target/outputs"); OUT.mkdir(parents=True, exist_ok=True)
 SPLIT = Path("research/007-sales-target/sample_split_v2.csv")
-HS = (7, 14, 28)
+HS = (1, 7, 14, 28)  # 1 day: daily origins (amendment 2); 7, 14, 28: Mondays
 FIRST_ORIGIN, LAST_END = pd.Timestamp("2025-10-06"), pd.Timestamp("2026-11-12")
 CELL = ["event_id", "section", "exchange"]
 DAY = pd.Timedelta(days=1)
@@ -74,6 +74,30 @@ def comps(Pt: pd.DataFrame) -> pd.Series:
     return out
 
 
+def show_signals(K: pd.DataFrame, H: pd.DataFrame, t: pd.Timestamp) -> pd.DataFrame:
+    """R1-R6, P18, P19 at origin t for every show with a knowable sale in [t - 7, t). K: sales inserted before t."""
+    win = lambda df, a, b: df[(df["d"] >= t + a * DAY) & (df["d"] < t + b * DAY)]
+    Bk = win(K, -7, 0)
+    r1 = change(win(K, -21, -14), Bk, ["event_id"], 5).rename("R1")
+    tix7 = Bk.groupby("event_id")["q"].sum()
+    tix14 = win(K, -14, -7).groupby("event_id")["q"].sum()
+    g7 = Bk.groupby("event_id")["price_per_ticket"]
+    n7 = g7.size()
+    q10 = g7.quantile(0.1).where(n7 >= 5)
+    med = g7.median().where(n7 >= 5)
+    idx = tix7.index
+    h1 = H.reindex(pd.MultiIndex.from_product([idx, [t - DAY]])).droplevel(1)
+    h8 = H.reindex(pd.MultiIndex.from_product([idx, [t - 8 * DAY]])).droplevel(1)
+    S = pd.DataFrame({"R2": np.log1p(tix7)}, index=idx)
+    S["R6"] = S["R2"] - np.log1p(tix14.reindex(idx).fillna(0))
+    S["R3"] = np.log1p(h1["sg_qty"]) - np.log1p(tix7)
+    S["R4"] = np.log(q10) - np.log(h1["sg_get_in"])
+    S["R5"] = np.log1p(h1["sg_qty"]) - np.log1p(h8["sg_qty"])
+    S["P18"] = np.log(h1["sg_get_in"]) - np.log(h8["sg_get_in"])
+    S["P19"] = np.log(med) - np.log(h1["sg_get_in"])
+    return S.join(r1)
+
+
 def load():
     e = dataiq.events().set_index("id")
     split = pd.read_csv(SPLIT).set_index("unit")["sample"]
@@ -97,31 +121,16 @@ def main() -> None:
     e, s, H = load()
     zone_lvl = s.groupby(["event_id", "section"])["zone"].agg(lambda z: z.mode().iat[0]).map(level)
     shows, secs = [], []
-    for t in pd.date_range(FIRST_ORIGIN, LAST_END - pd.Timedelta(days=min(HS)), freq="W-MON"):
+    for t in pd.date_range(FIRST_ORIGIN, LAST_END - DAY, freq="D"):
+        hs_t = [hz for hz in HS if hz == 1 or t.dayofweek == 0]
         K = s[s["ins"] < t]
         win = lambda df, a, b: df[(df["d"] >= t + a * DAY) & (df["d"] < t + b * DAY)]
         Bk = win(K, -7, 0)
         if Bk.empty:
             continue
         # show-level signals at t
-        r1 = change(win(K, -21, -14), Bk, ["event_id"], 5).rename("R1")
-        tix7 = Bk.groupby("event_id")["q"].sum()
-        tix14 = win(K, -14, -7).groupby("event_id")["q"].sum()
-        g7 = Bk.groupby("event_id")["price_per_ticket"]
-        n7 = g7.size()
-        q10 = g7.quantile(0.1).where(n7 >= 5)
-        med = g7.median().where(n7 >= 5)
-        idx = tix7.index
-        h1 = H.reindex(pd.MultiIndex.from_product([idx, [t - DAY]])).droplevel(1)
-        h8 = H.reindex(pd.MultiIndex.from_product([idx, [t - 8 * DAY]])).droplevel(1)
-        S = pd.DataFrame({"R2": np.log1p(tix7)}, index=idx)
-        S["R6"] = S["R2"] - np.log1p(tix14.reindex(idx).fillna(0))
-        S["R3"] = np.log1p(h1["sg_qty"]) - np.log1p(tix7)
-        S["R4"] = np.log(q10) - np.log(h1["sg_get_in"])
-        S["R5"] = np.log1p(h1["sg_qty"]) - np.log1p(h8["sg_qty"])
-        S["P18"] = np.log(h1["sg_get_in"]) - np.log(h8["sg_get_in"])
-        S["P19"] = np.log(med) - np.log(h1["sg_get_in"])
-        S = S.join(r1)
+        S = show_signals(K, H, t)
+        r1 = S["R1"].dropna()
         # section-level inputs at t
         K14, Kold = win(K, -14, 0), K[K["d"] < t - 14 * DAY]
         old_tot = Kold.groupby("event_id")["q"].sum()
@@ -132,11 +141,11 @@ def main() -> None:
         Pt = K28.groupby(["event_id", "section"]).agg(lp=("lp", "mean"), venue=("venue", "first"), unit=("unit", "first"))
         Pt["P"] = Pt["lp"] - Pt.index.get_level_values(0).map(K28.groupby("event_id")["lp"].mean())
         Pt = Pt.reset_index()
-        for hz in HS:
+        for hz in hs_t:
             if t + hz * DAY > LAST_END:
                 continue
-            E = win(s, hz - 7, hz)
-            y = change(Bk, E, ["event_id"], 5).rename("y")
+            E = win(s, 0, 1) if hz == 1 else win(s, hz - 7, hz)
+            y = change(Bk, E, ["event_id"], 3 if hz == 1 else 5).rename("y")
             if y.empty:
                 continue
             shows.append(y.to_frame().join(S).assign(day=t, h=hz).reset_index())
