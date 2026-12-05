@@ -38,6 +38,16 @@ All signals use only sales inserted before 00:00 Toronto on t and the DataIQ his
 | R5 | Listing change | log(1 + SeatGeek tickets listed, row t - 1) minus log(1 + listed, row t - 8) | - | Shrinking inventory |
 | R6 | Absorption acceleration | log(1 + tickets sold in [t - 7, t)) minus log(1 + tickets sold in [t - 14, t - 7)) | + | Demand picking up |
 
+### Amendment 1 (2026-12-05, before any test ran): the signals that passed G3, carried over where the new data allows (Loick)
+| ID | Carried from | Formula at origin t | Expected sign | Note |
+|---|---|---|---|---|
+| P18 | S18 past price change | log(SeatGeek cheapest ask, row t - 1) minus log(SeatGeek cheapest ask, row t - 8) | - (as registered: overreaction, then reversal) | the ask, on SeatGeek, not the Vivid median |
+| P19 | S19 middle-to-cheapest spread | log(median sale price in [t - 7, t)) minus log(SeatGeek cheapest ask, row t - 1); at least 5 sales | ? (as registered) | DataIQ has no median ask; the median sale stands in |
+| P02 | S02 Spotify listener growth | 4-week log growth of Spotify monthly listeners, lagged 7 days (`src/signals.py`), matched by normalized name | + | **X2 only, not tested on K2:** only 174 of 2,947 DataIQ artists have Spotify data, all of them already studied |
+
+- **Not carried:** the drivers dS06 and dS03 describe changes during the same week as the outcome, so they cannot predict ahead. The rejected signals are not retested on this target (each extra test lowers the power of the others).
+- **The family** becomes 12 tests at 7 days (R1 to R6, P18, P19, Z1 to Z4).
+
 ## Part 2. Section-level signals: which sections will rise more than the show?
 - **Unit:** show x section x origin.
 - **Target y_rel:** the section's own change (its marketplace cells, same estimator; at least 3 matched sales in each window) minus the show's y at the same horizon. A positive y_rel means "this section beat its show".
@@ -55,7 +65,7 @@ All signals use only sales inserted before 00:00 Toronto on t and the DataIQ his
 ## Stages and standards
 - **Stage 2 (X2 only):** mean weekly IC of each signal at 7, 14 and 28 days, as in 003, with t-ratios; Z5 level means.
 - **Stage 3 (K2 only, once):** `one_test` from 004, headline variant (winsorized, standardized; controls: days-to-show bucket and month; tier set to one value, since DataIQ venues have no capacity), errors clustered by artist with Driscoll-Kraay lags as in 004. The "raw" variant is robustness.
-- **Family:** the 10 tests at 7 days (R1 to R6, Z1 to Z4). Benjamini-Hochberg at q = 0.10, as in 004.
+- **Family:** the 12 tests at 7 days (R1 to R6, P18, P19, Z1 to Z4; Amendment 1). Benjamini-Hochberg at q = 0.10, as in 004.
 - **Pass:** significant after BH, with the expected sign, material (at least 0.25 points per SD, or 1 point on the break-even probability) and the raw variant's sign agrees. The |t| at least 3 flag of the data-found standard is reported alongside.
 - **Can't tell:** fewer than 30 artists or 4 weeks of rows (as in 004).
 - **Stage 4:** a passing signal becomes a feature under the 005 rules. The models of Stage 5 then predict this target.
