@@ -588,3 +588,13 @@ Decision: Loick, told beforehand that it counts as looking at HO-001, chose to s
 Evidence: relayed answer of 2026-12-05.
 Reversible: the display yes; the look at HO-001 no.
 Loick review: pending direct confirmation
+
+### D-065 | 2026-12-05 | TRACK shows realized hit rates now (Loick, relayed); supersedes the TRACK part of D-063
+Decision: following D-064 (HO-001 already watched through the paper P&L), Loick chose to show realized outcomes and hit rates on TRACK, not only health checks (relayed by the UI session).
+- **`scripts/outcomes.py`** writes `outcomes.csv` per run: `realized_change_pct` with the same definition as the target and `pred_change_pct`, `realizable` (enough matched sales), `n_sales_after`, window dates, and `status`.
+- **Timing:** written only once the window has closed in the data. It stays "provisional" for 21 days, because about 10% of DataIQ sales arrive more than 18 days late (90th percentile of the recording lag: 18 days; median: 45 minutes). After that, "final".
+- **Labels:** 1w "forward test, frozen-v1 / rule-v1"; 1d "informational".
+- **Holdout:** unchanged from D-064. Nothing in `outcomes.py` feeds an estimate. Any change to frozen-v1, rule-v1 or paper-v2 after seeing outcomes is logged and restarts the forward-test clock.
+Evidence: relayed answer of 2026-12-05.
+Reversible: the display yes; the look no.
+Loick review: pending direct confirmation
