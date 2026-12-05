@@ -89,3 +89,8 @@ You listed three: the UI, live paper trading, and more exploration. I agree with
 - **We need a fresh sample to confirm on.** The confirm half (K2) has been used once. Testing a new family of signals there again is allowed only with a stricter correction for the extra tests. The alternative is to confirm on data after the cutoff, once the holdout is done. Exploration is worth doing, but it does not make money until steps 1 to 5 work. So it comes last.
 
 **The one decision needed now:** may I write the amendment for steps 1 and 2 and run them? Recommended: yes.
+
+## Update (same evening): steps 1 and 2 done
+Results in `research/008-walk-forward/REPORT.md`, section "Amendment 1 results".
+- **Every day (step 1):** the formula still beats all three rules when scored on every day of the week. Counting each show once, there are 77 positions instead of 25; median +3.6% after costs. Friday and Saturday are its weak days.
+- **Exit rule (step 2):** "hold while the predicted next-week change is above 0" beat a fixed one-week hold on the same positions: median +8.7% against +3.0% after costs. The market fell over the same dates, so this is not drift. Big caveats: 27 of 77 holdings couldn't be measured at exit, and 31 were cut short by the end of the data. This makes it a candidate rule for paper trading, not a proven one.
