@@ -535,3 +535,11 @@ Decision:
 Evidence: Loick's message of 2026-12-05; `research/007-sales-target/PLAN.md` (commit a5b1c24).
 Reversible: yes.
 Loick review: given for item 1; items 2 to 5 for his information
+
+### D-059 | 2026-12-05 | Refresh pull for the three artists; their data after the cutoff is for viewing only (Loick)
+Decision: Loick approved a **refresh pull of DataIQ for the Eagles, P!NK and Ella Langley** (their events, daily history and sales; no live listings), **capped at 150 read calls**, in its own folder `data/raw/dataiq-refresh-2026-12-05/`, with the D-053 rules (read-only, at least 3.1 seconds between calls, an honest client name, every call logged, stop on 402/403/429, one runner at a time).
+- **Use:** their sales and history after 2026-11-29 (Ella's on-sale started on 2026-12-04) may be **shown, to understand the pattern**, and are **never used for estimation**. The forward-test predictions were committed before this pull (commit 08d58bb). HO-001 is unaffected: no model is fitted or scored on these rows here.
+- **Open:** the owner's Q-012 questions (price, limits, terms, sharing) are still unanswered. Loick takes the decision for this small pull.
+Evidence: Loick's message of 2026-12-05.
+Reversible: yes.
+Loick review: given
