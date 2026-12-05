@@ -551,3 +551,13 @@ Decision: Loick signed **gate G5** for the 007 in-sample models (every kept sign
 Evidence: Loick's answer of 2026-12-05.
 Reversible: yes.
 Loick review: given
+
+### D-061 | 2026-12-05 | Second read-only company snapshot (2026-12-05); holdout boundary unchanged (Loick)
+Decision: Loick opened the Cloudflare tunnel and logged in; the read-only Stage 1 pull ran (`src.pull 2026-12-05`, session read-only, user `research_loick_ro`). `verify_snapshot`: 0 failures. Manifest `docs/snapshots/2026-12-05.md`; data dictionary regenerated.
+- **What changed:** AQ listings 153,063 to 328,984; listing changes 257,068 to 1,028,316; AQ events 1,532 to 1,821; events 39,229 to 41,814. No coverage drop in `qc_facts.json`; email scan unchanged. Tests: 23 passed.
+- **Split:** draws 1 and 2 reproduce. 24 newly priced performers stay unassigned: `split.py` has no seed for a draw 3 of the company-panel split (the name "draw 3" is already used by the DataIQ split of 007). They only have data after the cutoff, so they belong to HO-001 anyway; a seed is set if a later study needs them.
+- **Holdout:** HO-001 boundary unchanged (2026-11-29). Rows after it in this snapshot are holdout data and are not used to estimate or score anything until Loick opens G6.
+- **Noted for the next plan:** AQ listings carry `in_hand_date`, `stock_type` and `instant`. 92% of listings have an in-hand date after they were first seen, so `in_hand_date` alone is not a clean spec-selling flag.
+Evidence: tunnel and login by Loick on 2026-12-05; verify output.
+Reversible: yes (the snapshot is dated and immutable; nothing downstream changed).
+Loick review: pending
