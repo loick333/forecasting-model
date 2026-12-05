@@ -12,6 +12,22 @@
 - linking measured;
 - governance blockers listed.
 
+**v0.3 (same day): the contract as built supersedes section 5.** The research session built it at `research/007-sales-target` 03ae9d0:
+- **Code:** `src/rules.py` (rule-v1, 7 tests), `src/frozen.py` + `models/frozen_v1.json`, `src/links.py`, `scripts/score_daily.py`.
+- **Dry run:** `data/derived/ui-dryrun/2026-11-29/` (git-ignored; main checkout).
+
+Differences adopted by the UI:
+- 1d rows carry `suggestion = info_only`.
+- `suggestion` takes five values: `buy_candidate`, `watch`, `neutral`, `avoid` and `no_view`. `watch` and `avoid` are the top and bottom fifth of the day's scoreable 1w rows, labels only.
+- `contrib_*` are log points x100.
+- The price column is `pred_sale_price`.
+- `inputs_missing` means fewer than 5 sales last week. Those rows, and shows under 15 days out, are `no_view`: only 1,266 of 6,105 shows are scoreable on 29 Nov.
+- `outside_training_range` flags extreme inputs. All 9 buy candidates on 29 Nov have it, and the UI must show it ("unusual inputs: treat the size with caution").
+- `ask_get_in_sg` is shown for information. `entry_check` is not computed yet. `b2b_get_in` is not filled yet.
+- `sections.csv` is history only: `sales_28d`, `median_sale_28d`, `premium_vs_show_pct`, `premium_vs_comparables_pct`.
+- There's no `holdings.csv` until Loick approves reading the inventory.
+- The exit threshold stays 0. Financing alone would justify 0.23% a week.
+
 ## 1. The idea in one paragraph
 The models and the rule run in **one place only**: the research repository. Each morning, after the DataIQ pull, a scoring job applies the frozen models and the tested rule, and writes a small set of **prediction files with a fixed format (the contract)**. Every screen, our prototype first and the terminal later, only **reads** those files and displays them. No screen re-computes a model or re-implements the rule.
 
