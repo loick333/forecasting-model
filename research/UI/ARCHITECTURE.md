@@ -139,6 +139,22 @@ Loick asked for a **separate fake inventory** that books the theoretical trades 
   - `predictions/<date>/paper_holdings.csv`: the open paper lines, in the **same columns as `holdings.csv`**, so one screen serves both. The screen shows a "Real book / Paper book" switch.
 - **The holdout (default, pending Loick's confirmation):** paper lines are valued after 2026-11-29, so their P&L is a holdout outcome. Under decision 1, the paper book's P&L, mark and realized results stay hidden until G6. The ledger, open lines, days held and current suggestion are shown.
 
+**Paper book as built** (research D-063, `src/paper.py`, dry run 29 Nov: 9 opens, 9 open lines):
+- **Ledger:** `paper_trades.csv`. **Open lines:** `paper_holdings.csv` (same columns as `holdings.csv`, plus `book = paper`). `paper_state.csv` is internal, not for screens.
+- **Two changes from my defaults:** a held show with no prediction at a weekly check is sold, and every line records both entry bases: `unit_cost` (past-week sale level, tested) and `unit_cost_ask` (SeatGeek cheapest ask).
+- **Lines are show level:** `section = "ALL (show level)"`.
+- **After 29 Nov:** mark and P&L are blank, with `mark_status = "hidden until G6 (holdout)"`.
+
+## 12. What the screens may claim (research 008 amendment 2, E-1203 and E-1204)
+- **Buying at the ask loses at the median.** Buying at the show's cheapest SeatGeek ask and selling at the cheap-seat sale level a week later: -5.8% median with a one-week hold, -0.5% with the exit rule. The +3.6% and +8.7% assumed buying at the sale price.
+- **At the ask, with a one-week hold, the formula picks worse than random shows.** Research's reading (untested): P19 flags shows whose ask sits high above recent sales, which is exactly when paying the ask hurts.
+- **So, on IDEAS:**
+  - never show +3.6%, +8.7% or "beats 7.5%" as expected profit;
+  - word it "predicted rise in sale prices (tested); profit after paying the ask not supported yet";
+  - show `unit_cost_ask` next to `pred_sale_price`, and flag rows where the ask is above the predicted sale price.
+- **Where the formula is strongest now: holdings already owned** (when to sell), where the entry price no longer matters. **The build order changes:** HOLD first (on the paper book now, the real book once inventory is pulled), then TRACK, then IDEAS with the wording above.
+- The section-level ask test can only run forward, through the paper book and the holdout.
+
 ## 10. Order (research session's estimate)
 0. Now: `src/rules.py` (tested rule) and frozen model files for A2-1w and B-1w (about half a day). Then a **dry-run contract** from the development data (dated 2026-11-29, status shadow), so the screens can be built against real columns.
 1. The daily scoring job (1 to 2 days), blocked on decision 1.
