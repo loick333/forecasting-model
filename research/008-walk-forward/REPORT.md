@@ -111,3 +111,32 @@ Friday and Saturday origins lose to "no change" on average (their next-week wind
 - The 1-week formula can be run **every day**, not only Mondays; positions roughly triple.
 - An **exit rule** goes into paper trading: hold while the predicted next-week change is above 0, sell the first time it isn't, and always sell at least a week before the show. It is a candidate rule, not a proven one.
 - Both go to the holdout unchanged.
+
+## Amendment 2 results: paying the ask (Part E)
+Pre-registered in PLAN.md amendment 2 (commit 3fbcdb6). Script `ask_entry.py`; facts `outputs/ask_entry_facts.json`. Trials E-1203, E-1204.
+**The trade:** buy at the show's cheapest SeatGeek ask the day before entry; sell at the 10th percentile of the show's sales in the exit week (the cheap-seat sale level); minus 7.5%. **Baseline:** the same trade on every scoreable show on the same entry date.
+
+| Same 77 entries | Median net | Mean net | Share positive | Random-show baseline (mean) | Mean excess over baseline | Win share |
+|---|---|---|---|---|---|---|
+| Earlier measure (buy at last week's sale price), fixed 1 week | +3.6% | +7.0% | 60% | | | |
+| **Paying the ask, fixed 1 week** | **-5.8%** | -3.5% | 36% | -0.3% | **-3.2 points** | 0.13 |
+| Earlier measure, exit rule | +8.7% | +19.1% | 66% | | | |
+| **Paying the ask, exit rule** (62 measurable) | **-0.5%** | +8.6% | 48% | +1.9% | +6.7 points (median -2.4) | 0.92 |
+
+**Verdicts.**
+- **E-1203, does it pay after paying the ask? No.** The median trade loses with a one-week hold (-5.8%) and is about flat with the exit rule (-0.5%).
+- **E-1204, is it better than paying the ask at random?**
+  - With a one-week hold: no, it is worse than random (-3.2 points).
+  - With the exit rule: yes by the pre-registered rule (mean +6.7 points, win share 0.92). But the median excess is negative (-2.4), so a few large winners carry the mean. The constitution calls that a red flag, not an edge.
+
+**Sensitivities (not verdicts):**
+- Buying at the cheapest ask across SeatGeek, TicketNetwork and "td": medians -3.2% (one week), +0.6% (exit rule).
+- Selling at the 25th percentile: -2.2% and +5.6%.
+- The cheapest-across-three baseline earns +8% on random shows. That is a sign the cross-marketplace minimum often catches stray, unusually low listings, so it is a noisy buy price.
+
+**Why the edge shrinks (my reading, not tested).** One of the formula's two inputs, P19, predicts a rise when last week's sales ran *close to* the cheapest ask. In other words, it flags shows whose cheapest ask is expensive relative to what tickets sell for. That is exactly when buying at the ask costs the most. The formula predicts the sale price; it says nothing about whether the ask today is a good entry.
+
+**What this changes.**
+- **Neither the 7.5% rule nor the "+3.6% / +8.7%" figures should be shown as expected profit.** They assumed buying at the sale price.
+- **The formula remains a tested forecast of sale prices.** It is useful for **holdings already owned**: when to sell, where the entry price no longer matters. As a stand-alone buy signal, it is not supported once the ask is paid.
+- **The section-level test (Part F) still runs forward** on paper trading and the holdout, because section asks may sit much closer to section sale prices than the show's cheapest ask does to its cheap-end sales.
