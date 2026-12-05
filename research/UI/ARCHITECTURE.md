@@ -144,6 +144,7 @@ Loick asked for a **separate fake inventory** that books the theoretical trades 
 - **Two changes from my defaults:** a held show with no prediction at a weekly check is sold, and every line records both entry bases: `unit_cost` (past-week sale level, tested) and `unit_cost_ask` (SeatGeek cheapest ask).
 - **Lines are show level:** `section = "ALL (show level)"`.
 - **After 29 Nov:** mark and P&L are blank, with `mark_status = "hidden until G6 (holdout)"`.
+  > **Update (2026-12-05, Loick): don't hide the paper P&L.** The paper book shows its mark, unrealized and realized P&L. Loick chose this knowing it counts as looking at HO-001 (origins after 2026-11-29). From then on, the paper book is an honest **forward test only while the frozen model (frozen-v1) and the rule (rule-v1) don't change**. Any change made after seeing its P&L must be logged, and it restarts the forward-test clock for the changed version. The research session records the holdout status in `docs/HOLDOUT_LEDGER.md`.
 
 ## 12. What the screens may claim (research 008 amendment 2, E-1203 and E-1204)
 - **Buying at the ask loses at the median.** Buying at the show's cheapest SeatGeek ask and selling at the cheap-seat sale level a week later: -5.8% median with a one-week hold, -0.5% with the exit rule. The +3.6% and +8.7% assumed buying at the sale price.
