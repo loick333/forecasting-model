@@ -80,3 +80,32 @@ For section models, the benchmark is y_rel = 0 (the section moves with its show)
 - **Forced sale:** at the last check day at least 7 days before the show, or the last check day whose window ends by 2026-11-12. Positions forced out by the data end are reported separately.
 - **Compared against** a fixed one-week hold on the same entries. Reported: mean and median net return, share positive, days held, and the mean paired difference (rule minus one week) with a 2,000-resample week-block bootstrap (blocks by entry week): the rule "helps" if the mean difference is positive with a win share of at least 0.90. Holdings whose exit window has too few sales to measure are counted and reported, not dropped silently.
 - **Caveat written in advance:** positions are few (Part A had 25), so this test has little power; it decides whether an exit rule goes into paper trading, not whether it works.
+
+## Amendment 2 (2026-12-05, written before any result): paying the ask
+**Why.** Every trade test so far bought at last week's average sale price of the same seats. In reality a buyer pays an **ask** (a seller's listed price). Loick asked to re-run the trade test at the price he would actually pay. **Trials:** E-1203 to E-1204.
+
+**What data allow, checked before writing this (coverage only, no returns computed):**
+- **Section-level asks** in the company database (`section_snapshots`, sources `aq_b2b` and `ticker:vs`) exist only from mid-November 2026 (14 days in November before the cutoff). The development outcomes end on 2026-11-12. Of the 77 Part C positions, 0 have a section ask in the 7 days before entry. **A section-level test is impossible on development data.**
+- **Show-level cheapest asks** (DataIQ daily history: SeatGeek, TicketNetwork, "td") cover the whole window: 77 of 77 positions have a SeatGeek cheapest ask the day before entry.
+- **Calibration:** the median sale of a show sits 38% above its cheapest SeatGeek ask (P19, median 0.32 in log), and its 10th-percentile sale about 5% above (R4, median 0.047). So the cheapest ask must be paired with the **cheap end of sales**, not the average sale: a ticket bought at the cheapest ask is one of the cheapest seats, and it resells at a cheap-seat price.
+
+### Part E. The cheapest-seat trade, on development data (run now)
+- **Positions:** the 77 Part C positions (fixed one-week hold), and the same entries under the Part D exit rule (threshold 0).
+- **Buy price:** the show's cheapest SeatGeek ask on the day before entry (t0 - 1), the last complete daily row.
+- **Sell price:** the 10th percentile of the show's sale prices in the exit week ([t1 - 7, t1)), all sections, at least 5 sales.
+- **Net return:** sell / buy - 1 - 7.5%.
+- **Baseline:** the same trade on every scoreable show-day of Part C over the same entry dates (equal-weighted mean per entry date, matched to each position's entry date). It measures what buying the cheapest ask and selling at the 10th-percentile sale earns on a random show, which includes the structural gap between asks and sales.
+- **Two questions, two verdicts:**
+  1. **E-1203, does it pay?** The median net return of the positions after paying the ask. Reported with the share positive and the mean, for fixed one week and for the exit rule.
+  2. **E-1204, is it skill?** The mean of (position return - baseline on the same entry date). The formula "beats paying the ask at random" if that mean is positive with a week-block bootstrap win share (2,000 resamples, blocks by entry week) of at least 0.90.
+- **Sensitivities (reported, not verdicts):** buy at the cheapest ask across SeatGeek, TicketNetwork and "td"; sell at the 25th percentile.
+- **Caveats written in advance:**
+  - Whether DataIQ's asks and sale prices include buyer fees is not documented. If the ask excludes buyer fees, the true buy price is higher.
+  - The cheapest ask is one listing. It may be 1 or 2 tickets, so this measures a small position.
+  - The 10th-percentile sale is the cheap end of the whole show, not the same seat.
+
+### Part F. The section-level trade, forward only (registered now, run later)
+- **Buy:** the section's cheapest AQ wholesale ask (`aq_b2b` `price_min`) from the last snapshot before entry. Sensitivity: Vivid's all-in cheapest (`ticker:vs` `aip_min`).
+- **Sell:** the mean sale price of that section in the exit week (DataIQ), at least 3 sales.
+- **Net:** sell / buy - 1 - 7.5%. Entries and exits follow `src/rules.py` (rule-v1).
+- **When:** on the paper-trading log as it accumulates, and once on the holdout when Loick opens it (G6). Data after 2026-11-29 is not used before then.
