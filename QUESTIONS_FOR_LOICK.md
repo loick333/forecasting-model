@@ -108,6 +108,24 @@ Why it matters: it could lengthen the price history and add time-stamped sales, 
 Default meanwhile: no calls. When the key arrives, a one-off read-only sample of a few events, with no paid calls without the owner's approval.
 Related: D-045
 
+### Q-013 | 2026-12-05 | How are the AQ listing tables collected?
+Question: the AQ listing tables (`aq_listings`, `aq_listing_daily`, `aq_listing_changes`, from 2026-11-26) come from a collector we do not control. Which source does it read (AQ's own site or feed, or DataIQ), how often, and does it see every listing or a subset?
+Why it matters: our own AQ cheapest ask matches Ticker's `aq_get_in` on 83% of show-days. The rest may be timing or a different feed. Knowing the route tells us what the data can be trusted for.
+Default meanwhile: treat the tables as descriptive only.
+Related: D-045
+
+### Q-014 | 2026-12-05 | Fees and currency
+Question: (1) On AQ, is the 6.5% fee taken from the sale price, and is the 1% interest per holding period or per year? (2) Ticker rows labelled CAD (6% of rows, 97 shows, USD rate about 0.71): are the prices native CAD or already in USD?
+Why it matters: a 6.5% fee on the sale price needs a 6.95% rise to break even, about 8% with 1% interest; the register uses 7.5%. The panel does not convert CAD; price changes within a show are unaffected, but pooled levels are.
+Default meanwhile: break-even 7.5% as registered; CAD rows kept as they are.
+Related: D-055
+
+### Q-015 | 2026-12-05 | Which price marks what we could sell for?
+Question: a co-worker proposes buying at the ask and applying the change in the median ask to the price paid. Alternatives: the 25th-percentile ask, the cheapest ask, or the median sale price where sales exist. Which do we adopt?
+Why it matters: sales sit at 0.67 times the median ask and 1.41 times the cheapest ask, so the mark decides the profit estimate and the daily ranking (Q-011).
+Default meanwhile: the Stage 2 rewrite tests all four on shows with enough sales; none is adopted until you choose.
+Related: D-055, Q-011
+
 ## Constitution proposals
 
 None yet.

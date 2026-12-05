@@ -1,0 +1,73 @@
+{
+ "The Eagles": {
+  "dataiq_shows": 12,
+  "show_dates": [
+   "2026-12-04",
+   "2027-03-27"
+  ],
+  "countries": {
+   "US": 12
+  },
+  "shows_with_history_by_cutoff": 10,
+  "history_first_day": "2026-07-16",
+  "sales_known_by_cutoff": 20289,
+  "tickets_known_by_cutoff": 55483,
+  "median_price_per_ticket_by_cutoff": 458.0,
+  "sales_by_marketplace": {
+   "stubhub + viagogo": 6938,
+   "go tickets": 3321,
+   "vivid seat": 3113,
+   "seat geek": 3029,
+   "Automatiq B2B": 2233,
+   "tickpick": 623
+  },
+  "linked_to_our_shows": 10
+ },
+ "P!NK": {
+  "dataiq_shows": 24,
+  "show_dates": [
+   "2027-09-29",
+   "2028-02-26"
+  ],
+  "countries": {
+   "US": 24
+  },
+  "shows_with_history_by_cutoff": 18,
+  "history_first_day": "2026-11-19",
+  "sales_known_by_cutoff": 10558,
+  "tickets_known_by_cutoff": 27169,
+  "median_price_per_ticket_by_cutoff": 462.0,
+  "sales_by_marketplace": {
+   "stubhub + viagogo": 2968,
+   "Automatiq B2B": 1845,
+   "go tickets": 1512,
+   "ticketmaster": 1441,
+   "vivid seat": 1084,
+   "seat geek": 946
+  },
+  "linked_to_our_shows": 0
+ },
+ "Ella Langley": {
+  "dataiq_shows": 35,
+  "show_dates": [
+   "2027-03-05",
+   "2027-08-28"
+  ],
+  "countries": {
+   "US": 28,
+   "GB": 4,
+   "IE": 2,
+   "CA": 1
+  },
+  "shows_with_history_by_cutoff": 0,
+  "history_first_day": null,
+  "sales_known_by_cutoff": 2,
+  "tickets_known_by_cutoff": 4,
+  "median_price_per_ticket_by_cutoff": 900.0,
+  "sales_by_marketplace": {
+   "stubhub + viagogo": 2
+  },
+  "linked_to_our_shows": 0
+ },
+ "vivid_panel_rows_by_cutoff": 443
+}
