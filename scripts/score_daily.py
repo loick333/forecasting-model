@@ -64,6 +64,7 @@ def main(as_of: str, out: Path, dry: bool) -> None:
     # reference sale price: geometric mean of last week's knowable sales
     wk = s[(s["d"] >= t - 7 * DAY) & (s["d"] < t)]
     ref = np.exp(wk.groupby("event_id")["lp"].mean())
+    q10 = wk.groupby("event_id")["price_per_ticket"].quantile(0.10).where(wk.groupby("event_id").size() >= 5)
     L = links.link(e.reset_index().rename(columns={"index": "id"}) if "id" not in e.columns else e, SNAP).set_index("dataiq_event_id")
     ev = e.loc[X["event_id"]]
     rows = []
@@ -94,6 +95,7 @@ def main(as_of: str, out: Path, dry: bool) -> None:
         D["p_beat_hurdle"] = D["p_beat"]
         D["ref_sale_price_7d"] = ref.reindex(X["event_id"]).values
         D["pred_sale_price"] = D["ref_sale_price_7d"] * np.exp(D["pred"])
+        D["ref_sale_q10_7d"] = q10.reindex(X["event_id"]).values  # cheap-seat sale level: the exit value matching an ask-based entry
         D["ask_get_in_sg"] = H["sg_get_in"].reindex(pd.MultiIndex.from_arrays([X["event_id"], [t - DAY] * len(X)])).values
         D["breakeven_sell_vs_ask"] = D["ask_get_in_sg"] * 1.075
         D["entry_check"] = "not_computed (needs section asks; untested)"
@@ -140,7 +142,7 @@ def main(as_of: str, out: Path, dry: bool) -> None:
     book, ledger = paper.step(book, S, as_of, m["version"])
     ledger.to_csv(out / "paper_trades.csv", index=False)
     book.to_csv(out / "paper_state.csv", index=False)
-    paper.holdings_view(book, as_of, hidden=t > pd.Timestamp("2026-11-29")).to_csv(out / "paper_holdings.csv", index=False)
+    paper.holdings_view(book, S, as_of).to_csv(out / "paper_holdings.csv", index=False)
 
     try:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
@@ -163,7 +165,8 @@ def main(as_of: str, out: Path, dry: bool) -> None:
                     "paper_open_lines": int(len(book))},
            "paper": {"version": paper.PAPER_VERSION, "notional_per_line": paper.NOTIONAL,
                      "entry_basis": "ref_sale_price_7d (tested basis), with unit_cost_ask (cheapest SeatGeek ask) beside it; E-1203: paying the ask removed the buy edge",
-                     "marks_and_pnl": "hidden until G6 for runs after 2026-11-29 (holdout)"},
+                     "marks_and_pnl": "shown (D-064). Sale basis: mark = show's past-week sale level (ref_sale_price_7d) vs unit_cost. Ask basis: mark = past-week 10th-percentile sale (ref_sale_q10_7d) vs unit_cost_ask. Both after the 6.8% seller fee and 1%/month financing",
+                     "forward_test_note": "honest forward test only while frozen-v1, rule-v1 and paper-v2 are unchanged; any change after seeing P&L is logged and restarts the clock"},
            "warnings": ["Eagles, P!NK and Ella Langley not scored (D-059; Loick to decide)",
                         "holdings.csv not written: inventory not read (needs Loick's OK)",
                         "entry_check not computed: needs section-level asks (test pending)",

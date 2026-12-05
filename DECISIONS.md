@@ -576,3 +576,15 @@ Loick review: pending
 Evidence: relayed answers of 2026-12-05; `research/008-walk-forward/REPORT.md`.
 Reversible: yes.
 Loick review: pending (relayed, to confirm)
+
+### D-064 | 2026-12-05 | Paper-book P&L shown (looks at HO-001); mark bases (Loick, relayed)
+Decision: Loick, told beforehand that it counts as looking at HO-001, chose to show the paper book's marks and P&L instead of hiding them until G6 (relayed by the UI session; ARCHITECTURE v0.6 section 11).
+- **Paper book v2 (`src/paper.py`):** marks and P&L on two matching bases, both after the 6.8% seller fee and 1% a month financing on cost (pro rata):
+  - **sale basis:** entry at the past week's sale level, mark at the show's past-week sale level (the tested basis);
+  - **ask basis:** entry at the show's cheapest SeatGeek ask, mark at the past week's 10th-percentile sale (the cheap-seat level, as in E-1203).
+  A show with fewer than 5 sales last week has no mark that day. Closes record realized P&L on both bases.
+- **Holdout:** HO-001 becomes "watched" (`docs/HOLDOUT_LEDGER.md`). It stays a fair forward test only while frozen-v1, rule-v1 and paper-v2 are unchanged; any change after seeing P&L is logged and restarts the clock.
+- **Open:** whether TRACK also shows realized hit rates now (the UI session is asking Loick).
+Evidence: relayed answer of 2026-12-05.
+Reversible: the display yes; the look at HO-001 no.
+Loick review: pending direct confirmation
