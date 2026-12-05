@@ -5,7 +5,7 @@ at least MIN_GAP seconds between calls (the terms ban refreshing more than once 
 hard cap of CAP calls across all runs (counted from the call log); stop on 401/402/403/429 or repeated 5xx;
 raw pages saved unchanged and gzipped; the API key is read from .env and never printed or logged.
 
-Usage:  python scripts/dataiq_pull.py probe | artists | catalogue | history | refresh (with DATAIQ_OUT, DATAIQ_CAP)   (each phase is resumable)
+Usage:  python scripts/dataiq_pull.py probe | artists | catalogue | history | refresh | sales_ids (with DATAIQ_OUT, DATAIQ_CAP; sales_ids also DATAIQ_IDS)   (each phase is resumable)
 Output: data/raw/dataiq-2026-12-05/  (git-ignored; never edited after writing)
 """
 import gzip
@@ -195,6 +195,18 @@ def hist_sales(ids, prefix, batch=20):
                 pass
 
 
+def sales_ids():
+    """Sales only (no history) for the events listed in DATAIQ_IDS (a JSON list), in batches of 20 (008 amendment 3)."""
+    ids = json.loads(Path(os.environ["DATAIQ_IDS"]).read_text())
+    done = covered("/v1/sales")
+    todo = [i for i in ids if i not in done]
+    for k in range(0, len(todo), 20):
+        b = todo[k:k + 20]
+        for _ in paged("POST", "/v1/sales", f"sec_sales_{b[0][:6]}", body={"event_id": b}):
+            pass
+    print("sales_ids phase done; calls:", calls_made())
+
+
 def catalogue():
     # concerts in the US and Canada dated 2026-11-30 to 2028-12-31 (venue-local dates)
     for country in ("US", "CA"):
@@ -227,6 +239,6 @@ if __name__ == "__main__":
     atexit.register(lambda: lock.unlink(missing_ok=True))
     try:
         {"probe": probe, "artists": artists, "catalogue": catalogue, "history": history,
-         "refresh": lambda: artists(live=False)}[sys.argv[1]]()  # refresh: the three artists' events, history and sales (D-059)
+         "refresh": lambda: artists(live=False), "sales_ids": sales_ids}[sys.argv[1]]()  # refresh: the three artists' events, history and sales (D-059)
     except StopPull as e:
         print("STOPPED:", e); sys.exit(2)

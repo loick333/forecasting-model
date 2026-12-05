@@ -598,3 +598,16 @@ Decision: following D-064 (HO-001 already watched through the paper P&L), Loick 
 Evidence: relayed answer of 2026-12-05.
 Reversible: the display yes; the look no.
 Loick review: pending direct confirmation
+
+### D-066 | 2026-12-06 | Loick confirms D-064 and D-065 directly; DataIQ sales pull (cap 300) for the section test; inventory pulled
+Decision (Loick, in this session):
+1. **DataIQ pull for 008 amendment 3:** sales only (`/v1/sales`) for the 1,303 linked shows with section asks on 26 to 28 November. Folder `data/raw/dataiq-2026-12-05-sections/`, cap 300 calls, one runner (no other lock held), new phase `sales_ids` in `scripts/dataiq_pull.py`. Plan committed first (64218c2).
+2. **D-064 and D-065 confirmed directly:** paper P&L and TRACK outcomes are shown, HO-001 watched. Their "Loick review" is now given.
+3. **Inventory read approved directly:**
+   - Snapshot `2026-12-05-pm` (verify: 0 failures) adds `indy_inventories`: 145 lines, 96 active, 23 columns, none with payment, buyer or note data.
+   - `sql/indy_inventories.sql` is generated from column grants.
+   - Link: `pos_event_id` is AQ's event id, which equals DataIQ `b2b_id`: 94 of 96 active lines link.
+   - `scripts/holdings.py` writes `holdings.csv` under `data/` only (git-ignored).
+Evidence: Loick's message of 2026-12-06 ("Yes to 1, 2 and 3").
+Reversible: yes (snapshots immutable; nothing estimated on post-cutoff data).
+Loick review: given
