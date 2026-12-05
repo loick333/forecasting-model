@@ -3,7 +3,13 @@ Usage: python -m scripts.daily_run <run_date YYYY-MM-DD> [--no-publish]
 - Private outputs (paper state, holdings.csv: the owner's book) stay in data/derived/live/<date>/ (git-ignored).
 - Public outputs go to the orphan branch `predictions` (worktree ../forecasting-model-predictions), folder <date>/:
   run.json, shows.csv, sections.csv, paper_trades.csv, paper_holdings.csv, outcomes.csv. run.json is copied last.
-The DataIQ pull is a separate step (one runner, cap 1,200 a day): scripts/dataiq_pull.py daily."""
+Morning sequence (D-067; not between 06:45 and 07:30 Toronto time, nor near 03:00):
+  1. python -m scripts.daily_ids <date>
+  2. DATAIQ_OUT=data/raw/dataiq-daily/<date> DATAIQ_CAP=1200 DATAIQ_IDS=data/derived/live/daily_ids_<date>.json
+     python scripts/dataiq_pull.py daily          (one runner; stops at the cap)
+  3. company snapshot, tunnel open and Loick logged in: python -m src.pull <date>, then scripts.verify_snapshot <date>
+  4. python -m scripts.daily_run <date>
+The run date is the day whose 00:00 Toronto is the cutoff for inputs: a morning run on day D scores run date D."""
 import shutil
 import subprocess
 import sys
