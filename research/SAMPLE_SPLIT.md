@@ -41,3 +41,10 @@
 | unknown / CA |  22 |   28 |    50 |
 | unknown / US | 492 |  572 |  1064 |
 | All          | 883 | 1145 |  2028 |
+
+## Draw 3 (2026-12-05, seed `20261206`, D-057): DataIQ headliners for study 007
+- **Script:** `research/007-sales-target/split_v2.py`. **File:** `research/007-sales-target/sample_split_v2.csv`. Drawn before any 007 test.
+- **Unit:** the DataIQ headliner (`primary_performer`, normalized), with at least one sale by 2026-11-29.
+- **Excluded:** the Eagles, P!NK, Ella Langley (forward test, D-054).
+- **Already studied** (draws 1 and 2, or headliner of a DataIQ show linked to a panel show): 212 artists, 413,816 sales, all in **X2**.
+- **Fresh:** 2,732 artists, split 50/50 within strata (country of most sales: US, CA, other; times the sales tercile): **K2** 1,365 artists (117,137 sales), **X2** 1,367 (128,023 sales).

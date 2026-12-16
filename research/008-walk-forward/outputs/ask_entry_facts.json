@@ -1,0 +1,86 @@
+{
+ "fixed_1w": {
+  "primary": {
+   "positions": 77,
+   "measured": 77,
+   "median_net_pct": -5.84,
+   "mean_net_pct": -3.49,
+   "share_positive": 0.364,
+   "baseline_mean_net_pct": -0.26,
+   "mean_excess_vs_baseline_pct": -3.22,
+   "median_excess_pct": -4.2,
+   "boot_win_share": 0.128,
+   "paired": 77,
+   "E-1203_pays": false,
+   "E-1204_skill": false
+  },
+  "cheapest_any_marketplace": {
+   "positions": 77,
+   "measured": 77,
+   "median_net_pct": -3.18,
+   "mean_net_pct": 7.93,
+   "share_positive": 0.429,
+   "baseline_mean_net_pct": 8.02,
+   "mean_excess_vs_baseline_pct": -0.09,
+   "median_excess_pct": -9.82,
+   "boot_win_share": 0.484,
+   "paired": 77
+  },
+  "sell_at_25th_pct": {
+   "positions": 77,
+   "measured": 77,
+   "median_net_pct": -2.16,
+   "mean_net_pct": 2.97,
+   "share_positive": 0.468,
+   "baseline_mean_net_pct": 11.81,
+   "mean_excess_vs_baseline_pct": -8.84,
+   "median_excess_pct": -12.41,
+   "boot_win_share": 0.001,
+   "paired": 77
+  }
+ },
+ "exit_rule": {
+  "primary": {
+   "positions": 77,
+   "measured": 62,
+   "median_net_pct": -0.51,
+   "mean_net_pct": 8.55,
+   "share_positive": 0.484,
+   "baseline_mean_net_pct": 1.87,
+   "mean_excess_vs_baseline_pct": 6.68,
+   "median_excess_pct": -2.43,
+   "boot_win_share": 0.918,
+   "paired": 62,
+   "E-1203_pays": false,
+   "E-1204_skill": true
+  },
+  "cheapest_any_marketplace": {
+   "positions": 77,
+   "measured": 62,
+   "median_net_pct": 0.63,
+   "mean_net_pct": 14.93,
+   "share_positive": 0.516,
+   "baseline_mean_net_pct": 9.73,
+   "mean_excess_vs_baseline_pct": 5.2,
+   "median_excess_pct": -8.69,
+   "boot_win_share": 0.745,
+   "paired": 62
+  },
+  "sell_at_25th_pct": {
+   "positions": 77,
+   "measured": 62,
+   "median_net_pct": 5.62,
+   "mean_net_pct": 16.78,
+   "share_positive": 0.629,
+   "baseline_mean_net_pct": 13.72,
+   "mean_excess_vs_baseline_pct": 3.05,
+   "median_excess_pct": -6.52,
+   "boot_win_share": 0.72,
+   "paired": 62
+  }
+ },
+ "earlier_sale_price_measure": {
+  "fixed_1w_median_net_pct": 3.57,
+  "exit_rule_median_net_pct": 8.74
+ }
+}

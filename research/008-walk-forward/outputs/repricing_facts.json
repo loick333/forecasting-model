@@ -1,0 +1,52 @@
+{
+ "origins": [
+  "2026-11-26",
+  "2026-11-27",
+  "2026-11-28"
+ ],
+ "show_origins": 1192,
+ "shows": 455,
+ "E-1208_repricing": {
+  "mean_spearman": 0.2117,
+  "boot_win_share": 1.0,
+  "verdict": true
+ },
+ "E-1209_composition": {
+  "mean_spearman": 0.0415,
+  "boot_win_share": 0.854,
+  "verdict": false
+ },
+ "described": {
+  "top_fifth": {
+   "show_origins": 239,
+   "repricing_median_pct": 0.0,
+   "repricing_mean_pct": -0.79,
+   "composition_mean_pct": 1.9,
+   "total_mean_pct": 1.09,
+   "survival_share_mean": 0.763,
+   "share_shows_repricing_up": 0.054
+  },
+  "bottom_fifth": {
+   "show_origins": 240,
+   "repricing_median_pct": 0.0,
+   "repricing_mean_pct": -4.38,
+   "composition_mean_pct": 1.05,
+   "total_mean_pct": -3.38,
+   "survival_share_mean": 0.738,
+   "share_shows_repricing_up": 0.046
+  },
+  "all": {
+   "show_origins": 1192,
+   "repricing_median_pct": 0.0,
+   "repricing_mean_pct": -3.2,
+   "composition_mean_pct": 0.65,
+   "total_mean_pct": -2.57,
+   "survival_share_mean": 0.738,
+   "share_shows_repricing_up": 0.046
+  }
+ },
+ "P19_alone": {
+  "repricing_spearman": 0.0303,
+  "composition_spearman": 0.0422
+ }
+}

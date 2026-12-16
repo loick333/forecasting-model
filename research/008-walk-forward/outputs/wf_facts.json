@@ -1,0 +1,335 @@
+{
+ "h1": {
+  "rows": 12624,
+  "origins": 195,
+  "artists": 312,
+  "folds": {
+   "2026-05": 290,
+   "2026-06": 331,
+   "2026-07": 262,
+   "2026-08": 1138,
+   "2026-09": 2262,
+   "2026-10": 5515,
+   "2026-11": 2826
+  },
+  "mse": {
+   "none": 0.01794772527195403,
+   "life": 0.017980089200660278,
+   "ar": 0.01788359798852723,
+   "A2": 0.017608617712830524,
+   "ML": 0.018608207312516535
+  },
+  "mae": {
+   "none": 0.09433463722398924,
+   "life": 0.09529833820135072,
+   "ar": 0.09560656421597499,
+   "A2": 0.09483936136308946,
+   "ML": 0.0986028461869624
+  },
+  "mse_by_fold": {
+   "2026-05": {
+    "se_none": 0.016323,
+    "se_life": 0.017258,
+    "se_ar": 0.017647,
+    "se_A2": 0.017398,
+    "se_ML": 0.019677
+   },
+   "2026-06": {
+    "se_none": 0.037082,
+    "se_life": 0.036168,
+    "se_ar": 0.03494,
+    "se_A2": 0.036176,
+    "se_ML": 0.038677
+   },
+   "2026-07": {
+    "se_none": 0.016916,
+    "se_life": 0.017764,
+    "se_ar": 0.017823,
+    "se_A2": 0.016504,
+    "se_ML": 0.018535
+   },
+   "2026-08": {
+    "se_none": 0.021359,
+    "se_life": 0.021229,
+    "se_ar": 0.020904,
+    "se_A2": 0.020341,
+    "se_ML": 0.022321
+   },
+   "2026-09": {
+    "se_none": 0.023137,
+    "se_life": 0.022719,
+    "se_ar": 0.022416,
+    "se_A2": 0.022327,
+    "se_ML": 0.024399
+   },
+   "2026-10": {
+    "se_none": 0.016015,
+    "se_life": 0.016213,
+    "se_ar": 0.016143,
+    "se_A2": 0.015933,
+    "se_ML": 0.016738
+   },
+   "2026-11": {
+    "se_none": 0.014213,
+    "se_life": 0.014291,
+    "se_ar": 0.014469,
+    "se_A2": 0.013951,
+    "se_ML": 0.013674
+   }
+  },
+  "brier": {
+   "none": 0.16736528312139615,
+   "B": 0.16948862490917826,
+   "MLB": 0.1711342065303842
+  },
+  "rank_A2": {
+   "mean_ic": 0.155,
+   "periods": 15,
+   "share_positive": 1.0,
+   "quintile_mean_pct": {
+    "1": -2.96,
+    "2": -1.95,
+    "3": -1.37,
+    "4": -0.54,
+    "5": 2.44
+   },
+   "trades_above_7_5": 4,
+   "trades_share_beating": 0.25,
+   "trades_median_net_pct": -6.59,
+   "top_fifth_share_beating": 0.269,
+   "top_fifth_median_net_pct": -6.12
+  },
+  "rank_ML": {
+   "mean_ic": 0.2185,
+   "periods": 15,
+   "share_positive": 1.0,
+   "quintile_mean_pct": {
+    "1": -4.73,
+    "2": -1.9,
+    "3": -0.89,
+    "4": 0.31,
+    "5": 2.9
+   },
+   "trades_above_7_5": 1113,
+   "trades_share_beating": 0.38,
+   "trades_median_net_pct": -3.72,
+   "top_fifth_share_beating": 0.318,
+   "top_fifth_median_net_pct": -5.32
+  },
+  "rank_ar": {
+   "mean_ic": 0.101,
+   "periods": 15,
+   "share_positive": 0.867,
+   "quintile_mean_pct": {
+    "1": -1.87,
+    "2": -1.79,
+    "3": -1.58,
+    "4": -0.01,
+    "5": 0.81
+   },
+   "trades_above_7_5": 0,
+   "trades_share_beating": null,
+   "trades_median_net_pct": null,
+   "top_fifth_share_beating": 0.205,
+   "top_fifth_median_net_pct": -7.18
+  },
+  "prob_B": {
+   "trades_p_above_half": 0,
+   "share_beating": null,
+   "median_net_pct": null
+  },
+  "prob_MLB": {
+   "trades_p_above_half": 1002,
+   "share_beating": 0.402,
+   "median_net_pct": -3.04
+  },
+  "ml_permutation_importance": {
+   "P18_ML": 0.001047,
+   "R2_ML": 0.000359,
+   "dts_num": 0.000266,
+   "P19_ML": 0.000255,
+   "R6_ML": 0.000193,
+   "R5_ML": 8.5e-05,
+   "R3_ML": 4.6e-05,
+   "R1_ML": 3.2e-05,
+   "R4_ML": 2.4e-05
+  },
+  "spa_p_vs_no_change": 0.243,
+  "spa_models": [
+   "life",
+   "ar",
+   "A2",
+   "ML"
+  ],
+  "verdict_A2": "beats all three benchmarks",
+  "verdict_ML": "does not beat all three",
+  "ml_adds": false
+ },
+ "section_h1": {
+  "rows": 4855,
+  "mse_zero": 0.025761834347047746,
+  "mse_S": 0.0265562193152355,
+  "dm_t": -2.40607803255702,
+  "dm_p": 0.017889636082714763,
+  "boot_win_share": 0.016
+ },
+ "h7": {
+  "rows": 3637,
+  "origins": 18,
+  "artists": 254,
+  "folds": {
+   "2026-07": 130,
+   "2026-08": 432,
+   "2026-09": 791,
+   "2026-10": 1727,
+   "2026-11": 557
+  },
+  "mse": {
+   "none": 0.01651430375793052,
+   "life": 0.016595349237343186,
+   "ar": 0.016611337389419386,
+   "A2": 0.015612476201227113,
+   "ML": 0.016494741463146768
+  },
+  "mae": {
+   "none": 0.0892233166357114,
+   "life": 0.09106057425055782,
+   "ar": 0.09245723865808336,
+   "A2": 0.08940784434148526,
+   "ML": 0.0927905428276211
+  },
+  "mse_by_fold": {
+   "2026-07": {
+    "se_none": 0.024168,
+    "se_life": 0.024383,
+    "se_ar": 0.023823,
+    "se_A2": 0.020363,
+    "se_ML": 0.022032
+   },
+   "2026-08": {
+    "se_none": 0.021325,
+    "se_life": 0.021103,
+    "se_ar": 0.020436,
+    "se_A2": 0.019736,
+    "se_ML": 0.020848
+   },
+   "2026-09": {
+    "se_none": 0.020428,
+    "se_life": 0.019796,
+    "se_ar": 0.019424,
+    "se_A2": 0.016978,
+    "se_ML": 0.02058
+   },
+   "2026-10": {
+    "se_none": 0.013322,
+    "se_life": 0.013822,
+    "se_ar": 0.014069,
+    "se_A2": 0.013353,
+    "se_ML": 0.013666
+   },
+   "2026-11": {
+    "se_none": 0.015336,
+    "se_life": 0.015334,
+    "se_ar": 0.015851,
+    "se_A2": 0.016372,
+    "se_ML": 0.014794
+   }
+  },
+  "brier": {
+   "none": 0.16195545002756281,
+   "B": 0.16079826302161623,
+   "MLB": 0.16831962697322372
+  },
+  "rank_A2": {
+   "mean_ic": 0.2991,
+   "periods": 16,
+   "share_positive": 1.0,
+   "quintile_mean_pct": {
+    "1": -6.03,
+    "2": -2.53,
+    "3": -0.2,
+    "4": 0.14,
+    "5": 3.59
+   },
+   "trades_above_7_5": 25,
+   "trades_share_beating": 0.64,
+   "trades_median_net_pct": 5.76,
+   "top_fifth_share_beating": 0.312,
+   "top_fifth_median_net_pct": -4.64
+  },
+  "rank_ML": {
+   "mean_ic": 0.2794,
+   "periods": 16,
+   "share_positive": 1.0,
+   "quintile_mean_pct": {
+    "1": -6.58,
+    "2": -1.39,
+    "3": -1.33,
+    "4": 0.38,
+    "5": 3.92
+   },
+   "trades_above_7_5": 474,
+   "trades_share_beating": 0.388,
+   "trades_median_net_pct": -3.22,
+   "top_fifth_share_beating": 0.341,
+   "top_fifth_median_net_pct": -4.47
+  },
+  "rank_ar": {
+   "mean_ic": 0.1125,
+   "periods": 16,
+   "share_positive": 0.688,
+   "quintile_mean_pct": {
+    "1": -2.83,
+    "2": -1.71,
+    "3": -1.49,
+    "4": -0.04,
+    "5": 0.83
+   },
+   "trades_above_7_5": 23,
+   "trades_share_beating": 0.522,
+   "trades_median_net_pct": 0.48,
+   "top_fifth_share_beating": 0.202,
+   "top_fifth_median_net_pct": -7.15
+  },
+  "prob_B": {
+   "trades_p_above_half": 15,
+   "share_beating": 0.6,
+   "median_net_pct": 7.99
+  },
+  "prob_MLB": {
+   "trades_p_above_half": 362,
+   "share_beating": 0.406,
+   "median_net_pct": -3.13
+  },
+  "ml_permutation_importance": {
+   "R6_ML": 0.000688,
+   "R5_ML": 0.000399,
+   "R2_ML": 0.00039,
+   "R3_ML": 0.000258,
+   "P19_ML": 0.000106,
+   "dts_num": 8.4e-05,
+   "R4_ML": 5.2e-05,
+   "P18_ML": 4.9e-05,
+   "R1_ML": -4.6e-05
+  },
+  "spa_p_vs_no_change": 0.0045,
+  "spa_models": [
+   "life",
+   "ar",
+   "A2",
+   "ML"
+  ],
+  "verdict_A2": "beats all three benchmarks",
+  "verdict_ML": "does not beat all three",
+  "ml_adds": false
+ },
+ "section_h7": {
+  "rows": 3789,
+  "mse_zero": 0.021527199145666552,
+  "mse_S": 0.02152812131660777,
+  "dm_t": -1.6794371815047473,
+  "dm_p": 0.11248488672471676,
+  "boot_win_share": 0.5095
+ },
+ "trials": "E-1169 to E-1194"
+}

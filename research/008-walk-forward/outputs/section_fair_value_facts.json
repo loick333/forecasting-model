@@ -1,0 +1,121 @@
+{
+ "events_with_complete_new_sales": 1040,
+ "entry_days": [
+  "2026-11-27",
+  "2026-11-28"
+ ],
+ "data_end_exclusive": "2026-12-05",
+ "cad_share_dropped": 0.054,
+ "section_label_match_rate": {
+  "2026-11-27": 0.165,
+  "2026-11-28": 0.152
+ },
+ "results": {
+  "primary_aq_b2b": {
+   "rows_with_ask": 1808,
+   "measurable_outcome": 864,
+   "shows": 169,
+   "ask_vs_section_market_median_pct": 4.0,
+   "G1": {
+    "trades": 188,
+    "shows": 71,
+    "median_net_pct": 1.96,
+    "mean_net_pct": 5.17,
+    "share_positive": 0.564,
+    "unmeasurable": 128
+   },
+   "G0": {
+    "trades": 190,
+    "shows": 75,
+    "median_net_pct": 1.76,
+    "mean_net_pct": 4.65,
+    "share_positive": 0.547,
+    "unmeasurable": 136
+   },
+   "ALL": {
+    "trades": 864,
+    "shows": 169,
+    "median_net_pct": -7.29,
+    "mean_net_pct": -7.4,
+    "share_positive": 0.259,
+    "unmeasurable": 944
+   },
+   "G1_only_not_G0": 14,
+   "G0_only_not_G1": 16,
+   "boot_G1_beats_G0": 0.9085,
+   "boot_G0_beats_ALL": 1.0,
+   "E-1205_G1_pays": true,
+   "E-1206_model_adds": true,
+   "E-1207_filter_beats_all": true
+  },
+  "vivid_price_min": {
+   "rows_with_ask": 92,
+   "measurable_outcome": 37,
+   "shows": 24,
+   "ask_vs_section_market_median_pct": -16.4,
+   "G1": {
+    "trades": 32,
+    "shows": 21,
+    "median_net_pct": 15.91,
+    "mean_net_pct": 20.27,
+    "share_positive": 0.938,
+    "unmeasurable": 40
+   },
+   "G0": {
+    "trades": 36,
+    "shows": 23,
+    "median_net_pct": 14.01,
+    "mean_net_pct": 18.68,
+    "share_positive": 0.889,
+    "unmeasurable": 42
+   },
+   "ALL": {
+    "trades": 37,
+    "shows": 24,
+    "median_net_pct": 13.58,
+    "mean_net_pct": 16.47,
+    "share_positive": 0.865,
+    "unmeasurable": 55
+   },
+   "G1_only_not_G0": 0,
+   "G0_only_not_G1": 4,
+   "boot_G1_beats_G0": 0.7725,
+   "boot_G0_beats_ALL": 0.651
+  },
+  "vivid_all_in": {
+   "rows_with_ask": 92,
+   "measurable_outcome": 37,
+   "shows": 24,
+   "ask_vs_section_market_median_pct": 14.8,
+   "G1": {
+    "trades": 3,
+    "shows": 3,
+    "median_net_pct": 0.94,
+    "mean_net_pct": -0.98,
+    "share_positive": 0.667,
+    "unmeasurable": 0
+   },
+   "G0": {
+    "trades": 3,
+    "shows": 3,
+    "median_net_pct": 0.94,
+    "mean_net_pct": -0.98,
+    "share_positive": 0.667,
+    "unmeasurable": 1
+   },
+   "ALL": {
+    "trades": 37,
+    "shows": 24,
+    "median_net_pct": -18.27,
+    "mean_net_pct": -15.49,
+    "share_positive": 0.216,
+    "unmeasurable": 55
+   },
+   "G1_only_not_G0": 0,
+   "G0_only_not_G1": 0,
+   "boot_G1_beats_G0": 0.0,
+   "boot_G0_beats_ALL": 1.0
+  }
+ },
+ "outcome_status": "provisional: about 10% of sales reach DataIQ more than 18 days late"
+}

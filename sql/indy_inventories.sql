@@ -1,0 +1,26 @@
+-- indy_inventories: generated from column-level grants; do not edit by hand
+select
+  "id",
+  "pos_event_id",
+  "status",
+  "previous_status",
+  "quantity",
+  "shown_quantity",
+  "section",
+  "row",
+  "seats",
+  "seat_type",
+  "stock_type",
+  "price",
+  "face_value",
+  "total_cost",
+  "unit_cost_average",
+  "currency",
+  "in_hand",
+  "in_hand_date",
+  "purchase_date",
+  "created_at",
+  "updated_at",
+  "deleted_at",
+  "fetched_at"
+from public."indy_inventories";
