@@ -1,0 +1,577 @@
+{
+ "today": "2026-12-21",
+ "origins": [
+  "2026-12-07",
+  "2026-12-14"
+ ],
+ "A_portfolio": {
+  "ask_basis": {
+   "positions": 13,
+   "marked": 8,
+   "invested_marked": 8000,
+   "pnl_marked": 1122.0,
+   "return_marked_pct": 14.03,
+   "return_unmarked_flat_pct": 8.63,
+   "median_position_pct": 6.0,
+   "share_positive": 0.62,
+   "best_pct": 122.7,
+   "worst_pct": -25.5
+  },
+  "sale_basis": {
+   "positions": 13,
+   "marked": 13,
+   "invested_marked": 13000,
+   "pnl_marked": 2889.0,
+   "return_marked_pct": 22.22,
+   "return_unmarked_flat_pct": 22.22,
+   "median_position_pct": 3.65,
+   "share_positive": 0.62,
+   "best_pct": 129.7,
+   "worst_pct": -33.6
+  },
+  "by_origin": {
+   "2026-12-07": {
+    "ask_basis": {
+     "positions": 7,
+     "marked": 3,
+     "invested_marked": 3000,
+     "pnl_marked": 1233.0,
+     "return_marked_pct": 41.1,
+     "return_unmarked_flat_pct": 17.61,
+     "median_position_pct": 12.03,
+     "share_positive": 0.67,
+     "best_pct": 122.7,
+     "worst_pct": -11.4
+    },
+    "sale_basis": {
+     "positions": 7,
+     "marked": 7,
+     "invested_marked": 7000,
+     "pnl_marked": 2284.0,
+     "return_marked_pct": 32.63,
+     "return_unmarked_flat_pct": 32.63,
+     "median_position_pct": 3.65,
+     "share_positive": 0.71,
+     "best_pct": 129.7,
+     "worst_pct": -33.6
+    }
+   },
+   "2026-12-14": {
+    "ask_basis": {
+     "positions": 6,
+     "marked": 5,
+     "invested_marked": 5000,
+     "pnl_marked": -111.0,
+     "return_marked_pct": -2.21,
+     "return_unmarked_flat_pct": -1.85,
+     "median_position_pct": 1.51,
+     "share_positive": 0.6,
+     "best_pct": 21.9,
+     "worst_pct": -25.5
+    },
+    "sale_basis": {
+     "positions": 6,
+     "marked": 6,
+     "invested_marked": 6000,
+     "pnl_marked": 605.0,
+     "return_marked_pct": 10.08,
+     "return_unmarked_flat_pct": 10.08,
+     "median_position_pct": 4.5,
+     "share_positive": 0.5,
+     "best_pct": 46.9,
+     "worst_pct": -18.5
+    }
+   }
+  }
+ },
+ "A_buy_the_market": {
+  "ask_basis": {
+   "positions": 2754,
+   "marked": 2337,
+   "invested_marked": 2337000,
+   "pnl_marked": 16203.0,
+   "return_marked_pct": 0.69,
+   "return_unmarked_flat_pct": 0.59,
+   "median_position_pct": -3.65,
+   "share_positive": 0.41,
+   "best_pct": 213.6,
+   "worst_pct": -85.1
+  },
+  "sale_basis": {
+   "positions": 2754,
+   "marked": 2721,
+   "invested_marked": 2721000,
+   "pnl_marked": -118466.0,
+   "return_marked_pct": -4.35,
+   "return_unmarked_flat_pct": -4.3,
+   "median_position_pct": -6.51,
+   "share_positive": 0.33,
+   "best_pct": 266.3,
+   "worst_pct": -82.8
+  },
+  "by_origin": {
+   "2026-12-07": {
+    "ask_basis": {
+     "positions": 1360,
+     "marked": 1143,
+     "invested_marked": 1143000,
+     "pnl_marked": 10704.0,
+     "return_marked_pct": 0.94,
+     "return_unmarked_flat_pct": 0.79,
+     "median_position_pct": -3.17,
+     "share_positive": 0.43,
+     "best_pct": 213.6,
+     "worst_pct": -85.1
+    }
+   },
+   "2026-12-14": {
+    "ask_basis": {
+     "positions": 1394,
+     "marked": 1194,
+     "invested_marked": 1194000,
+     "pnl_marked": 5500.0,
+     "return_marked_pct": 0.46,
+     "return_unmarked_flat_pct": 0.39,
+     "median_position_pct": -3.9,
+     "share_positive": 0.39,
+     "best_pct": 200.8,
+     "worst_pct": -76.0
+    }
+   }
+  }
+ },
+ "A_published_4dec_book": {
+  "ask_basis": {
+   "positions": 15,
+   "marked": 8,
+   "invested_marked": 8000,
+   "pnl_marked": -1937.0,
+   "return_marked_pct": -24.22,
+   "return_unmarked_flat_pct": -12.92,
+   "median_position_pct": -17.77,
+   "share_positive": 0.25,
+   "best_pct": 23.9,
+   "worst_pct": -76.7
+  },
+  "sale_basis": {
+   "positions": 15,
+   "marked": 13,
+   "invested_marked": 13000,
+   "pnl_marked": 3081.0,
+   "return_marked_pct": 23.7,
+   "return_unmarked_flat_pct": 20.54,
+   "median_position_pct": 4.49,
+   "share_positive": 0.62,
+   "best_pct": 155.0,
+   "worst_pct": -46.8
+  }
+ },
+ "A_rows": [
+  {
+   "run_date": "2026-12-07",
+   "dataiq_event_id": "0G9YpdTSt0qC",
+   "artist": "San Francisco Gay Mens Chorus - Holiday Spectacular",
+   "event_name": "San Francisco Gay Men's Chorus - Holiday Spectacular",
+   "event_date": "2026-12-24T17:30:00",
+   "days_to_show": 17,
+   "pred_change_pct": 10.164,
+   "p_beat_hurdle": 0.775,
+   "outside_training_range": 1,
+   "cost_sale": 121.479,
+   "cost_ask": 102.07,
+   "ref_sale_price_7d": 220.545,
+   "ref_sale_q10_7d": NaN,
+   "ret_ask_pct": NaN,
+   "ret_sale_pct": 68.737
+  },
+  {
+   "run_date": "2026-12-07",
+   "dataiq_event_id": "3sb1T8WTpPVc",
+   "artist": "Blackberry Smoke",
+   "event_name": "Blackberry Smoke",
+   "event_date": "2027-02-18T19:30:00",
+   "days_to_show": 73,
+   "pred_change_pct": 7.641,
+   "p_beat_hurdle": 0.456,
+   "outside_training_range": 1,
+   "cost_sale": 84.103,
+   "cost_ask": 52.32,
+   "ref_sale_price_7d": 93.952,
+   "ref_sale_q10_7d": 63.152,
+   "ret_ask_pct": 12.029,
+   "ret_sale_pct": 3.648
+  },
+  {
+   "run_date": "2026-12-07",
+   "dataiq_event_id": "DJrbNkP3sv4J",
+   "artist": "Amira Elfeky",
+   "event_name": "Amira Elfeky (Moved from Cambridge Room at House of Blues)",
+   "event_date": "2027-02-13T19:00:00",
+   "days_to_show": 68,
+   "pred_change_pct": 31.041,
+   "p_beat_hurdle": 0.98,
+   "outside_training_range": 1,
+   "cost_sale": 56.208,
+   "cost_ask": 54.35,
+   "ref_sale_price_7d": 40.296,
+   "ref_sale_q10_7d": NaN,
+   "ret_ask_pct": NaN,
+   "ret_sale_pct": -33.65
+  },
+  {
+   "run_date": "2026-12-07",
+   "dataiq_event_id": "WFf2LO0jr1WD",
+   "artist": "San Francisco Gay Mens Chorus - Holiday Spectacular",
+   "event_name": "San Francisco Gay Men's Chorus - Holiday Spectacular",
+   "event_date": "2026-12-24T20:00:00",
+   "days_to_show": 17,
+   "pred_change_pct": 5.34,
+   "p_beat_hurdle": 0.573,
+   "outside_training_range": 1,
+   "cost_sale": 58.278,
+   "cost_ask": 52.17,
+   "ref_sale_price_7d": 143.931,
+   "ref_sale_q10_7d": 124.902,
+   "ret_ask_pct": 122.667,
+   "ret_sale_pct": 129.714
+  },
+  {
+   "run_date": "2026-12-07",
+   "dataiq_event_id": "Wc4Xkc0jr1WD",
+   "artist": "Straight No Chaser",
+   "event_name": "Straight No Chaser",
+   "event_date": "2026-12-23T19:30:00",
+   "days_to_show": 16,
+   "pred_change_pct": 8.481,
+   "p_beat_hurdle": 0.712,
+   "outside_training_range": 1,
+   "cost_sale": 101.077,
+   "cost_ask": 81.01,
+   "ref_sale_price_7d": 110.45,
+   "ref_sale_q10_7d": 77.419,
+   "ret_ask_pct": -11.398,
+   "ret_sale_pct": 1.375
+  },
+  {
+   "run_date": "2026-12-07",
+   "dataiq_event_id": "ZLdGSgMdUAJu",
+   "artist": "Eslabon Armado",
+   "event_name": "Eslabon Armado (Rescheduled from 11/25/26)",
+   "event_date": "2027-02-11T20:00:00",
+   "days_to_show": 66,
+   "pred_change_pct": 10.403,
+   "p_beat_hurdle": 0.585,
+   "outside_training_range": 1,
+   "cost_sale": 126.37,
+   "cost_ask": 79.12,
+   "ref_sale_price_7d": 100.213,
+   "ref_sale_q10_7d": NaN,
+   "ret_ask_pct": NaN,
+   "ret_sale_pct": -26.558
+  },
+  {
+   "run_date": "2026-12-07",
+   "dataiq_event_id": "u7IxWG21YCry",
+   "artist": "The Beaches",
+   "event_name": "The Beaches",
+   "event_date": "2027-01-27T20:00:00",
+   "days_to_show": 51,
+   "pred_change_pct": 10.492,
+   "p_beat_hurdle": 0.613,
+   "outside_training_range": 1,
+   "cost_sale": 69.202,
+   "cost_ask": 59.0,
+   "ref_sale_price_7d": 137.83,
+   "ref_sale_q10_7d": NaN,
+   "ret_ask_pct": NaN,
+   "ret_sale_pct": 85.159
+  },
+  {
+   "run_date": "2026-12-14",
+   "dataiq_event_id": "7QcRbGdGD2Ha",
+   "artist": "Marshall Tucker Band",
+   "event_name": "Marshall Tucker Band",
+   "event_date": "2027-02-27T18:00:00",
+   "days_to_show": 75,
+   "pred_change_pct": 8.314,
+   "p_beat_hurdle": 0.478,
+   "outside_training_range": 1,
+   "cost_sale": 122.714,
+   "cost_ask": 108.1,
+   "ref_sale_price_7d": 166.372,
+   "ref_sale_q10_7d": 118.014,
+   "ret_ask_pct": 1.514,
+   "ret_sale_pct": 26.125
+  },
+  {
+   "run_date": "2026-12-14",
+   "dataiq_event_id": "PduhbqNnM67Q",
+   "artist": "From Ashes to New",
+   "event_name": "From Ashes To New",
+   "event_date": "2027-03-20T19:00:00",
+   "days_to_show": 96,
+   "pred_change_pct": 7.642,
+   "p_beat_hurdle": 0.533,
+   "outside_training_range": 1,
+   "cost_sale": 97.129,
+   "cost_ask": 100.0,
+   "ref_sale_price_7d": 101.277,
+   "ref_sale_q10_7d": NaN,
+   "ret_ask_pct": NaN,
+   "ret_sale_pct": -3.053
+  },
+  {
+   "run_date": "2026-12-14",
+   "dataiq_event_id": "YtUuyWECTJYi",
+   "artist": "A Perfect Circle",
+   "event_name": "A Perfect Circle",
+   "event_date": "2027-04-22T20:00:00",
+   "days_to_show": 129,
+   "pred_change_pct": 7.583,
+   "p_beat_hurdle": 0.527,
+   "outside_training_range": 0,
+   "cost_sale": 88.505,
+   "cost_ask": 83.04,
+   "ref_sale_price_7d": 77.603,
+   "ref_sale_q10_7d": 66.55,
+   "ret_ask_pct": -25.541,
+   "ret_sale_pct": -18.514
+  },
+  {
+   "run_date": "2026-12-14",
+   "dataiq_event_id": "qU4GGL3Y14te",
+   "artist": "KC and The Sunshine Band",
+   "event_name": "KC and The Sunshine Band",
+   "event_date": "2026-12-31T20:00:00",
+   "days_to_show": 17,
+   "pred_change_pct": 9.988,
+   "p_beat_hurdle": 0.774,
+   "outside_training_range": 1,
+   "cost_sale": 137.866,
+   "cost_ask": 101.46,
+   "ref_sale_price_7d": 217.678,
+   "ref_sale_q10_7d": 120.525,
+   "ret_ask_pct": 10.48,
+   "ret_sale_pct": 46.921
+  },
+  {
+   "run_date": "2026-12-14",
+   "dataiq_event_id": "v0sduwmozq5y",
+   "artist": "Boris Brejcha",
+   "event_name": "Boris Brejcha",
+   "event_date": "2027-02-06T22:00:00",
+   "days_to_show": 54,
+   "pred_change_pct": 16.215,
+   "p_beat_hurdle": 0.811,
+   "outside_training_range": 1,
+   "cost_sale": 120.0,
+   "cost_ask": 145.5,
+   "ref_sale_price_7d": 127.571,
+   "ref_sale_q10_7d": 126.12,
+   "ret_ask_pct": -19.447,
+   "ret_sale_pct": -1.154
+  },
+  {
+   "run_date": "2026-12-14",
+   "dataiq_event_id": "vdYNIKmozq5y",
+   "artist": "Jamey Johnson",
+   "event_name": "Jamey Johnson",
+   "event_date": "2027-03-18T19:30:00",
+   "days_to_show": 94,
+   "pred_change_pct": 8.926,
+   "p_beat_hurdle": 0.607,
+   "outside_training_range": 1,
+   "cost_sale": 124.867,
+   "cost_ask": 86.23,
+   "ref_sale_price_7d": 147.894,
+   "ref_sale_q10_7d": 113.02,
+   "ret_ask_pct": 21.922,
+   "ret_sale_pct": 10.154
+  }
+ ],
+ "A_4dec_rows": [
+  {
+   "artist": "San Francisco Gay Mens Chorus - Holiday Spectacular",
+   "event_date": "2026-12-24T17:30:00",
+   "cost_ask": 90.92,
+   "ref_sale_q10_7d": NaN,
+   "ret_ask_pct": NaN,
+   "ret_sale_pct": 125.087
+  },
+  {
+   "artist": "Buffalo Traffic Jam",
+   "event_date": "2027-03-04T20:00:00",
+   "cost_ask": 64.35,
+   "ref_sale_q10_7d": 79.532,
+   "ret_ask_pct": 14.622,
+   "ret_sale_pct": 28.808
+  },
+  {
+   "artist": "Hunxho",
+   "event_date": "2026-12-23T19:00:00",
+   "cost_ask": 58.56,
+   "ref_sale_q10_7d": 37.21,
+   "ret_ask_pct": -41.346,
+   "ret_sale_pct": -19.674
+  },
+  {
+   "artist": "Amira Elfeky",
+   "event_date": "2027-02-13T19:00:00",
+   "cost_ask": 54.35,
+   "ref_sale_q10_7d": NaN,
+   "ret_ask_pct": NaN,
+   "ret_sale_pct": -46.813
+  },
+  {
+   "artist": "Sevendust",
+   "event_date": "2026-12-29T19:00:00",
+   "cost_ask": 58.24,
+   "ref_sale_q10_7d": 53.18,
+   "ret_ask_pct": -15.464,
+   "ret_sale_pct": -9.746
+  },
+  {
+   "artist": "Remi Wolf",
+   "event_date": "2027-03-05T20:00:00",
+   "cost_ask": 169.0,
+   "ref_sale_q10_7d": NaN,
+   "ret_ask_pct": NaN,
+   "ret_sale_pct": 27.605
+  },
+  {
+   "artist": "Hunxho",
+   "event_date": "2026-12-19T21:00:00",
+   "cost_ask": 57.93,
+   "ref_sale_q10_7d": NaN,
+   "ret_ask_pct": NaN,
+   "ret_sale_pct": NaN
+  },
+  {
+   "artist": "Straight No Chaser",
+   "event_date": "2026-12-23T19:30:00",
+   "cost_ask": 80.0,
+   "ref_sale_q10_7d": 77.419,
+   "ret_ask_pct": -10.374,
+   "ret_sale_pct": 4.491
+  },
+  {
+   "artist": "Godsmack",
+   "event_date": "2026-12-27T19:00:00",
+   "cost_ask": 282.8,
+   "ref_sale_q10_7d": 72.425,
+   "ret_ask_pct": -76.698,
+   "ret_sale_pct": -13.568
+  },
+  {
+   "artist": "Lindsey Stirling",
+   "event_date": "2026-12-19T19:00:00",
+   "cost_ask": 104.15,
+   "ref_sale_q10_7d": NaN,
+   "ret_ask_pct": NaN,
+   "ret_sale_pct": NaN
+  },
+  {
+   "artist": "Buffalo Traffic Jam",
+   "event_date": "2027-03-05T20:00:00",
+   "cost_ask": 100.0,
+   "ref_sale_q10_7d": 133.523,
+   "ret_ask_pct": 23.877,
+   "ret_sale_pct": 3.795
+  },
+  {
+   "artist": "Def Leppard",
+   "event_date": "2027-03-05T19:00:00",
+   "cost_ask": 166.39,
+   "ref_sale_q10_7d": 57.622,
+   "ret_ask_pct": -68.291,
+   "ret_sale_pct": -20.535
+  },
+  {
+   "artist": "Sophia Stel",
+   "event_date": "2027-03-15T20:00:00",
+   "cost_ask": 77.35,
+   "ref_sale_q10_7d": NaN,
+   "ret_ask_pct": NaN,
+   "ret_sale_pct": 155.027
+  },
+  {
+   "artist": "Congress the Band",
+   "event_date": "2027-01-02T19:30:00",
+   "cost_ask": 89.78,
+   "ref_sale_q10_7d": 77.542,
+   "ret_ask_pct": -20.071,
+   "ret_sale_pct": 37.427
+  },
+  {
+   "artist": "Rob Thomas",
+   "event_date": "2027-01-22T19:00:00",
+   "cost_ask": 200.0,
+   "ref_sale_q10_7d": NaN,
+   "ret_ask_pct": NaN,
+   "ret_sale_pct": 36.236
+  }
+ ],
+ "B_live": {
+  "n": 8,
+  "spearman_pred_vs_ask_pnl": -0.238,
+  "spearman_pbeat_vs_ask_pnl": -0.214
+ },
+ "B_walk_forward_top_fifth": {
+  "origins": 15,
+  "mean_spearman": 0.249,
+  "share_origins_positive": 0.93,
+  "top_half_mean_pct": 7.4,
+  "bottom_half_mean_pct": 2.84
+ },
+ "B_supported": false,
+ "C_kelly": {
+  "walk_forward_ask_fixed_1w": {
+   "n": 77,
+   "weeks": 18,
+   "mean_pct": -3.49,
+   "median_pct": -5.84,
+   "sd_pct": 26.3,
+   "mean_p10_boot_pct": -6.72,
+   "kelly_full": 0.0,
+   "kelly_half": 0.0,
+   "kelly_cautious": 0.0
+  },
+  "walk_forward_ask_exit_rule": {
+   "n": 62,
+   "weeks": 17,
+   "mean_pct": 8.55,
+   "median_pct": -0.51,
+   "sd_pct": 36.0,
+   "mean_p10_boot_pct": 2.88,
+   "kelly_full": 0.658,
+   "kelly_half": 0.329,
+   "kelly_cautious": 0.221
+  },
+  "walk_forward_sale_basis_1w_for_reference": {
+   "n": 77,
+   "weeks": 18,
+   "mean_pct": 7.01,
+   "median_pct": 3.57,
+   "sd_pct": 20.2,
+   "mean_p10_boot_pct": 4.23,
+   "kelly_full": 1.72,
+   "kelly_half": 0.86,
+   "kelly_cautious": 1.038
+  },
+  "live_portfolio_ask": {
+   "n": 8,
+   "weeks": 2,
+   "mean_pct": 14.03,
+   "median_pct": 6.0,
+   "sd_pct": 46.9,
+   "mean_p10_boot_pct": -2.21,
+   "kelly_full": 0.639,
+   "kelly_half": 0.319,
+   "kelly_cautious": 0.0
+  }
+ },
+ "C_concurrency": {
+  "max_positions_open_same_week_start": 10,
+  "median_positions_per_week": 4.5
+ }
+}
