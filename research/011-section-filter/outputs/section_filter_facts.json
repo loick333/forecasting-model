@@ -1,0 +1,585 @@
+{
+ "entry_days": [
+  "2026-11-27",
+  "2026-11-28",
+  "2026-11-29",
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-02",
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-05",
+  "2026-12-06",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-10",
+  "2026-12-11",
+  "2026-12-12",
+  "2026-12-13",
+  "2026-12-14",
+  "2026-12-15",
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-19"
+ ],
+ "sales_data_end_exclusive": "2026-12-26",
+ "cad_share_dropped": 0.0,
+ "aq_shows_linked": 2511,
+ "aq_shows_with_complete_sales": 2510,
+ "section_label_match_rate": {
+  "2026-11-27": 0.333,
+  "2026-11-28": 0.334,
+  "2026-11-29": 0.335,
+  "2026-11-30": 0.333,
+  "2026-12-01": 0.346,
+  "2026-12-02": 0.362,
+  "2026-12-03": 0.387,
+  "2026-12-04": 0.4,
+  "2026-12-05": 0.394,
+  "2026-12-06": 0.406,
+  "2026-12-07": 0.394,
+  "2026-12-08": 0.405,
+  "2026-12-09": 0.395,
+  "2026-12-10": 0.387,
+  "2026-12-11": 0.383,
+  "2026-12-12": 0.367,
+  "2026-12-13": 0.384,
+  "2026-12-14": 0.399,
+  "2026-12-15": 0.392,
+  "2026-12-16": 0.377,
+  "2026-12-17": 0.362,
+  "2026-12-18": 0.343,
+  "2026-12-19": 0.322
+ },
+ "section_days_with_ask_and_market_price": 31316,
+ "shows": 784,
+ "ask_vs_section_market_median_pct": 3.8,
+ "results": {
+  "hold_1w": {
+   "entry_days": 23,
+   "section_days_eligible": 31316,
+   "first_entry": {
+    "G1": {
+     "trades": 804,
+     "median_net_pct": 1.71,
+     "mean_net_pct": 4.59,
+     "share_positive": 0.553,
+     "unmeasurable": 913,
+     "shows": 253,
+     "share_unusual_inputs": 0.03
+    },
+    "G0": {
+     "trades": 850,
+     "median_net_pct": 1.19,
+     "mean_net_pct": 3.98,
+     "share_positive": 0.531,
+     "unmeasurable": 900,
+     "shows": 265,
+     "share_unusual_inputs": 0.01
+    },
+    "ALL": {
+     "trades": 2152,
+     "median_net_pct": -6.97,
+     "mean_net_pct": -6.7,
+     "share_positive": 0.282,
+     "unmeasurable": 3069,
+     "shows": 522,
+     "share_unusual_inputs": 0.02
+    },
+    "boot_G1_beats_G0": 0.988,
+    "boot_G0_beats_ALL": 1.0,
+    "G1_only_not_G0": 116,
+    "G1_by_entry_week": {
+     "2026-11-23/2026-11-29": {
+      "trades": 207,
+      "median_net_pct": 2.32,
+      "mean_net_pct": 3.56,
+      "share_positive": 0.556
+     },
+     "2026-11-30/2026-12-06": {
+      "trades": 278,
+      "median_net_pct": 2.51,
+      "mean_net_pct": 6.41,
+      "share_positive": 0.594
+     },
+     "2026-12-07/2026-12-13": {
+      "trades": 144,
+      "median_net_pct": -0.16,
+      "mean_net_pct": 2.14,
+      "share_positive": 0.493
+     },
+     "2026-12-14/2026-12-20": {
+      "trades": 175,
+      "median_net_pct": 1.16,
+      "mean_net_pct": 4.92,
+      "share_positive": 0.537
+     }
+    },
+    "G1_008_days_vs_new": {
+     "27_28_nov": {
+      "trades": 175,
+      "median_net_pct": 2.77,
+      "mean_net_pct": 4.44,
+      "share_positive": 0.577
+     },
+     "29_nov_on": {
+      "trades": 629,
+      "median_net_pct": 1.65,
+      "mean_net_pct": 4.63,
+      "share_positive": 0.547
+     }
+    },
+    "G0_by_entry_week": {
+     "2026-11-23/2026-11-29": {
+      "trades": 214,
+      "median_net_pct": 1.78,
+      "mean_net_pct": 2.97,
+      "share_positive": 0.533
+     },
+     "2026-11-30/2026-12-06": {
+      "trades": 297,
+      "median_net_pct": 1.98,
+      "mean_net_pct": 5.55,
+      "share_positive": 0.569
+     },
+     "2026-12-07/2026-12-13": {
+      "trades": 158,
+      "median_net_pct": -1.28,
+      "mean_net_pct": 1.36,
+      "share_positive": 0.443
+     },
+     "2026-12-14/2026-12-20": {
+      "trades": 181,
+      "median_net_pct": 1.16,
+      "mean_net_pct": 4.89,
+      "share_positive": 0.541
+     }
+    },
+    "G0_008_days_vs_new": {
+     "27_28_nov": {
+      "trades": 182,
+      "median_net_pct": 2.31,
+      "mean_net_pct": 3.73,
+      "share_positive": 0.549
+     },
+     "29_nov_on": {
+      "trades": 668,
+      "median_net_pct": 0.86,
+      "mean_net_pct": 4.05,
+      "share_positive": 0.525
+     }
+    }
+   },
+   "section_days": {
+    "G1": {
+     "trades": 3227,
+     "median_net_pct": 2.8,
+     "mean_net_pct": 6.41,
+     "share_positive": 0.583,
+     "unmeasurable": 2908,
+     "shows": 274,
+     "share_unusual_inputs": 0.02
+    },
+    "G0": {
+     "trades": 3367,
+     "median_net_pct": 2.44,
+     "mean_net_pct": 6.2,
+     "share_positive": 0.574,
+     "unmeasurable": 2937,
+     "shows": 282,
+     "share_unusual_inputs": 0.01
+    },
+    "ALL": {
+     "trades": 14625,
+     "median_net_pct": -6.08,
+     "mean_net_pct": -5.52,
+     "share_positive": 0.308,
+     "unmeasurable": 16691,
+     "shows": 553,
+     "share_unusual_inputs": 0.02
+    },
+    "boot_G1_beats_G0": 0.885,
+    "boot_G0_beats_ALL": 1.0,
+    "G1_only_not_G0": 176
+   },
+   "E-1219_G1_pays": true,
+   "E-1220_model_adds": true,
+   "E-1221_filter_beats_all": true
+  },
+  "hold_2w": {
+   "entry_days": 16,
+   "section_days_eligible": 22139,
+   "first_entry": {
+    "G1": {
+     "trades": 497,
+     "median_net_pct": 3.21,
+     "mean_net_pct": 7.82,
+     "share_positive": 0.561,
+     "unmeasurable": 712,
+     "shows": 180,
+     "share_unusual_inputs": 0.03
+    },
+    "G0": {
+     "trades": 511,
+     "median_net_pct": 3.28,
+     "mean_net_pct": 7.56,
+     "share_positive": 0.562,
+     "unmeasurable": 713,
+     "shows": 185,
+     "share_unusual_inputs": 0.02
+    },
+    "ALL": {
+     "trades": 1321,
+     "median_net_pct": -4.91,
+     "mean_net_pct": -3.25,
+     "share_positive": 0.372,
+     "unmeasurable": 2659,
+     "shows": 327,
+     "share_unusual_inputs": 0.02
+    },
+    "boot_G1_beats_G0": 0.763,
+    "boot_G0_beats_ALL": 1.0,
+    "G1_only_not_G0": 67,
+    "G1_by_entry_week": {
+     "2026-11-23/2026-11-29": {
+      "trades": 174,
+      "median_net_pct": 8.45,
+      "mean_net_pct": 11.02,
+      "share_positive": 0.644
+     },
+     "2026-11-30/2026-12-06": {
+      "trades": 209,
+      "median_net_pct": 3.23,
+      "mean_net_pct": 7.87,
+      "share_positive": 0.555
+     },
+     "2026-12-07/2026-12-13": {
+      "trades": 114,
+      "median_net_pct": -1.66,
+      "mean_net_pct": 2.82,
+      "share_positive": 0.447
+     }
+    },
+    "G1_008_days_vs_new": {
+     "27_28_nov": {
+      "trades": 151,
+      "median_net_pct": 8.66,
+      "mean_net_pct": 11.55,
+      "share_positive": 0.636
+     },
+     "29_nov_on": {
+      "trades": 346,
+      "median_net_pct": 0.95,
+      "mean_net_pct": 6.19,
+      "share_positive": 0.529
+     }
+    },
+    "G0_by_entry_week": {
+     "2026-11-23/2026-11-29": {
+      "trades": 170,
+      "median_net_pct": 8.55,
+      "mean_net_pct": 11.37,
+      "share_positive": 0.641
+     },
+     "2026-11-30/2026-12-06": {
+      "trades": 217,
+      "median_net_pct": 3.23,
+      "mean_net_pct": 7.43,
+      "share_positive": 0.553
+     },
+     "2026-12-07/2026-12-13": {
+      "trades": 124,
+      "median_net_pct": -0.94,
+      "mean_net_pct": 2.54,
+      "share_positive": 0.468
+     }
+    },
+    "G0_008_days_vs_new": {
+     "27_28_nov": {
+      "trades": 149,
+      "median_net_pct": 8.81,
+      "mean_net_pct": 12.04,
+      "share_positive": 0.644
+     },
+     "29_nov_on": {
+      "trades": 362,
+      "median_net_pct": 0.95,
+      "mean_net_pct": 5.71,
+      "share_positive": 0.528
+     }
+    }
+   },
+   "section_days": {
+    "G1": {
+     "trades": 1894,
+     "median_net_pct": 3.83,
+     "mean_net_pct": 8.53,
+     "share_positive": 0.588,
+     "unmeasurable": 2180,
+     "shows": 190,
+     "share_unusual_inputs": 0.02
+    },
+    "G0": {
+     "trades": 1941,
+     "median_net_pct": 3.81,
+     "mean_net_pct": 8.46,
+     "share_positive": 0.581,
+     "unmeasurable": 2220,
+     "shows": 197,
+     "share_unusual_inputs": 0.01
+    },
+    "ALL": {
+     "trades": 8799,
+     "median_net_pct": -6.07,
+     "mean_net_pct": -4.16,
+     "share_positive": 0.351,
+     "unmeasurable": 13340,
+     "shows": 356,
+     "share_unusual_inputs": 0.02
+    },
+    "boot_G1_beats_G0": 0.618,
+    "boot_G0_beats_ALL": 1.0,
+    "G1_only_not_G0": 117
+   }
+  },
+  "hold_3w": {
+   "entry_days": 9,
+   "section_days_eligible": 10716,
+   "first_entry": {
+    "G1": {
+     "trades": 293,
+     "median_net_pct": 3.39,
+     "mean_net_pct": 4.25,
+     "share_positive": 0.587,
+     "unmeasurable": 465,
+     "shows": 122,
+     "share_unusual_inputs": 0.03
+    },
+    "G0": {
+     "trades": 288,
+     "median_net_pct": 2.2,
+     "mean_net_pct": 2.92,
+     "share_positive": 0.562,
+     "unmeasurable": 451,
+     "shows": 121,
+     "share_unusual_inputs": 0.01
+    },
+    "ALL": {
+     "trades": 913,
+     "median_net_pct": -5.2,
+     "mean_net_pct": -5.33,
+     "share_positive": 0.384,
+     "unmeasurable": 1781,
+     "shows": 260,
+     "share_unusual_inputs": 0.02
+    },
+    "boot_G1_beats_G0": 0.956,
+    "boot_G0_beats_ALL": 0.999,
+    "G1_only_not_G0": 47,
+    "G1_by_entry_week": {
+     "2026-11-23/2026-11-29": {
+      "trades": 124,
+      "median_net_pct": 5.22,
+      "mean_net_pct": 10.08,
+      "share_positive": 0.677
+     },
+     "2026-11-30/2026-12-06": {
+      "trades": 169,
+      "median_net_pct": 0.71,
+      "mean_net_pct": -0.03,
+      "share_positive": 0.521
+     }
+    },
+    "G1_008_days_vs_new": {
+     "27_28_nov": {
+      "trades": 103,
+      "median_net_pct": 5.28,
+      "mean_net_pct": 10.48,
+      "share_positive": 0.689
+     },
+     "29_nov_on": {
+      "trades": 190,
+      "median_net_pct": 0.74,
+      "mean_net_pct": 0.86,
+      "share_positive": 0.532
+     }
+    },
+    "G0_by_entry_week": {
+     "2026-11-23/2026-11-29": {
+      "trades": 124,
+      "median_net_pct": 4.66,
+      "mean_net_pct": 8.98,
+      "share_positive": 0.645
+     },
+     "2026-11-30/2026-12-06": {
+      "trades": 164,
+      "median_net_pct": 0.05,
+      "mean_net_pct": -1.65,
+      "share_positive": 0.5
+     }
+    },
+    "G0_008_days_vs_new": {
+     "27_28_nov": {
+      "trades": 103,
+      "median_net_pct": 4.78,
+      "mean_net_pct": 9.58,
+      "share_positive": 0.66
+     },
+     "29_nov_on": {
+      "trades": 185,
+      "median_net_pct": 0.26,
+      "mean_net_pct": -0.78,
+      "share_positive": 0.508
+     }
+    }
+   },
+   "section_days": {
+    "G1": {
+     "trades": 868,
+     "median_net_pct": 4.06,
+     "mean_net_pct": 6.25,
+     "share_positive": 0.607,
+     "unmeasurable": 1165,
+     "shows": 130,
+     "share_unusual_inputs": 0.02
+    },
+    "G0": {
+     "trades": 877,
+     "median_net_pct": 3.76,
+     "mean_net_pct": 5.74,
+     "share_positive": 0.6,
+     "unmeasurable": 1135,
+     "shows": 126,
+     "share_unusual_inputs": 0.01
+    },
+    "ALL": {
+     "trades": 4025,
+     "median_net_pct": -5.0,
+     "mean_net_pct": -3.88,
+     "share_positive": 0.384,
+     "unmeasurable": 6691,
+     "shows": 285,
+     "share_unusual_inputs": 0.02
+    },
+    "boot_G1_beats_G0": 0.725,
+    "boot_G0_beats_ALL": 1.0,
+    "G1_only_not_G0": 66
+   }
+  },
+  "hold_4w": {
+   "entry_days": 2,
+   "section_days_eligible": 1947,
+   "first_entry": {
+    "G1": {
+     "trades": 108,
+     "median_net_pct": 8.19,
+     "mean_net_pct": 12.29,
+     "share_positive": 0.639,
+     "unmeasurable": 140,
+     "shows": 68,
+     "share_unusual_inputs": 0.03
+    },
+    "G0": {
+     "trades": 93,
+     "median_net_pct": 7.18,
+     "mean_net_pct": 12.97,
+     "share_positive": 0.634,
+     "unmeasurable": 145,
+     "shows": 63,
+     "share_unusual_inputs": 0.02
+    },
+    "ALL": {
+     "trades": 402,
+     "median_net_pct": -2.22,
+     "mean_net_pct": -0.4,
+     "share_positive": 0.46,
+     "unmeasurable": 754,
+     "shows": 150,
+     "share_unusual_inputs": 0.02
+    },
+    "boot_G1_beats_G0": 0.274,
+    "boot_G0_beats_ALL": 1.0,
+    "G1_only_not_G0": 22,
+    "G1_by_entry_week": {
+     "2026-11-23/2026-11-29": {
+      "trades": 108,
+      "median_net_pct": 8.19,
+      "mean_net_pct": 12.29,
+      "share_positive": 0.639
+     }
+    },
+    "G1_008_days_vs_new": {
+     "27_28_nov": {
+      "trades": 108,
+      "median_net_pct": 8.19,
+      "mean_net_pct": 12.29,
+      "share_positive": 0.639
+     },
+     "29_nov_on": {
+      "trades": 0,
+      "median_net_pct": null,
+      "mean_net_pct": null,
+      "share_positive": null
+     }
+    },
+    "G0_by_entry_week": {
+     "2026-11-23/2026-11-29": {
+      "trades": 93,
+      "median_net_pct": 7.18,
+      "mean_net_pct": 12.97,
+      "share_positive": 0.634
+     }
+    },
+    "G0_008_days_vs_new": {
+     "27_28_nov": {
+      "trades": 93,
+      "median_net_pct": 7.18,
+      "mean_net_pct": 12.97,
+      "share_positive": 0.634
+     },
+     "29_nov_on": {
+      "trades": 0,
+      "median_net_pct": null,
+      "mean_net_pct": null,
+      "share_positive": null
+     }
+    }
+   },
+   "section_days": {
+    "G1": {
+     "trades": 171,
+     "median_net_pct": 6.72,
+     "mean_net_pct": 12.17,
+     "share_positive": 0.632,
+     "unmeasurable": 222,
+     "shows": 69,
+     "share_unusual_inputs": 0.02
+    },
+    "G0": {
+     "trades": 154,
+     "median_net_pct": 6.8,
+     "mean_net_pct": 13.06,
+     "share_positive": 0.643,
+     "unmeasurable": 229,
+     "shows": 64,
+     "share_unusual_inputs": 0.01
+    },
+    "ALL": {
+     "trades": 706,
+     "median_net_pct": -1.89,
+     "mean_net_pct": 0.1,
+     "share_positive": 0.463,
+     "unmeasurable": 1241,
+     "shows": 153,
+     "share_unusual_inputs": 0.01
+    },
+    "boot_G1_beats_G0": 0.163,
+    "boot_G0_beats_ALL": 1.0,
+    "G1_only_not_G0": 25
+   }
+  }
+ },
+ "outcome_status": "provisional: about 10% of sales reach DataIQ more than 18 days late"
+}
